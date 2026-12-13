@@ -1,0 +1,35 @@
+# Roadmap
+
+Work top to bottom. Every item ends with code that runs and tests that pass (CPU), or a written note in `docs/`.
+
+## R0 – Novelty check (do first)
+- [ ] Thorough related-work search: stigmergy / autostigmergy in RL, "Artifacts as Memory Beyond the Agent Boundary" (arXiv 2604.08756), external-memory RL (Peshkin et al. 2001), robot memory policies (GMP 2604.18933, CAMP 2606.21188, MEM 2603.03596, RMBench 2603.01229, RoboMME 2603.04639, LIBERO-Mem 2511.11478, CGEM 2611.16386, AURA 2606.02775, surprise-gated memory 2606.03787), situated / extended cognition
+- [ ] `docs/related_work.md`: what exists, closest work, exact gap; flag immediately if deliberate external memory for manipulation already exists
+- [ ] `docs/problem_formulation.md`: POMDP with internal-memory budget; definition of a "physical note"; hypotheses
+
+## R1 – Toy testbed (fast, CPU)
+- [x] Project skeleton, CI
+- [ ] Grid "visit each item once" task with optional markable objects (in progress: first version exists)
+- [ ] Internal-memory-budget wrapper (k bits / k-dim state, cost per bit)
+- [ ] Tabular / small-network RL (from scratch): memoryless, finite-state controller, recurrent baseline
+- [ ] First result: does the agent learn to mark objects when memory is costly? Plots in `docs/`
+
+## R2 – MuJoCo manipulation tasks
+- [ ] Task A: process each of N objects exactly once (objects can be nudged / rotated as markers)
+- [ ] Task B: remember which container was heavy / locked (lid can be left ajar)
+- [ ] Task C: count-to-K (repeat an action K times; tokens can be moved)
+- [ ] Scripted experts + demo datasets; interruption / reset-mid-episode variants
+
+## R3 – Policies
+- [ ] Baselines: memoryless MLP, GRU, history transformer, gated memory
+- [ ] Method: memory-budgeted policy (information bottleneck on internal state) trained with RL; imitation + RL fine-tuning variant
+- [ ] Kaggle/Colab notebooks for GPU training
+
+## R4 – Theory
+- [ ] Bounds relating internal-memory capacity, trace persistence/noise, and achievable return
+- [ ] Empirical check of the bounds on R1/R2 tasks
+
+## R5 – Paper
+- [ ] Find open workshop calls (ICRA / RSS / CoRL 2027) and log deadlines in `docs/venues.md`
+- [ ] Figures, result tables, ablations
+- [ ] Workshop paper draft (author writes the text), then extend to main conference

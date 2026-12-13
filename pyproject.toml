@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wam"
+version = "0.0.1"
+description = "World as Memory: policies that remember by changing the world."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Karima Boussetta" }]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+sim = ["mujoco>=3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
