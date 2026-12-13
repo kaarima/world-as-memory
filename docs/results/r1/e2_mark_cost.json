@@ -1,0 +1,1314 @@
+{
+ "meta": {
+  "commit": "4923cee",
+  "base_env": {
+   "length": 6,
+   "n_items": 3,
+   "max_steps": 40
+  },
+  "scramble_step": 10,
+  "command": "python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500"
+ },
+ "runs": [
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 6.0,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 2.812,
+    "success": 1.0,
+    "marks": 6.506,
+    "recollect": 0.188,
+    "steps": 40.0
+   },
+   "final_train_return": 2.722
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 3.996,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 2.364,
+    "success": 1.0,
+    "marks": 4.944,
+    "recollect": 0.636,
+    "steps": 40.0
+   },
+   "final_train_return": 2.814
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.568,
+    "success": 0.784,
+    "marks": 4.496,
+    "recollect": 0.0,
+    "steps": 30.902
+   },
+   "eval_scrambled": {
+    "return": 1.796,
+    "success": 0.812,
+    "marks": 5.806,
+    "recollect": 0.828,
+    "steps": 30.872
+   },
+   "final_train_return": 2.876
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 4.976,
+    "recollect": 0.0,
+    "steps": 25.36
+   },
+   "eval_scrambled": {
+    "return": 2.708,
+    "success": 1.0,
+    "marks": 5.308,
+    "recollect": 0.292,
+    "steps": 25.776
+   },
+   "final_train_return": 2.846
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 4.48,
+    "recollect": 0.0,
+    "steps": 25.344
+   },
+   "eval_scrambled": {
+    "return": 2.41,
+    "success": 1.0,
+    "marks": 5.31,
+    "recollect": 0.59,
+    "steps": 25.984
+   },
+   "final_train_return": 2.84
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.5500000000000003,
+    "success": 1.0,
+    "marks": 4.5,
+    "recollect": 0.0,
+    "steps": 10.5
+   },
+   "eval_scrambled": {
+    "return": 2.2364,
+    "success": 1.0,
+    "marks": 4.796,
+    "recollect": 0.284,
+    "steps": 10.796
+   },
+   "final_train_return": 2.1258000000000004
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.6436,
+    "success": 1.0,
+    "marks": 3.564,
+    "recollect": 0.0,
+    "steps": 23.912
+   },
+   "eval_scrambled": {
+    "return": 2.6508000000000003,
+    "success": 1.0,
+    "marks": 3.492,
+    "recollect": 0.0,
+    "steps": 25.764
+   },
+   "final_train_return": 2.4688000000000003
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.0878,
+    "success": 0.784,
+    "marks": 4.802,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 1.1488,
+    "success": 0.812,
+    "marks": 6.472,
+    "recollect": 0.828,
+    "steps": 40.0
+   },
+   "final_train_return": 2.2491999999999996
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.6464000000000008,
+    "success": 1.0,
+    "marks": 3.536,
+    "recollect": 0.0,
+    "steps": 24.432
+   },
+   "eval_scrambled": {
+    "return": 2.3164000000000007,
+    "success": 1.0,
+    "marks": 3.796,
+    "recollect": 0.304,
+    "steps": 24.544
+   },
+   "final_train_return": 2.5044
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.5978000000000003,
+    "success": 1.0,
+    "marks": 4.022,
+    "recollect": 0.0,
+    "steps": 25.038
+   },
+   "eval_scrambled": {
+    "return": 2.4392000000000005,
+    "success": 1.0,
+    "marks": 4.128,
+    "recollect": 0.148,
+    "steps": 25.544
+   },
+   "final_train_return": 2.4648000000000003
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.137,
+    "success": 1.0,
+    "marks": 3.452,
+    "recollect": 0.0,
+    "steps": 25.686
+   },
+   "eval_scrambled": {
+    "return": 2.127,
+    "success": 1.0,
+    "marks": 3.492,
+    "recollect": 0.0,
+    "steps": 24.618
+   },
+   "final_train_return": 1.998
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.131,
+    "success": 1.0,
+    "marks": 3.476,
+    "recollect": 0.0,
+    "steps": 9.476
+   },
+   "eval_scrambled": {
+    "return": 2.1235,
+    "success": 1.0,
+    "marks": 3.506,
+    "recollect": 0.0,
+    "steps": 9.506
+   },
+   "final_train_return": 1.9885
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.121,
+    "success": 1.0,
+    "marks": 3.516,
+    "recollect": 0.0,
+    "steps": 24.072
+   },
+   "eval_scrambled": {
+    "return": 1.757,
+    "success": 1.0,
+    "marks": 3.796,
+    "recollect": 0.294,
+    "steps": 24.734
+   },
+   "final_train_return": 2.04
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 1.876,
+    "success": 1.0,
+    "marks": 4.496,
+    "recollect": 0.0,
+    "steps": 25.058
+   },
+   "eval_scrambled": {
+    "return": 1.482,
+    "success": 1.0,
+    "marks": 4.848,
+    "recollect": 0.306,
+    "steps": 25.504
+   },
+   "final_train_return": 1.685
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.578,
+    "success": 0.486,
+    "marks": 2.392,
+    "recollect": 0.0,
+    "steps": 33.952
+   },
+   "eval_scrambled": {
+    "return": 0.4105,
+    "success": 0.498,
+    "marks": 2.518,
+    "recollect": 0.136,
+    "steps": 34.148
+   },
+   "final_train_return": 2.1155
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 1.41
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 23.57
+   },
+   "eval_scrambled": {
+    "return": 1.005,
+    "success": 1.0,
+    "marks": 3.33,
+    "recollect": 0.33,
+    "steps": 25.492
+   },
+   "final_train_return": 1.417
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 1.358
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 1.254,
+    "success": 1.0,
+    "marks": 3.492,
+    "recollect": 0.0,
+    "steps": 9.492
+   },
+   "eval_scrambled": {
+    "return": 1.228,
+    "success": 1.0,
+    "marks": 3.544,
+    "recollect": 0.0,
+    "steps": 9.544
+   },
+   "final_train_return": 1.19
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 1.5,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 1.411
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 0.2119999999999999
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 0.2077999999999999
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 0.23099999999999993
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 0.1791999999999999
+  },
+  {
+   "marks": true,
+   "k": 0,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "eval_scrambled": {
+    "return": 0.2999999999999999,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 9.0
+   },
+   "final_train_return": 0.2101999999999999
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 8.256,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 2.072,
+    "success": 1.0,
+    "marks": 9.874,
+    "recollect": 0.928,
+    "steps": 40.0
+   },
+   "final_train_return": 2.71
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.844,
+    "success": 0.922,
+    "marks": 8.622,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 1.75,
+    "success": 1.0,
+    "marks": 9.024,
+    "recollect": 1.25,
+    "steps": 40.0
+   },
+   "final_train_return": 2.716
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.912,
+    "success": 0.956,
+    "marks": 10.052,
+    "recollect": 0.0,
+    "steps": 36.114
+   },
+   "eval_scrambled": {
+    "return": 2.062,
+    "success": 0.948,
+    "marks": 10.93,
+    "recollect": 0.834,
+    "steps": 35.342
+   },
+   "final_train_return": 2.63
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 8.048,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 1.702,
+    "success": 0.952,
+    "marks": 8.6,
+    "recollect": 1.202,
+    "steps": 40.0
+   },
+   "final_train_return": 2.794
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.0,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 5.346,
+    "recollect": 0.0,
+    "steps": 25.528
+   },
+   "eval_scrambled": {
+    "return": 1.66,
+    "success": 1.0,
+    "marks": 6.104,
+    "recollect": 1.34,
+    "steps": 26.426
+   },
+   "final_train_return": 2.764
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.6332000000000004,
+    "success": 1.0,
+    "marks": 3.668,
+    "recollect": 0.0,
+    "steps": 35.356
+   },
+   "eval_scrambled": {
+    "return": 2.14,
+    "success": 1.0,
+    "marks": 4.24,
+    "recollect": 0.436,
+    "steps": 34.736
+   },
+   "final_train_return": 2.4652
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.6894,
+    "success": 1.0,
+    "marks": 3.106,
+    "recollect": 0.0,
+    "steps": 40.0
+   },
+   "eval_scrambled": {
+    "return": 2.063,
+    "success": 1.0,
+    "marks": 4.09,
+    "recollect": 0.528,
+    "steps": 40.0
+   },
+   "final_train_return": 2.4858
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.6494000000000004,
+    "success": 1.0,
+    "marks": 3.506,
+    "recollect": 0.0,
+    "steps": 32.314
+   },
+   "eval_scrambled": {
+    "return": 0.8576,
+    "success": 1.0,
+    "marks": 5.144,
+    "recollect": 1.628,
+    "steps": 33.928
+   },
+   "final_train_return": 2.4886000000000004
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.7463999999999995,
+    "success": 1.0,
+    "marks": 2.536,
+    "recollect": 0.0,
+    "steps": 25.962
+   },
+   "eval_scrambled": {
+    "return": 1.8026,
+    "success": 1.0,
+    "marks": 3.354,
+    "recollect": 0.862,
+    "steps": 26.454
+   },
+   "final_train_return": 2.6
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.1,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.5334,
+    "success": 0.94,
+    "marks": 3.466,
+    "recollect": 0.0,
+    "steps": 32.596
+   },
+   "eval_scrambled": {
+    "return": 1.4456,
+    "success": 0.938,
+    "marks": 4.724,
+    "recollect": 0.958,
+    "steps": 34.524
+   },
+   "final_train_return": 2.416
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.5075,
+    "success": 1.0,
+    "marks": 1.97,
+    "recollect": 0.0,
+    "steps": 26.738
+   },
+   "eval_scrambled": {
+    "return": 2.089,
+    "success": 1.0,
+    "marks": 2.324,
+    "recollect": 0.33,
+    "steps": 25.772
+   },
+   "final_train_return": 2.336
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 0.8905,
+    "success": 0.524,
+    "marks": 1.654,
+    "recollect": 0.0,
+    "steps": 36.166
+   },
+   "eval_scrambled": {
+    "return": -0.557,
+    "success": 0.494,
+    "marks": 2.668,
+    "recollect": 1.094,
+    "steps": 37.942
+   },
+   "final_train_return": 2.1715
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.25,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 25.174
+   },
+   "eval_scrambled": {
+    "return": 1.22,
+    "success": 1.0,
+    "marks": 3.824,
+    "recollect": 0.824,
+    "steps": 26.782
+   },
+   "final_train_return": 2.098
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.493,
+    "success": 1.0,
+    "marks": 2.028,
+    "recollect": 0.0,
+    "steps": 10.722
+   },
+   "eval_scrambled": {
+    "return": 2.2185,
+    "success": 1.0,
+    "marks": 2.254,
+    "recollect": 0.218,
+    "steps": 11.052
+   },
+   "final_train_return": 2.341
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.25,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.3785,
+    "success": 1.0,
+    "marks": 2.486,
+    "recollect": 0.0,
+    "steps": 25.016
+   },
+   "eval_scrambled": {
+    "return": 1.7965,
+    "success": 1.0,
+    "marks": 2.958,
+    "recollect": 0.464,
+    "steps": 25.506
+   },
+   "final_train_return": 2.184
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.504,
+    "success": 1.0,
+    "marks": 0.992,
+    "recollect": 0.0,
+    "steps": 10.702
+   },
+   "eval_scrambled": {
+    "return": 2.174,
+    "success": 1.0,
+    "marks": 1.212,
+    "recollect": 0.22,
+    "steps": 11.222
+   },
+   "final_train_return": 2.337
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 2.517,
+    "success": 1.0,
+    "marks": 0.966,
+    "recollect": 0.0,
+    "steps": 11.866
+   },
+   "eval_scrambled": {
+    "return": 2.512,
+    "success": 1.0,
+    "marks": 0.976,
+    "recollect": 0.0,
+    "steps": 11.878
+   },
+   "final_train_return": 2.314
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 24.046
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 24.694
+   },
+   "final_train_return": 2.841
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 10.772
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 10.754
+   },
+   "final_train_return": 2.83
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.5,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.462
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.522
+   },
+   "final_train_return": 2.817
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 0,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 9.47
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 9.464
+   },
+   "final_train_return": 2.8254
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 1,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.546
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.51
+   },
+   "final_train_return": 2.77
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 2,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.284
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.348
+   },
+   "final_train_return": 2.847
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 3,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 10.508
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 10.552
+   },
+   "final_train_return": 2.8453999999999997
+  },
+  {
+   "marks": true,
+   "k": 2,
+   "interrupt": 0.0,
+   "mark_cost": 0.9,
+   "wipe": 0.0,
+   "exp": "e2",
+   "seed": 4,
+   "episodes": 20000,
+   "eval_episodes": 500,
+   "eval": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.45
+   },
+   "eval_scrambled": {
+    "return": 3.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 11.35
+   },
+   "final_train_return": 2.782
+  }
+ ]
+}

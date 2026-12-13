@@ -9,10 +9,13 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 
 ## R1 – Toy testbed (fast, CPU)
 - [x] Project skeleton, CI
-- [ ] Grid "visit each item once" task with optional markable objects (in progress: first version exists)
-- [ ] Internal-memory-budget wrapper (k bits / k-dim state, cost per bit)
-- [ ] Tabular / small-network RL (from scratch): memoryless, finite-state controller, recurrent baseline
-- [ ] First result: does the agent learn to mark objects when memory is costly? Plots in `docs/`
+- [x] Grid "visit each item once" task with optional markable objects, combined collect-and-mark action, mark cost, interruptions, mark-erasure probe
+- [x] Internal-memory budget: k-bit finite-state controller with memory wipes (`src/wam/agents/fsc.py`)
+- [ ] Soft cost per bit (λ·k in the reward) and a k-dim continuous-state version
+- [x] Tabular RL from scratch: memoryless + finite-state controller, Sarsa(λ)
+- [ ] Small recurrent (GRU) baseline trained with policy gradient, to check that H3 is not an artifact of tabular Sarsa
+- [x] First result: does the agent learn to mark objects when memory is costly? `docs/r1_first_result.md`
+- [ ] Scaling in N items (H4) and separate COLLECT/MARK ablation
 
 ## R2 – MuJoCo manipulation tasks
 - [ ] Task A: process each of N objects exactly once (objects can be nudged / rotated as markers)

@@ -17,7 +17,8 @@ Humans constantly offload memory onto their surroundings: pushing finished items
 
 ## Layout
 - `src/wam/envs/` – tasks (toy grid tasks first, then MuJoCo manipulation)
-- `src/wam/agents/` – policies and training code (planned)
+- `src/wam/agents/` – policies and training code (tabular finite-state controller)
+- `experiments/` – scripts that produce the results in `docs/`
 - `docs/` – related work, novelty notes, experiment reports
 - `notebooks/` – GPU training notebooks for Kaggle/Colab (planned)
 

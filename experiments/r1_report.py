@@ -1,0 +1,62 @@
+"""Summarize R1 JSON results into markdown tables (mean ± std over seeds).
+
+Usage: python experiments/r1_report.py docs/results/r1
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+KEYS = ["marks", "k", "interrupt", "mark_cost", "wipe"]
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text())
+
+
+def summarize(runs: list[dict], fields: list[str]) -> list[tuple[dict, dict]]:
+    groups = defaultdict(list)
+    for r in runs:
+        groups[tuple(r[k] for k in KEYS)].append(r)
+    rows = []
+    for key, rs in groups.items():
+        stats = {}
+        for f in fields:
+            src, name = f.split(".")
+            vals = np.array([r[src][name] for r in rs])
+            stats[f] = (vals.mean(), vals.std(), len(vals))
+        rows.append((dict(zip(KEYS, key)), stats))
+    return rows
+
+
+def table(rows, show: list[str], fields: list[str]) -> str:
+    head = "| " + " | ".join(show + fields) + " |"
+    sep = "|" + "---|" * (len(show) + len(fields))
+    lines = [head, sep]
+    for cfg, st in rows:
+        cells = [str(cfg[s]) for s in show]
+        cells += [f"{m:.2f} ± {s:.2f}" for m, s, _ in (st[f] for f in fields)]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    d = Path(sys.argv[1])
+    f = ["eval.success", "eval.return", "eval.marks", "eval.recollect",
+         "eval_scrambled.return", "eval_scrambled.recollect"]
+    for name, show in [("e1_memory_vs_marks", ["interrupt", "marks", "k"]),
+                       ("e2_mark_cost", ["k", "mark_cost"]),
+                       ("e3_memory_wipe", ["marks", "wipe"])]:
+        data = load(d / f"{name}.json")
+        print(f"### {name}\n\n`{data['meta']['command']}` at commit {data['meta']['commit']}\n")
+        rows = sorted(summarize(data["runs"], f), key=lambda r: tuple(r[0][s] for s in show))
+        print(table(rows, show, f) + "\n")
+
+
+if __name__ == "__main__":
+    main()
