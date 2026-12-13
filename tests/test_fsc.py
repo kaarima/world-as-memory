@@ -99,3 +99,12 @@ def test_clear_marks_at_erases_notes():
     assert env.marks[0]
     env.step(RIGHT)
     assert not env.marks.any() and env.collected[0]
+
+
+def test_separate_note_ablation_disables_combined_mark():
+    env = VisitOnce(length=4, n_items=4, combined_note=False, seed=0)
+    env.reset()
+    _, r, _ = env.step(COLLECT_MARK)
+    assert r == 1.0 and env.collected[0] and not env.marks[0]
+    env.step(MARK)
+    assert env.marks[0]

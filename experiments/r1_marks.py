@@ -1,7 +1,7 @@
 """R1 first result: do tabular agents learn to mark items when internal memory is scarce?
 
 Usage:
-    python experiments/r1_marks.py --out docs/results/r1 [--episodes 20000] [--seeds 5]
+    python experiments/r1_marks.py --out docs/results/r1 [--episodes 20000] [--seeds 5] [--only e4 e5]
 
 Writes one JSON per experiment and figures to docs/figures/. CPU only, a few minutes.
 """
@@ -27,7 +27,10 @@ SCRAMBLE_STEP = 10
 
 def run(cfg: dict) -> dict:
     env = VisitOnce(
-        **BASE,
+        length=cfg.get("length", BASE["length"]),
+        n_items=cfg.get("n_items", BASE["n_items"]),
+        max_steps=cfg.get("max_steps", BASE["max_steps"]),
+        combined_note=cfg.get("combined_note", True),
         allow_marks=cfg["marks"],
         mark_cost=cfg["mark_cost"],
         interrupt_prob=cfg["interrupt"],
@@ -74,6 +77,17 @@ def experiments(episodes: int, seeds: int, eval_episodes: int) -> dict[str, list
             "e3", marks=[False, True], k=[2], interrupt=[0.0],
             mark_cost=[0.02], wipe=[0.0, 0.05, 0.2], **common,
         ),
+        # Ablation: a note needs its own MARK step (no combined collect-and-mark)
+        "e4_separate_note": grid(
+            "e4", marks=[True], combined_note=[False, True], k=[0, 1, 2, 3],
+            interrupt=[0.0, 0.1], mark_cost=[0.02], wipe=[0.0], **common,
+        ),
+        # H4: scaling in the number of items (longer corridor, interruptions)
+        "e5_scaling": grid(
+            "e5", marks=[False, True], n_items=[2, 3, 4, 5], k=[0, 2, 3],
+            length=[8], max_steps=[60], interrupt=[0.1], mark_cost=[0.02], wipe=[0.0],
+            **common,
+        ),
     }
 
 
@@ -84,6 +98,7 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--eval-episodes", type=int, default=500)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--only", nargs="*", default=None, help="experiment prefixes, e.g. e4 e5")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -93,11 +108,13 @@ def main() -> None:
     exps = experiments(args.episodes, args.seeds, args.eval_episodes)
     with Pool(args.workers) as pool:
         for name, cfgs in exps.items():
+            if args.only and not any(name.startswith(p) for p in args.only):
+                continue
             results = pool.map(run, cfgs)
             meta = {"commit": commit, "base_env": BASE, "scramble_step": SCRAMBLE_STEP,
                     "command": "python experiments/r1_marks.py " + " ".join(
                         f"--{k.replace('_', '-')} {v}" for k, v in vars(args).items()
-                        if k != "workers")}
+                        if k not in ("workers", "only")) + f" --only {name[:2]}"}
             (out / f"{name}.json").write_text(json.dumps({"meta": meta, "runs": results}, indent=1))
             print(f"{name}: {len(results)} runs")
 

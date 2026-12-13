@@ -15,6 +15,8 @@ With probability ``interrupt_prob`` per step the agent is moved to a random
 cell (an interruption), so it has to re-identify collected items.
 If ``clear_marks_at`` is set, all marks are erased after that step (someone
 else tidied the scene): a probe of how much a policy relies on its notes.
+With ``combined_note=False`` COLLECT_MARK does not mark (it is a plain
+COLLECT), so a note always takes a separate MARK step (ablation).
 """
 
 from __future__ import annotations
@@ -36,6 +38,7 @@ class VisitOnce:
     mark_cost: float = 0.0
     interrupt_prob: float = 0.0
     clear_marks_at: int | None = None
+    combined_note: bool = True
     seed: int | None = None
     rng: np.random.Generator = field(init=False)
 
@@ -98,7 +101,7 @@ class VisitOnce:
             reward = self._write_mark()
         elif action == COLLECT_MARK:
             reward = self._collect()
-            if self.items[p]:
+            if self.items[p] and self.combined_note:
                 reward += self._write_mark()
         elif action == DONE:
             done = True
