@@ -13,6 +13,8 @@ processed object down slightly to the side). Each mark write costs
 
 With probability ``interrupt_prob`` per step the agent is moved to a random
 cell (an interruption), so it has to re-identify collected items.
+If ``clear_marks_at`` is set, all marks are erased after that step (someone
+else tidied the scene): a probe of how much a policy relies on its notes.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ class VisitOnce:
     max_steps: int = 64
     mark_cost: float = 0.0
     interrupt_prob: float = 0.0
+    clear_marks_at: int | None = None
     seed: int | None = None
     rng: np.random.Generator = field(init=False)
 
@@ -52,6 +55,7 @@ class VisitOnce:
         self.pos = 0
         self.t = 0
         self.n_marks = 0
+        self.n_recollect = 0
         return self._obs()
 
     def _obs(self) -> np.ndarray:
@@ -76,6 +80,7 @@ class VisitOnce:
         if not self.items[p]:
             return 0.0
         reward = -1.0 if self.collected[p] else 1.0
+        self.n_recollect += int(self.collected[p])
         self.collected[p] = True
         return reward
 
@@ -100,6 +105,8 @@ class VisitOnce:
             reward = -float(np.sum(self.items & ~self.collected))
         if not done and self.interrupt_prob > 0 and self.rng.random() < self.interrupt_prob:
             self.pos = int(self.rng.integers(self.length))
+        if self.clear_marks_at is not None and self.t == self.clear_marks_at:
+            self.marks[:] = False
         if self.t >= self.max_steps and not done:
             done = True
             reward += -float(np.sum(self.items & ~self.collected))

@@ -90,3 +90,12 @@ def test_scripted_memoryless_collect_mark_policy():
         obs, _, _ = env.step(COLLECT_MARK if item and not mark else RIGHT)
     assert env.success() and env.n_marks == 3
     assert not np.any(env.collected & ~env.items)
+
+
+def test_clear_marks_at_erases_notes():
+    env = VisitOnce(length=4, n_items=4, clear_marks_at=2, seed=0)
+    env.reset()
+    env.step(COLLECT_MARK)
+    assert env.marks[0]
+    env.step(RIGHT)
+    assert not env.marks.any() and env.collected[0]

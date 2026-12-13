@@ -78,7 +78,13 @@ class FSCAgent:
                 trace[s, u] = 1.0  # replacing traces
                 self.q += self.alpha * delta * trace
             s, u = s2, u2
-        return {"return": total, "success": env.success(), "marks": env.n_marks, "steps": env.t}
+        return {
+            "return": total,
+            "success": float(env.success()),
+            "marks": float(getattr(env, "n_marks", 0)),
+            "recollect": float(getattr(env, "n_recollect", 0)),
+            "steps": float(env.t),
+        }
 
     def train(self, env, episodes: int, eps_start: float = 0.3, eps_end: float = 0.01) -> list[float]:
         returns = []
