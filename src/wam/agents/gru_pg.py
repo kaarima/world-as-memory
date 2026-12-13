@@ -1,0 +1,269 @@
+"""Recurrent (GRU) actor-critic trained with policy gradient, in NumPy.
+
+Internal-memory baseline with a continuous hidden state of size ``hidden``.
+Episodes are collected in batches; the loss per step is
+
+    -log pi(a_t | h_t) * A_t + c_v / 2 * (v_t - G_t)^2 - beta * H(pi(. | h_t))
+
+with Monte-Carlo returns G_t and advantages A_t = G_t - v_t (no gradient
+through A_t). Gradients use backpropagation through time over full episodes;
+the update is Adam with gradient-norm clipping.
+
+``wipe_prob`` resets the hidden state to zero between steps (memory loss), as
+in ``FSCAgent``.
+
+Envs must expose ``reset()``, ``step(a) -> (obs, r, done)``, ``success()`` and
+a feature vector observation; ``encode`` turns an env into the input vector.
+"""
+
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+import numpy as np
+
+GATES = ("z", "r", "n")
+
+
+def sigmoid(x: np.ndarray) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def encode_visit_once(env) -> np.ndarray:
+    """One-hot position + [item here, mark here]."""
+    x = np.zeros(env.length + 2)
+    x[env.pos] = 1.0
+    x[env.length] = float(env.items[env.pos])
+    x[env.length + 1] = float(env.marks[env.pos])
+    return x
+
+
+@dataclass
+class GRUPolicy:
+    n_in: int
+    n_actions: int
+    hidden: int = 16
+    seed: int | None = None
+    params: dict = field(init=False)
+
+    def __post_init__(self) -> None:
+        rng = np.random.default_rng(self.seed)
+        d, h, a = self.n_in, self.hidden, self.n_actions
+        p = {}
+        for g in GATES:
+            p[f"W{g}"] = rng.normal(0, 1 / np.sqrt(d), (d, h))
+            p[f"U{g}"] = rng.normal(0, 1 / np.sqrt(h), (h, h))
+            p[f"b{g}"] = np.zeros(h)
+        p["Wp"] = rng.normal(0, 0.01, (h, a))
+        p["bp"] = np.zeros(a)
+        p["wv"] = rng.normal(0, 0.01, (h, 1))
+        p["bv"] = np.zeros(1)
+        self.params = p
+
+    def cell(self, x: np.ndarray, h: np.ndarray) -> tuple[np.ndarray, dict]:
+        p = self.params
+        z = sigmoid(x @ p["Wz"] + h @ p["Uz"] + p["bz"])
+        r = sigmoid(x @ p["Wr"] + h @ p["Ur"] + p["br"])
+        n = np.tanh(x @ p["Wn"] + (r * h) @ p["Un"] + p["bn"])
+        h_new = (1 - z) * n + z * h
+        return h_new, {"x": x, "h": h, "z": z, "r": r, "n": n, "h_new": h_new}
+
+    def heads(self, h: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        p = self.params
+        logits = h @ p["Wp"] + p["bp"]
+        logits = logits - logits.max(axis=-1, keepdims=True)
+        probs = np.exp(logits)
+        probs /= probs.sum(axis=-1, keepdims=True)
+        value = (h @ p["wv"] + p["bv"])[..., 0]
+        return probs, value
+
+    def backward(self, cache: list[dict], keep: np.ndarray, dlogits: np.ndarray,
+                 dvalue: np.ndarray) -> dict:
+        """BPTT. cache[t] from ``cell``; keep[t] (B,) masks the hidden passed to t+1;
+        dlogits (T, B, A) and dvalue (T, B) are loss gradients at each step."""
+        p = self.params
+        g = {k: np.zeros_like(v) for k, v in p.items()}
+        dh_next = np.zeros_like(cache[0]["h"])
+        for t in reversed(range(len(cache))):
+            c = cache[t]
+            hn = c["h_new"]
+            g["Wp"] += hn.T @ dlogits[t]
+            g["bp"] += dlogits[t].sum(0)
+            g["wv"] += hn.T @ dvalue[t][:, None]
+            g["bv"] += dvalue[t].sum(keepdims=True)
+            dh = dlogits[t] @ p["Wp"].T + dvalue[t][:, None] @ p["wv"].T + keep[t][:, None] * dh_next
+            z, r, n, h, x = c["z"], c["r"], c["n"], c["h"], c["x"]
+            dn = dh * (1 - z)
+            dz = dh * (h - n)
+            dh_prev = dh * z
+            da_n = dn * (1 - n**2)
+            g["Wn"] += x.T @ da_n
+            g["Un"] += (r * h).T @ da_n
+            g["bn"] += da_n.sum(0)
+            drh = da_n @ p["Un"].T
+            dr = drh * h
+            dh_prev += drh * r
+            da_z = dz * z * (1 - z)
+            g["Wz"] += x.T @ da_z
+            g["Uz"] += h.T @ da_z
+            g["bz"] += da_z.sum(0)
+            dh_prev += da_z @ p["Uz"].T
+            da_r = dr * r * (1 - r)
+            g["Wr"] += x.T @ da_r
+            g["Ur"] += h.T @ da_r
+            g["br"] += da_r.sum(0)
+            dh_prev += da_r @ p["Ur"].T
+            dh_next = dh_prev
+        return g
+
+
+def pg_loss_grads(probs, values, actions, returns, mask, value_coef, entropy_coef):
+    """Per-step gradients of the actor-critic loss w.r.t. logits and values.
+
+    probs (T,B,A), values/returns/mask (T,B), actions (T,B) int. Normalized by the
+    number of valid steps. Returns (loss, dlogits, dvalue)."""
+    n_valid = max(1.0, mask.sum())
+    T, B, A = probs.shape
+    onehot = np.zeros_like(probs)
+    np.put_along_axis(onehot, actions[..., None], 1.0, axis=-1)
+    adv = (returns - values) * mask
+    logp = np.log(np.clip(probs, 1e-12, None))
+    ent = -(probs * logp).sum(-1)
+    logp_a = (logp * onehot).sum(-1)
+    loss = (-(logp_a * adv) + 0.5 * value_coef * (values - returns) ** 2 * mask
+            - entropy_coef * ent * mask).sum() / n_valid
+    dlogits = (probs - onehot) * adv[..., None]
+    dlogits += entropy_coef * probs * (logp + ent[..., None]) * mask[..., None]
+    dvalue = value_coef * (values - returns) * mask
+    return loss, dlogits / n_valid, dvalue / n_valid
+
+
+@dataclass
+class Adam:
+    lr: float = 3e-3
+    b1: float = 0.9
+    b2: float = 0.999
+    eps: float = 1e-8
+    t: int = 0
+    m: dict = field(default_factory=dict)
+    v: dict = field(default_factory=dict)
+
+    def step(self, params: dict, grads: dict) -> None:
+        self.t += 1
+        for k, gk in grads.items():
+            self.m[k] = self.b1 * self.m.get(k, 0) + (1 - self.b1) * gk
+            self.v[k] = self.b2 * self.v.get(k, 0) + (1 - self.b2) * gk**2
+            mh = self.m[k] / (1 - self.b1**self.t)
+            vh = self.v[k] / (1 - self.b2**self.t)
+            params[k] -= self.lr * mh / (np.sqrt(vh) + self.eps)
+
+
+@dataclass
+class GRUAgent:
+    n_in: int
+    n_actions: int
+    hidden: int = 16
+    encode: callable = encode_visit_once
+    gamma: float = 0.99
+    lr: float = 3e-3
+    batch: int = 32
+    value_coef: float = 0.5
+    entropy_start: float = 0.05
+    entropy_end: float = 0.005
+    clip: float = 1.0
+    wipe_prob: float = 0.0
+    seed: int | None = None
+
+    def __post_init__(self) -> None:
+        self.rng = np.random.default_rng(self.seed)
+        self.policy = GRUPolicy(self.n_in, self.n_actions, self.hidden, seed=self.seed)
+        self.opt = Adam(lr=self.lr)
+
+    def rollout(self, envs: list, greedy: bool = False, record: bool = True) -> dict:
+        """Run one episode in each env (in parallel)."""
+        B, H = len(envs), self.hidden
+        for e in envs:
+            e.reset()
+        h = np.zeros((B, H))
+        alive = np.ones(B, dtype=bool)
+        caches, keeps, probs_l, vals_l, acts, rews, masks = [], [], [], [], [], [], []
+        totals = np.zeros(B)
+        while alive.any():
+            x = np.stack([self.encode(e) for e in envs])
+            h_new, cache = self.policy.cell(x, h)
+            probs, value = self.policy.heads(h_new)
+            if greedy:
+                a = probs.argmax(-1)
+            else:
+                cum = probs.cumsum(-1)
+                a = (self.rng.random((B, 1)) > cum).sum(-1).clip(0, self.n_actions - 1)
+            r = np.zeros(B)
+            now_alive = alive.copy()
+            for i, e in enumerate(envs):
+                if alive[i]:
+                    _, r[i], done = e.step(int(a[i]))
+                    if done:
+                        alive[i] = False
+            totals += r
+            keep = (self.rng.random(B) >= self.wipe_prob).astype(float) if self.wipe_prob else np.ones(B)
+            if record:
+                caches.append(cache)
+                keeps.append(keep)
+                probs_l.append(probs)
+                vals_l.append(value)
+                acts.append(a)
+                rews.append(r)
+                masks.append(now_alive.astype(float))
+            h = h_new * keep[:, None]
+        out = {
+            "return": totals,
+            "success": np.array([float(e.success()) for e in envs]),
+            "marks": np.array([float(getattr(e, "n_marks", 0)) for e in envs]),
+            "recollect": np.array([float(getattr(e, "n_recollect", 0)) for e in envs]),
+            "steps": np.array([float(e.t) for e in envs]),
+        }
+        if record:
+            out.update(cache=caches, keep=np.array(keeps), probs=np.array(probs_l),
+                       values=np.array(vals_l), actions=np.array(acts),
+                       rewards=np.array(rews), mask=np.array(masks))
+        return out
+
+    def update(self, ro: dict, entropy_coef: float) -> float:
+        rew, mask = ro["rewards"], ro["mask"]
+        G = np.zeros_like(rew)
+        running = np.zeros(rew.shape[1])
+        for t in reversed(range(len(rew))):
+            running = rew[t] + self.gamma * running * mask[t]
+            G[t] = running
+        loss, dlogits, dvalue = pg_loss_grads(
+            ro["probs"], ro["values"], ro["actions"], G, mask, self.value_coef, entropy_coef
+        )
+        grads = self.policy.backward(ro["cache"], ro["keep"], dlogits, dvalue)
+        norm = np.sqrt(sum((g**2).sum() for g in grads.values()))
+        if norm > self.clip:
+            grads = {k: g * self.clip / norm for k, g in grads.items()}
+        self.opt.step(self.policy.params, grads)
+        return float(loss)
+
+    def train(self, env, episodes: int) -> list[float]:
+        envs = [copy.deepcopy(env) for _ in range(self.batch)]
+        for i, e in enumerate(envs):
+            e.rng = np.random.default_rng(self.rng.integers(1 << 31) + i)
+        n_iter = max(1, episodes // self.batch)
+        curve = []
+        for it in range(n_iter):
+            frac = it / max(1, n_iter - 1)
+            beta = self.entropy_start + (self.entropy_end - self.entropy_start) * frac
+            ro = self.rollout(envs)
+            self.update(ro, beta)
+            curve.append(float(ro["return"].mean()))
+        return curve
+
+    def evaluate(self, env, episodes: int = 200, greedy: bool = False) -> dict:
+        """Stochastic by default: a greedy recurrent policy can get stuck in loops."""
+        envs = [copy.deepcopy(env) for _ in range(episodes)]
+        for i, e in enumerate(envs):
+            e.rng = np.random.default_rng((env.seed or 0) * 100_003 + i)
+        ro = self.rollout(envs, greedy=greedy, record=False)
+        return {k: float(ro[k].mean()) for k in ("return", "success", "marks", "recollect", "steps")}

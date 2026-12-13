@@ -12,7 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-KEYS = ["marks", "k", "interrupt", "mark_cost", "wipe"]
+KEYS = ["marks", "combined_note", "n_items", "k", "interrupt", "mark_cost", "wipe"]
+DEFAULTS = {"combined_note": True, "n_items": 3}
 
 
 def load(path: Path) -> dict:
@@ -22,7 +23,7 @@ def load(path: Path) -> dict:
 def summarize(runs: list[dict], fields: list[str]) -> list[tuple[dict, dict]]:
     groups = defaultdict(list)
     for r in runs:
-        groups[tuple(r[k] for k in KEYS)].append(r)
+        groups[tuple(r.get(k, DEFAULTS.get(k)) for k in KEYS)].append(r)
     rows = []
     for key, rs in groups.items():
         stats = {}
@@ -51,7 +52,11 @@ def main() -> None:
          "eval_scrambled.return", "eval_scrambled.recollect"]
     for name, show in [("e1_memory_vs_marks", ["interrupt", "marks", "k"]),
                        ("e2_mark_cost", ["k", "mark_cost"]),
-                       ("e3_memory_wipe", ["marks", "wipe"])]:
+                       ("e3_memory_wipe", ["marks", "wipe"]),
+                       ("e4_separate_note", ["interrupt", "combined_note", "k"]),
+                       ("e5_scaling", ["n_items", "marks", "k"])]:
+        if not (d / f"{name}.json").exists():
+            continue
         data = load(d / f"{name}.json")
         print(f"### {name}\n\n`{data['meta']['command']}` at commit {data['meta']['commit']}\n")
         rows = sorted(summarize(data["runs"], f), key=lambda r: tuple(r[0][s] for s in show))
