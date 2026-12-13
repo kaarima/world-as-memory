@@ -1,5 +1,7 @@
 # R1 first result: tabular agents learn to leave notes when internal memory is scarce
 
+> **Update (session 3, same day): finding 2 is weaker than first stated.** With a GRU of 64 hidden units, internal memory handles interruptions as well as notes do. Notes keep a clear advantage only (a) when internal capacity is small and (b) when internal memory is *lost* (wipes), at every capacity tested. See "Follow-up" below.
+
 Date: 2026-12-13. Everything here is a toy (1D corridor, tabular Sarsa(λ)); it tests the logic of the hypotheses, not manipulation.
 
 ## Setup
@@ -9,20 +11,22 @@ Date: 2026-12-13. Everything here is a toy (1D corridor, tabular Sarsa(λ)); it 
 - Evaluation: greedy policy, 500 episodes on a fresh env seed. **Scramble probe**: same policy, all marks erased after step 10 (someone tidied up).
 - 5 seeds per cell, mean ± std across seeds. Success = every item collected at least once (does not penalize re-collection; see return and re-collections).
 
-Reproduce (CPU, ~8 min on 2 cores):
+Reproduce (CPU, 2 cores: e1–e3 ~8 min, e4 ~4 min, e5 ~10 min, e6 ~25 min):
 
-    python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500
+    python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500 --only e1 e2 e3
+    python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500 --only e4 e5
+    python experiments/r1_gru.py --out docs/results/r1 --episodes 96000 --seeds 5 --eval-episodes 500
     python experiments/r1_report.py docs/results/r1
     python experiments/r1_plots.py docs/results/r1 docs/figures
 
-Seeds 0–4 (train), 10 000+seed (eval), 20 000+seed (scramble). Results produced at commit `4923cee`; raw per-seed JSON in `docs/results/r1/`.
+Seeds 0–4 (train), 10 000+seed (eval), 20 000+seed (scramble). e1–e3 produced at commit `4923cee`, e4–e5 at `ff9569e`, e6 at `d89732c` (each JSON records its command and commit); raw per-seed JSON in `docs/results/r1/`.
 
 ![notes vs internal memory](figures/r1_notes_vs_internal_memory.png)
 ![note cost crossover](figures/r1_note_cost_crossover.png)
 
 ## Findings
 1. **H1 (substitution) holds in the toy.** With no internal memory (k=0) the agent fails without notes (success 0.00) and succeeds with them (1.00, return 2.91 ± 0.01). It learns to write notes from reward alone; nothing rewards marking itself.
-2. **H3 (robustness) holds, clearly.** With interruptions (random teleport, p=0.1 per step), notes beat internal memory at every budget: k=3 internal only reaches 0.66 ± 0.09 success vs 0.96 ± 0.01 with notes; a memoryless agent with notes (0.85 ± 0.17) beats 3 bits of internal memory without them. Under internal-memory wipes (p=0.2 per step, k=2) internal-only drops to 0.55 ± 0.18, with notes stays at 0.96 ± 0.01.
+2. **H3 (robustness) holds for tabular agents; only partly for a GRU (see Follow-up).** With interruptions (random teleport, p=0.1 per step), notes beat internal memory at every budget: k=3 internal only reaches 0.66 ± 0.09 success vs 0.96 ± 0.01 with notes; a memoryless agent with notes (0.85 ± 0.17) beats 3 bits of internal memory without them. Under internal-memory wipes (p=0.2 per step, k=2) internal-only drops to 0.55 ± 0.18, with notes stays at 0.96 ± 0.01.
 3. **H2 (trade-off) holds: a clean crossover.** With k=2, notes per episode fall from 8.1 (cost 0) to 0.4 (cost 0.5) and 0.0 (cost 0.9), and the agent switches to internal memory with no loss (return 3.00). With k=0 the agent keeps writing ~3 notes (one per item) even when each costs 0.9 — it has no alternative.
 4. **H5 (fragility) is real.** Erasing notes mid-episode causes re-collections (e.g. interruptions, k=0: return 2.50 → 0.70, 1.75 re-collections per episode). Agents with spare internal memory (k=3) **still rely on the notes** when notes are cheap (1.83 re-collections after erasure): they do not keep an internal backup.
 
@@ -31,8 +35,37 @@ Seeds 0–4 (train), 10 000+seed (eval), 20 000+seed (scramble). Results produce
 - **Without interruptions the task needs only ~1 bit** (remember "I just collected here"); k=1 already gets 0.84 and k=2 gets 1.00. The substantive evidence is the interruption / wipe setting.
 - **The combined `COLLECT_MARK` action matters.** With separate COLLECT and MARK a memoryless deterministic policy cannot solve the task (identical observation before and after COLLECT). We gave the agent the combined action on purpose (a note is a variant of how the object is put down); this design choice must be stated and ablated.
 - **Success rate hides the scramble effect** (it counts items collected at least once). Use return and re-collections for the probe. Re-collections after erasure also depend on whether the policy revisits cells, so a low number (k=0, cost 0.9) can mean "never comes back", not "does not rely on notes".
-- Tabular Sarsa(λ) is not optimal for POMDPs; internal-memory agents might do better with a better learner (e.g. policy gradient, or a GRU). R3 baselines must check this before claiming H3 in general.
-- One environment size (L=6, N=3). Scaling in N (H4) not tested yet.
+- Tabular Sarsa(λ) is not optimal for POMDPs. Checked in the follow-up: a GRU does much better without notes.
+
+## Follow-up (session 3): ablation, scaling, GRU baseline
+
+![ablation and scaling](figures/r1_ablation_scaling.png)
+![GRU capacity](figures/r1_gru_capacity.png)
+
+**E4: note as a separate step (ablation of the combined collect-and-mark action).** With `combined_note=False` a note costs its own MARK step.
+- k=0 fails (success 0.00), as predicted: the observation is the same before and after COLLECT, so a memoryless policy cannot do "collect, then mark".
+- With k≥1 the agent still learns to write notes (2–3 per episode without interruptions, close to one per item and less over-marking than with the combined action; 5–6 with interruptions).
+- With interruptions, separate notes help less than combined ones: success 0.54 / 0.75 / 0.68 for k=1/2/3, against 0.89 / 0.94 / 0.96 combined and 0.19 / 0.51 / 0.66 without notes.
+- **Implication for R2:** what matters is that the note is a cheap variant of an action the robot does anyway (where and how an object is put down). In the MuJoCo tasks, design notes as variants of the place pose, not as extra primitives.
+
+**E5: scaling in the number of items** (corridor of 8, 60 steps, interruptions p=0.1, tabular).
+- Without notes, success falls with N even with 3 bits: 0.24 → 0.15 → 0.06 → 0.06 for N = 2…5.
+- With notes and k=3: 0.94 → 0.94 → 0.91 → 0.88, nearly flat.
+- With notes and k=0: 0.86 → 0.80 → 0.62 → 0.61. The memoryless agent struggles with navigation in the longer corridor (which way to sweep), not with remembering items. So a few internal bits are still useful *alongside* notes.
+- This supports H4 for the tabular learner (for N≤5 only). The GRU version of this scaling test is not run yet.
+
+**E6: GRU actor-critic baseline** (NumPy, BPTT, 96 000 episodes, hidden 4/16/64, sampled actions at evaluation).
+- **Interruptions:** without notes, return is 0.43 / 2.68 / 2.96 for 4 / 16 / 64 units; with notes 2.89 / 2.93 / 2.94. **At 64 units internal memory matches notes (negative result for H3).** The tabular gap came from limited capacity and a weak learner, not from interruptions as such.
+- **Memory wipes (p=0.2 per step):** without notes 0.28 / 0.82 / 0.97 success, return −0.13 / 2.03 / 2.21 (re-collections after a wipe); with notes 0.99–1.00 success, return 2.90–2.94 at every size. **Robustness to internal-state loss is where notes clearly win.**
+- **Reliance on notes shrinks with capacity:** after notes are erased, re-collections drop from 2.41 (4 units) to 0.76 (64 units) with interruptions. Large networks keep an internal backup, while small ones rely entirely on the notes. Large GRUs also write almost exactly one note per item (3.1 per episode).
+
+**Revised claims (proposed):**
+1. Learned physical notes substitute for internal memory *capacity*. This is the write-side counterpart of Martin et al. 2026; supported for both learners.
+2. Notes make policies robust to *loss* of internal state (restarts, handovers). Supported at every capacity tested.
+3. Notes do **not** beat a large enough recurrent memory on interruptions alone. Report this.
+4. Notes are fragile to erasure; reliance falls with capacity.
+
+**Still open:** the GRU scaling in N; soft per-bit cost for the GRU (e.g. an information bottleneck on h); more seeds where variance is large (tabular k=0).
 
 ## Tables
 ### e1_memory_vs_marks
@@ -87,4 +120,77 @@ Seeds 0–4 (train), 10 000+seed (eval), 20 000+seed (scramble). Results produce
 | True | 0.0 | 0.99 ± 0.02 | 2.86 ± 0.05 | 5.96 ± 1.21 | 0.00 ± 0.00 | 1.71 ± 0.31 | 1.13 ± 0.31 |
 | True | 0.05 | 0.96 ± 0.04 | 2.76 ± 0.11 | 8.10 ± 1.83 | 0.00 ± 0.01 | 1.73 ± 0.21 | 0.99 ± 0.24 |
 | True | 0.2 | 0.96 ± 0.01 | 2.79 ± 0.06 | 6.06 ± 1.79 | 0.00 ± 0.00 | 1.66 ± 0.17 | 1.12 ± 0.15 |
+
+### e4_separate_note
+
+`python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500 --only e4` at commit ff9569e
+
+| interrupt | combined_note | k | eval.success | eval.return | eval.marks | eval.recollect | eval_scrambled.return | eval_scrambled.recollect |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 | False | 0 | 0.00 ± 0.00 | -3.01 ± 0.01 | 0.50 ± 0.33 | 0.00 ± 0.00 | -3.02 ± 0.01 | 0.00 ± 0.00 |
+| 0.0 | False | 1 | 1.00 ± 0.00 | 2.94 ± 0.02 | 2.90 ± 1.09 | 0.00 ± 0.00 | 2.73 ± 0.16 | 0.20 ± 0.14 |
+| 0.0 | False | 2 | 1.00 ± 0.00 | 2.94 ± 0.01 | 2.92 ± 0.43 | 0.00 ± 0.00 | 2.65 ± 0.16 | 0.24 ± 0.14 |
+| 0.0 | False | 3 | 1.00 ± 0.00 | 2.96 ± 0.03 | 1.86 ± 1.44 | 0.00 ± 0.00 | 2.83 ± 0.28 | 0.12 ± 0.25 |
+| 0.0 | True | 0 | 1.00 ± 0.00 | 2.91 ± 0.01 | 4.71 ± 0.41 | 0.00 ± 0.00 | 2.43 ± 0.15 | 0.45 ± 0.14 |
+| 0.0 | True | 1 | 0.99 ± 0.02 | 2.89 ± 0.04 | 4.75 ± 0.58 | 0.00 ± 0.00 | 2.02 ± 0.70 | 0.80 ± 0.56 |
+| 0.0 | True | 2 | 0.99 ± 0.02 | 2.86 ± 0.05 | 5.96 ± 1.21 | 0.00 ± 0.00 | 1.71 ± 0.31 | 1.13 ± 0.31 |
+| 0.0 | True | 3 | 1.00 ± 0.00 | 2.89 ± 0.02 | 5.52 ± 1.13 | 0.00 ± 0.00 | 1.93 ± 0.27 | 0.94 ± 0.26 |
+| 0.1 | False | 0 | 0.00 ± 0.00 | -3.04 ± 0.01 | 2.02 ± 0.65 | 0.00 ± 0.00 | -3.06 ± 0.02 | 0.00 ± 0.00 |
+| 0.1 | False | 1 | 0.54 ± 0.21 | 1.54 ± 0.56 | 4.72 ± 0.66 | 0.18 ± 0.05 | 0.91 ± 0.48 | 0.92 ± 0.21 |
+| 0.1 | False | 2 | 0.75 ± 0.10 | 2.10 ± 0.26 | 6.11 ± 1.77 | 0.20 ± 0.07 | 1.33 ± 0.10 | 1.06 ± 0.26 |
+| 0.1 | False | 3 | 0.68 ± 0.03 | 1.67 ± 0.16 | 4.59 ± 1.45 | 0.47 ± 0.14 | 1.32 ± 0.23 | 0.96 ± 0.22 |
+| 0.1 | True | 0 | 0.85 ± 0.17 | 2.50 ± 0.54 | 6.67 ± 3.62 | 0.00 ± 0.00 | 0.70 ± 0.17 | 1.75 ± 0.32 |
+| 0.1 | True | 1 | 0.89 ± 0.03 | 2.61 ± 0.10 | 6.82 ± 2.27 | 0.00 ± 0.00 | 1.01 ± 0.14 | 1.56 ± 0.10 |
+| 0.1 | True | 2 | 0.94 ± 0.03 | 2.71 ± 0.06 | 7.23 ± 0.75 | 0.00 ± 0.00 | 1.14 ± 0.18 | 1.53 ± 0.14 |
+| 0.1 | True | 3 | 0.96 ± 0.01 | 2.80 ± 0.02 | 6.05 ± 0.58 | 0.00 ± 0.00 | 0.92 ± 0.11 | 1.83 ± 0.11 |
+
+### e5_scaling
+
+`python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500 --only e5` at commit ff9569e
+
+| n_items | marks | k | eval.success | eval.return | eval.marks | eval.recollect | eval_scrambled.return | eval_scrambled.recollect |
+|---|---|---|---|---|---|---|---|---|
+| 2 | False | 0 | 0.00 ± 0.00 | -3.88 ± 2.63 | 0.00 ± 0.00 | 2.05 ± 2.83 | -3.85 ± 2.64 | 2.02 ± 2.84 |
+| 2 | False | 2 | 0.24 ± 0.11 | -0.45 ± 0.30 | 0.00 ± 0.00 | 0.45 ± 0.15 | -0.49 ± 0.26 | 0.48 ± 0.16 |
+| 2 | False | 3 | 0.24 ± 0.15 | -0.44 ± 0.29 | 0.00 ± 0.00 | 0.44 ± 0.28 | -0.53 ± 0.24 | 0.49 ± 0.31 |
+| 2 | True | 0 | 0.86 ± 0.09 | 1.58 ± 0.20 | 5.53 ± 0.77 | 0.00 ± 0.00 | 0.53 ± 0.14 | 0.99 ± 0.18 |
+| 2 | True | 2 | 0.93 ± 0.05 | 1.69 ± 0.08 | 8.50 ± 2.34 | 0.00 ± 0.00 | 0.76 ± 0.09 | 0.89 ± 0.04 |
+| 2 | True | 3 | 0.94 ± 0.04 | 1.72 ± 0.11 | 7.63 ± 1.46 | 0.01 ± 0.01 | 0.72 ± 0.04 | 0.95 ± 0.05 |
+| 3 | False | 0 | 0.00 ± 0.00 | -3.00 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | -3.00 ± 0.00 | 0.00 ± 0.00 |
+| 3 | False | 2 | 0.12 ± 0.05 | -0.65 ± 0.50 | 0.00 ± 0.00 | 0.55 ± 0.16 | -0.59 ± 0.50 | 0.59 ± 0.21 |
+| 3 | False | 3 | 0.15 ± 0.08 | -0.48 ± 0.60 | 0.00 ± 0.00 | 0.83 ± 0.36 | -0.47 ± 0.59 | 0.81 ± 0.41 |
+| 3 | True | 0 | 0.80 ± 0.16 | 2.32 ± 0.41 | 8.24 ± 4.09 | 0.00 ± 0.00 | 0.96 ± 0.12 | 1.31 ± 0.30 |
+| 3 | True | 2 | 0.91 ± 0.05 | 2.64 ± 0.07 | 8.87 ± 1.86 | 0.00 ± 0.00 | 1.26 ± 0.08 | 1.35 ± 0.06 |
+| 3 | True | 3 | 0.94 ± 0.02 | 2.69 ± 0.04 | 7.87 ± 1.53 | 0.02 ± 0.02 | 1.15 ± 0.06 | 1.55 ± 0.04 |
+| 4 | False | 0 | 0.00 ± 0.00 | -6.59 ± 3.18 | 0.00 ± 0.00 | 2.89 ± 3.55 | -6.67 ± 3.36 | 2.97 ± 3.74 |
+| 4 | False | 2 | 0.06 ± 0.04 | -0.73 ± 0.52 | 0.00 ± 0.00 | 0.78 ± 0.29 | -0.76 ± 0.56 | 0.80 ± 0.28 |
+| 4 | False | 3 | 0.06 ± 0.04 | -0.70 ± 0.51 | 0.00 ± 0.00 | 0.71 ± 0.18 | -0.57 ± 0.41 | 0.72 ± 0.17 |
+| 4 | True | 0 | 0.62 ± 0.24 | 2.73 ± 0.84 | 7.44 ± 2.46 | 0.00 ± 0.00 | 1.19 ± 0.41 | 1.50 ± 0.37 |
+| 4 | True | 2 | 0.90 ± 0.06 | 3.55 ± 0.14 | 10.20 ± 1.95 | 0.00 ± 0.00 | 1.82 ± 0.14 | 1.68 ± 0.23 |
+| 4 | True | 3 | 0.91 ± 0.01 | 3.57 ± 0.07 | 9.63 ± 1.12 | 0.03 ± 0.05 | 1.79 ± 0.14 | 1.78 ± 0.13 |
+| 5 | False | 0 | 0.00 ± 0.00 | -8.56 ± 4.94 | 0.00 ± 0.00 | 3.99 ± 5.45 | -8.75 ± 5.31 | 4.18 ± 5.84 |
+| 5 | False | 2 | 0.03 ± 0.02 | -1.23 ± 0.95 | 0.00 ± 0.00 | 1.35 ± 0.59 | -1.26 ± 0.86 | 1.25 ± 0.47 |
+| 5 | False | 3 | 0.06 ± 0.02 | -0.33 ± 0.19 | 0.00 ± 0.00 | 1.13 ± 0.17 | -0.43 ± 0.20 | 1.12 ± 0.23 |
+| 5 | True | 0 | 0.61 ± 0.22 | 3.61 ± 0.68 | 13.20 ± 8.81 | 0.00 ± 0.00 | 1.52 ± 0.35 | 2.04 ± 0.47 |
+| 5 | True | 2 | 0.92 ± 0.03 | 4.61 ± 0.06 | 10.14 ± 1.33 | 0.00 ± 0.01 | 2.11 ± 0.07 | 2.39 ± 0.07 |
+| 5 | True | 3 | 0.88 ± 0.03 | 4.45 ± 0.07 | 10.99 ± 1.32 | 0.05 ± 0.04 | 2.25 ± 0.23 | 2.21 ± 0.21 |
+
+### e6_gru
+
+`python experiments/r1_gru.py --out docs/results/r1 --episodes 96000 --seeds 5 --eval-episodes 500` at commit d89732c
+
+| interrupt | wipe | marks | hidden | eval.success | eval.return | eval.marks | eval.recollect | eval_scrambled.return | eval_scrambled.recollect |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.0 | 0.2 | False | 4 | 0.28 ± 0.20 | -0.13 ± 0.95 | 0.00 ± 0.00 | 0.96 ± 0.25 | -0.16 ± 0.93 | 0.96 ± 0.25 |
+| 0.0 | 0.2 | False | 16 | 0.82 ± 0.14 | 2.03 ± 0.16 | 0.00 ± 0.00 | 0.56 ± 0.21 | 2.06 ± 0.18 | 0.53 ± 0.15 |
+| 0.0 | 0.2 | False | 64 | 0.97 ± 0.04 | 2.21 ± 0.06 | 0.00 ± 0.00 | 0.73 ± 0.05 | 2.20 ± 0.02 | 0.75 ± 0.06 |
+| 0.0 | 0.2 | True | 4 | 0.99 ± 0.00 | 2.90 ± 0.01 | 4.06 ± 0.22 | 0.00 ± 0.00 | 1.25 ± 0.13 | 1.63 ± 0.13 |
+| 0.0 | 0.2 | True | 16 | 1.00 ± 0.00 | 2.93 ± 0.01 | 3.38 ± 0.21 | 0.00 ± 0.00 | 1.82 ± 0.61 | 1.08 ± 0.60 |
+| 0.0 | 0.2 | True | 64 | 1.00 ± 0.00 | 2.94 ± 0.00 | 3.10 ± 0.03 | 0.00 ± 0.00 | 2.47 ± 0.13 | 0.46 ± 0.12 |
+| 0.1 | 0.0 | False | 4 | 0.37 ± 0.19 | 0.43 ± 1.00 | 0.00 ± 0.00 | 0.81 ± 0.35 | 0.32 ± 1.06 | 0.88 ± 0.42 |
+| 0.1 | 0.0 | False | 16 | 0.88 ± 0.06 | 2.68 ± 0.14 | 0.00 ± 0.00 | 0.07 ± 0.03 | 2.69 ± 0.16 | 0.06 ± 0.03 |
+| 0.1 | 0.0 | False | 64 | 0.98 ± 0.02 | 2.96 ± 0.04 | 0.00 ± 0.00 | 0.01 ± 0.01 | 2.97 ± 0.03 | 0.01 ± 0.01 |
+| 0.1 | 0.0 | True | 4 | 0.99 ± 0.01 | 2.89 ± 0.02 | 3.79 ± 0.04 | 0.00 ± 0.00 | 0.41 ± 0.05 | 2.41 ± 0.04 |
+| 0.1 | 0.0 | True | 16 | 1.00 ± 0.00 | 2.93 ± 0.00 | 3.49 ± 0.07 | 0.00 ± 0.00 | 0.43 ± 0.06 | 2.44 ± 0.07 |
+| 0.1 | 0.0 | True | 64 | 1.00 ± 0.00 | 2.94 ± 0.00 | 3.11 ± 0.11 | 0.00 ± 0.00 | 2.11 ± 0.71 | 0.76 ± 0.72 |
 

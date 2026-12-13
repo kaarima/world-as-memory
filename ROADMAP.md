@@ -13,9 +13,10 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Internal-memory budget: k-bit finite-state controller with memory wipes (`src/wam/agents/fsc.py`)
 - [ ] Soft cost per bit (λ·k in the reward) and a k-dim continuous-state version
 - [x] Tabular RL from scratch: memoryless + finite-state controller, Sarsa(λ)
-- [ ] Small recurrent (GRU) baseline trained with policy gradient, to check that H3 is not an artifact of tabular Sarsa
+- [x] Small recurrent (GRU) baseline trained with policy gradient, to check that H3 is not an artifact of tabular Sarsa (it partly is: see `docs/r1_first_result.md`)
 - [x] First result: does the agent learn to mark objects when memory is costly? `docs/r1_first_result.md`
-- [ ] Scaling in N items (H4) and separate COLLECT/MARK ablation
+- [x] Scaling in N items (H4, tabular) and separate COLLECT/MARK ablation
+- [ ] GRU scaling in N; information-bottleneck cost on the GRU state
 
 ## R2 – MuJoCo manipulation tasks
 - [ ] Task A: process each of N objects exactly once (objects can be nudged / rotated as markers)

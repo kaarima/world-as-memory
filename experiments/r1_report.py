@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-KEYS = ["marks", "combined_note", "n_items", "k", "interrupt", "mark_cost", "wipe"]
-DEFAULTS = {"combined_note": True, "n_items": 3}
+KEYS = ["marks", "combined_note", "n_items", "k", "hidden", "interrupt", "mark_cost", "wipe"]
+DEFAULTS = {"combined_note": True, "n_items": 3, "hidden": None, "k": None, "mark_cost": 0.02}
 
 
 def load(path: Path) -> dict:
@@ -54,7 +54,8 @@ def main() -> None:
                        ("e2_mark_cost", ["k", "mark_cost"]),
                        ("e3_memory_wipe", ["marks", "wipe"]),
                        ("e4_separate_note", ["interrupt", "combined_note", "k"]),
-                       ("e5_scaling", ["n_items", "marks", "k"])]:
+                       ("e5_scaling", ["n_items", "marks", "k"]),
+                       ("e6_gru", ["interrupt", "wipe", "marks", "hidden"])]:
         if not (d / f"{name}.json").exists():
             continue
         data = load(d / f"{name}.json")

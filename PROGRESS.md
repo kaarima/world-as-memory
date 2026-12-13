@@ -2,6 +2,19 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-13 (session 3)
+Done
+- Ablation: note as a separate MARK step. A memoryless agent cannot use it (as predicted). With 1–3 bits notes still help under interruptions, but less than when the note is part of putting the item down.
+- Scaling in N (tabular, corridor of 8, interruptions): without notes success falls to ~0.06 at N=5; with notes and 3 bits it stays ~0.9.
+- GRU actor-critic in NumPy (BPTT, gradient-checked), hidden 4/16/64.
+- **Negative result:** a 64-unit GRU without notes matches notes under interruptions (return 2.96 vs 2.94). Notes still clearly win under memory wipes at every size (2.94 vs 2.21) and when capacity is small. Large GRUs keep an internal backup when notes are erased; small ones do not.
+Decisions
+- Proposed revision of claims in `docs/r1_first_result.md`: notes substitute for capacity and give robustness to internal-state loss; they do not beat large recurrent memory on interruptions alone. Needs Karima's review.
+- In R2, design notes as variants of the place pose, not as extra primitives (the ablation shows this matters).
+Next
+- GRU scaling in N; information-bottleneck cost on the GRU state (learned trade-off instead of fixed size).
+- R2 Task A in MuJoCo (process N objects once; nudge as note), then move GRU training to a notebook.
+
 ## 2026-12-13 (session 2)
 Done
 - R0 novelty check: `docs/related_work.md` (25 works checked). No prior work found where a manipulation policy learns to write physical notes. Closest: Martin et al. 2026 (arXiv 2604.08756), artifacts as memory, read side only, grid navigation, unintentional traces.
