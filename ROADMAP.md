@@ -3,9 +3,9 @@
 Work top to bottom. Every item ends with code that runs and tests that pass (CPU), or a written note in `docs/`.
 
 ## R0 – Novelty check (do first)
-- [ ] Thorough related-work search: stigmergy / autostigmergy in RL, "Artifacts as Memory Beyond the Agent Boundary" (arXiv 2604.08756), external-memory RL (Peshkin et al. 2001), robot memory policies (GMP 2604.18933, CAMP 2606.21188, MEM 2603.03596, RMBench 2603.01229, RoboMME 2603.04639, LIBERO-Mem 2511.11478, CGEM 2611.16386, AURA 2606.02775, surprise-gated memory 2606.03787), situated / extended cognition
-- [ ] `docs/related_work.md`: what exists, closest work, exact gap; flag immediately if deliberate external memory for manipulation already exists
-- [ ] `docs/problem_formulation.md`: POMDP with internal-memory budget; definition of a "physical note"; hypotheses
+- [x] Thorough related-work search: stigmergy / autostigmergy in RL, "Artifacts as Memory Beyond the Agent Boundary" (arXiv 2604.08756), external-memory RL (Peshkin et al. 2001), robot memory policies (GMP 2604.18933, CAMP 2606.21188, MEM 2603.03596, RMBench 2603.01229, RoboMME 2603.04639, LIBERO-Mem 2511.11478, CGEM 2611.16386, AURA 2606.02775, surprise-gated memory 2606.03787), situated / extended cognition
+- [x] `docs/related_work.md`: what exists, closest work, exact gap; flag immediately if deliberate external memory for manipulation already exists
+- [x] `docs/problem_formulation.md`: POMDP with internal-memory budget; definition of a "physical note"; hypotheses
 
 ## R1 – Toy testbed (fast, CPU)
 - [x] Project skeleton, CI
