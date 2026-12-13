@@ -1,25 +1,33 @@
-# World as Memory
+# world as memory
 
-**Can a robot learn to remember by changing the world instead of storing the past in its head?**
+**can a robot remember stuff by moving things around instead of keeping it in its head?**
 
-Humans constantly offload memory onto their surroundings: pushing finished items aside, leaving a drawer half open, flipping a cup upside down. Robot manipulation policies, by contrast, carry all history internally (recurrent states, long observation windows, memory banks). This project studies policies that **deliberately write physical "notes" into the scene** and read them back later, so that a near-memoryless controller can solve non-Markovian tasks.
+people do this all the time. you push the done stuff to the side, leave a drawer open, flip a cup upside down.
+that's a note. you wrote it with the world.
 
-## Research questions
-1. When is external (world) memory cheaper or more robust than internal memory?
-2. Can a manipulation policy *learn* to create useful physical traces when internal memory is costly or limited?
-3. How do such traces behave under distribution shift, interruptions and long horizons, compared with recurrent / transformer / gated-memory policies?
+robots don't. they keep everything inside (RNNs, long history, memory banks). so here i'm trying to get robots
+to leave themselves **physical sticky notes** in the scene and read them later. if it works, a robot with almost
+no memory can still do tasks that need memory. if it doesn't, well, it was a cute idea.
 
-## Approach
-- Memory-dependent manipulation tasks (MuJoCo) where the scene can be used as a note
-- Baselines: memoryless, recurrent, long-history transformer, gated memory
-- Method: policies trained with a cost on internal memory capacity, so that leaving traces in the world pays off; RL and imitation learning, implemented from scratch
-- Theory: information-theoretic conditions under which external memory dominates
+## what i want to know
 
-## Layout
-- `src/wam/envs/` – tasks (toy grid tasks first, then MuJoCo manipulation)
-- `src/wam/agents/` – policies and training code (tabular finite-state controller)
-- `experiments/` – scripts that produce the results in `docs/`
-- `docs/` – related work, novelty notes, experiment reports
-- `notebooks/` – GPU training notebooks for Kaggle/Colab (planned)
+1. when is writing on the world cheaper or more robust than remembering?
+2. can a robot *learn* to leave useful notes if remembering costs it something?
+3. what happens to those notes when things get messy (interruptions, long tasks, weird scenes), compared to normal memory policies?
 
-See [ROADMAP.md](ROADMAP.md) and [PROGRESS.md](PROGRESS.md).
+## the plan
+
+- tasks that need memory, where the scene can be used as a note (MuJoCo)
+- baselines: no memory, RNN, long-history transformer, gated memory
+- my thing: make internal memory expensive so leaving notes pays off. RL and imitation learning, written from scratch
+- some theory on when outside memory wins
+
+## where stuff is
+
+- `src/wam/envs/`: tasks (tiny grid ones first, MuJoCo later)
+- `src/wam/agents/`: policies and training (a tabular finite-state controller for now)
+- `experiments/`: scripts that make the results in `docs/`
+- `docs/`: related work, notes, experiment reports
+- `notebooks/`: GPU notebooks for Kaggle/Colab (one day)
+
+roadmap's in [ROADMAP.md](ROADMAP.md), progress in [PROGRESS.md](PROGRESS.md).
