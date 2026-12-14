@@ -108,3 +108,45 @@ def test_separate_note_ablation_disables_combined_mark():
     assert r == 1.0 and env.collected[0] and not env.marks[0]
     env.step(MARK)
     assert env.marks[0]
+
+
+def test_bit_cost_is_charged_per_set_bit_and_reported_separately():
+    class OneStep:
+        n_obs = 1
+        t = 0
+
+        def reset(self):
+            self.t = 0
+            return None
+
+        def obs_index(self):
+            return 0
+
+        def step(self, a):
+            self.t += 1
+            return None, 1.0, self.t >= 4
+
+        def success(self):
+            return True
+
+    agent = FSCAgent(1, 1, memory_bits=2, bit_cost=0.1, seed=0)
+    agent.q[:] = 0.0
+    agent.q[:, 3] = 1.0  # always write memory 3 (two set bits)
+    out = agent.run_episode(OneStep(), eps=0.0, learn=False)
+    assert out["return"] == 4.0
+    assert np.isclose(out["mem_cost"], 4 * 0.2)
+    assert out["bits_held"] == 2.0
+
+
+def test_bit_cost_makes_agent_drop_useless_memory():
+    # Corridor without interruptions where 2 bits are available but notes are free:
+    # with a storage cost the learned policy should hold fewer bits.
+    env = VisitOnce(length=4, n_items=2, max_steps=20, mark_cost=0.0, seed=0)
+    free = FSCAgent(env.n_obs, N_ACTIONS, memory_bits=2, seed=0)
+    costly = FSCAgent(env.n_obs, N_ACTIONS, memory_bits=2, bit_cost=0.05, seed=0)
+    free.train(env, 3000)
+    costly.train(env, 3000)
+    ev_free = free.evaluate(VisitOnce(length=4, n_items=2, max_steps=20, seed=1), 100)
+    ev_cost = costly.evaluate(VisitOnce(length=4, n_items=2, max_steps=20, seed=1), 100)
+    assert ev_cost["bits_held"] < ev_free["bits_held"]
+    assert ev_cost["success"] > 0.9

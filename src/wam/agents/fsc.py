@@ -7,6 +7,12 @@ it picks a joint action (env action a, next memory m'), as in Peshkin et al.
 Internal memory can be lost: with probability ``wipe_prob`` per step the next
 memory is reset to 0 (a restart / handover), whatever the agent wrote.
 
+Soft memory cost: with ``bit_cost`` > 0 the agent pays ``bit_cost`` times the
+number of set bits in the memory it writes, at every step (a storage cost for
+held information, lambda * bits). Memory 0 is free, so the agent can learn to
+use fewer bits than it has. The cost is part of the learning signal only;
+``run_episode`` reports the task return and the memory cost separately.
+
 Works with any env exposing ``reset()``, ``step(a) -> (obs, r, done)``,
 ``obs_index()``, ``n_obs`` and ``n_actions`` (or a module-level N_ACTIONS
 passed as ``n_env_actions``).
@@ -28,6 +34,7 @@ class FSCAgent:
     gamma: float = 0.99
     lam: float = 0.9
     wipe_prob: float = 0.0
+    bit_cost: float = 0.0
     seed: int | None = None
     rng: np.random.Generator = field(init=False)
 
@@ -37,6 +44,7 @@ class FSCAgent:
         self.n_states = self.n_obs * self.n_mem
         self.n_joint = self.n_env_actions * self.n_mem
         self.q = np.zeros((self.n_states, self.n_joint))
+        self.popcount = np.array([bin(m).count("1") for m in range(self.n_mem)], dtype=float)
 
     def state(self, obs_idx: int, mem: int) -> int:
         return obs_idx * self.n_mem + mem
@@ -64,10 +72,16 @@ class FSCAgent:
         u = self.act(s, eps)
         trace = np.zeros_like(self.q) if learn else None
         total, done = 0.0, False
+        mem_cost, bits_held, n_steps = 0.0, 0.0, 0
         while not done:
             a, m_w = self.split(u)
             _, r, done = env.step(a)
             total += r
+            bits_held += self.popcount[m_w]
+            n_steps += 1
+            c = self.bit_cost * self.popcount[m_w]
+            mem_cost += c
+            r = r - c
             mem = self._next_mem(m_w)
             s2 = self.state(env.obs_index(), mem)
             u2 = self.act(s2, eps)
@@ -84,6 +98,8 @@ class FSCAgent:
             "marks": float(getattr(env, "n_marks", 0)),
             "recollect": float(getattr(env, "n_recollect", 0)),
             "steps": float(env.t),
+            "mem_cost": mem_cost,
+            "bits_held": bits_held / max(1, n_steps),
         }
 
     def train(self, env, episodes: int, eps_start: float = 0.3, eps_end: float = 0.01) -> list[float]:

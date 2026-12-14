@@ -37,7 +37,8 @@ def run(cfg: dict) -> dict:
         seed=cfg["seed"],
     )
     agent = FSCAgent(
-        env.n_obs, N_ACTIONS, memory_bits=cfg["k"], wipe_prob=cfg["wipe"], seed=cfg["seed"]
+        env.n_obs, N_ACTIONS, memory_bits=cfg["k"], wipe_prob=cfg["wipe"],
+        bit_cost=cfg.get("bit_cost", 0.0), seed=cfg["seed"],
     )
     curve = agent.train(env, cfg["episodes"])
     out = dict(cfg)
@@ -87,6 +88,12 @@ def experiments(episodes: int, seeds: int, eval_episodes: int) -> dict[str, list
             "e5", marks=[False, True], n_items=[2, 3, 4, 5], k=[0, 2, 3],
             length=[8], max_steps=[60], interrupt=[0.1], mark_cost=[0.02], wipe=[0.0],
             **common,
+        ),
+        # Soft memory cost: lambda per held bit per step vs note cost (which memory is used?)
+        "e7_bit_cost": grid(
+            "e7", marks=[True], k=[2], interrupt=[0.0, 0.1],
+            mark_cost=[0.0, 0.1, 0.25, 0.5, 0.9], bit_cost=[0.0, 0.01, 0.03, 0.1],
+            wipe=[0.0], **common,
         ),
     }
 
