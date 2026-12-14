@@ -1,6 +1,6 @@
-"""Summarize R1 JSON results into markdown tables (mean ± std over seeds).
+"""Summarize R1/R2 JSON results into markdown tables (mean ± std over seeds).
 
-Usage: python experiments/r1_report.py docs/results/r1
+Usage: python experiments/r1_report.py docs/results/r1   (or docs/results/r2)
 """
 
 from __future__ import annotations
@@ -12,8 +12,10 @@ from pathlib import Path
 
 import numpy as np
 
-KEYS = ["marks", "combined_note", "n_items", "k", "hidden", "interrupt", "mark_cost", "wipe"]
-DEFAULTS = {"combined_note": True, "n_items": 3, "hidden": None, "k": None, "mark_cost": 0.02}
+KEYS = ["marks", "notes", "kind", "combined_note", "n_items", "k", "hidden", "interrupt", "mark_cost",
+        "bit_cost", "wipe"]
+DEFAULTS = {"combined_note": True, "n_items": 3, "hidden": None, "k": None, "mark_cost": 0.02,
+            "bit_cost": 0.0}
 
 
 def load(path: Path) -> dict:
@@ -50,18 +52,26 @@ def main() -> None:
     d = Path(sys.argv[1])
     f = ["eval.success", "eval.return", "eval.marks", "eval.recollect",
          "eval_scrambled.return", "eval_scrambled.recollect"]
-    for name, show in [("e1_memory_vs_marks", ["interrupt", "marks", "k"]),
+    f7 = ["eval.success", "eval.return", "eval.marks", "eval.bits_held", "eval.recollect",
+          "eval_scrambled.return"]
+    fa = ["eval.success", "eval.return", "eval.marks", "eval.recollect",
+          "eval_cleared.return", "eval_cleared.recollect"]
+    for name, show, *fields in [("e1_memory_vs_marks", ["interrupt", "marks", "k"]),
                        ("e2_mark_cost", ["k", "mark_cost"]),
                        ("e3_memory_wipe", ["marks", "wipe"]),
                        ("e4_separate_note", ["interrupt", "combined_note", "k"]),
                        ("e5_scaling", ["n_items", "marks", "k"]),
-                       ("e6_gru", ["interrupt", "wipe", "marks", "hidden"])]:
+                       ("e6_gru", ["interrupt", "wipe", "marks", "hidden"]),
+                       ("e8_gru_scaling", ["n_items", "marks", "hidden"]),
+                       ("e7_bit_cost", ["interrupt", "mark_cost", "bit_cost"], f7),
+                       ("a1_fsc", ["kind", "interrupt", "notes", "k"], fa)]:
+        ff = fields[0] if fields else f
         if not (d / f"{name}.json").exists():
             continue
         data = load(d / f"{name}.json")
         print(f"### {name}\n\n`{data['meta']['command']}` at commit {data['meta']['commit']}\n")
-        rows = sorted(summarize(data["runs"], f), key=lambda r: tuple(r[0][s] for s in show))
-        print(table(rows, show, f) + "\n")
+        rows = sorted(summarize(data["runs"], ff), key=lambda r: tuple(r[0][s] for s in show))
+        print(table(rows, show, ff) + "\n")
 
 
 if __name__ == "__main__":
