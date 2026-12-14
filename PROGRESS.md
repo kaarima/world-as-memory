@@ -2,6 +2,21 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-14 (session 4)
+Done
+- Soft memory cost (E7): `FSCAgent(bit_cost=...)` charges per held bit per step. It prunes idle internal memory (bits held 1.0 → 0.25–0.5) with no loss and removes most over-marking. **Negative result:** a costlier memory does not make the agent write more notes; note count is set by the note cost alone.
+- R2 Task A in MuJoCo (`ProcessOnce`): boxes on a table, note = put the box down rotated 45° or pushed back 4 cm, settles under contact physics, read through a noisy pose estimate. Scripted expert. Tests run in CI (CI now installs MuJoCo).
+- First Task A result: same picture as R1. Memoryless + notes 1.00 success vs 0.00 without; with interruptions notes 0.89–0.96 vs 0.48 for 2 internal bits; exactly ~1 note per box (over-marking gone); clearing the table hurts badly (H5).
+- `docs/venues.md`: ICRA 2027 workshops 24 or 28 May (acceptances 31 Jan 2027), RSS 2027 Athens 6–11 July, CoRL 2027 not announced. No calls open.
+- E8 (GRU scaling in N) script and Kaggle notebook ready, not run.
+Decisions
+- Popcount bit cost is labelling-dependent; switch to an information cost (entropy of memory) for the bottleneck experiments.
+- Task A stays primitive-level for now; next MuJoCo step is a hand that actually grasps, so a note costs motion.
+Next
+- Run E8 notebook (Karima, Kaggle CPU) and commit `e8_gru_scaling.json`.
+- GRU on Task A (does a large GRU close the interruption gap with real boxes too?).
+- Information-bottleneck cost on the GRU state; Task A with a mocap gripper.
+
 ## 2026-12-13 (session 3)
 Done
 - Ablation: note as a separate MARK step. A memoryless agent cannot use it (as predicted). With 1–3 bits notes still help under interruptions, but less than when the note is part of putting the item down.

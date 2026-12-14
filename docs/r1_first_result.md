@@ -194,3 +194,19 @@ Seeds 0–4 (train), 10 000+seed (eval), 20 000+seed (scramble). e1–e3 produce
 | 0.1 | 0.0 | True | 16 | 1.00 ± 0.00 | 2.93 ± 0.00 | 3.49 ± 0.07 | 0.00 ± 0.00 | 0.43 ± 0.06 | 2.44 ± 0.07 |
 | 0.1 | 0.0 | True | 64 | 1.00 ± 0.00 | 2.94 ± 0.00 | 3.11 ± 0.11 | 0.00 ± 0.00 | 2.11 ± 0.71 | 0.76 ± 0.72 |
 
+
+## Follow-up (session 4): soft memory cost (E7)
+
+![bit cost](figures/r1_bit_cost.png)
+
+The agent (k=2) now pays `bit_cost` × (number of set bits in the memory it writes) at every step, so holding information costs and memory 0 is free (`FSCAgent(bit_cost=...)`). Sweep: note cost {0, 0.1, 0.25, 0.5, 0.9} × bit cost {0, 0.01, 0.03, 0.1}, with and without interruptions, 5 seeds, 20 000 episodes. Return in the table excludes the memory cost.
+
+    python experiments/r1_marks.py --out docs/results/r1 --episodes 20000 --seeds 5 --eval-episodes 500 --only e7
+    python experiments/r1_plot_bit_cost.py docs/results/r1 docs/figures   (run from experiments/)
+
+Produced at commit `4b0be26`; raw JSON `docs/results/r1/e7_bit_cost.json`.
+
+- **Bit cost prunes internal memory without hurting the task.** Bits held fall from ~1.0 to 0.25–0.5 per step at bit cost 0.1 in every setting, with no drop in success (e.g. interruptions, free notes: 0.90 → 0.95).
+- **It also removes most over-marking when notes are free** (no interruptions: 8.1 → 3.5 notes per episode).
+- **Negative result: a costlier memory does not push the agent towards notes.** The number of notes is set almost entirely by the note cost; across the bit-cost axis it stays flat (or falls). The expected continuous trade-off (pay for bits → write more notes) does not show up. Most likely the agent was holding bits it did not need (the task needs ~1 bit), so the cost just removes idle bits.
+- **Caveat on the measure:** "set bits" depends on how memory states are labelled (the agent can put its most common state on 0). It is a storage cost, not an information cost. The next step is a cost on the information in memory (entropy / mutual information with history), which is labelling-free, ideally on the GRU.

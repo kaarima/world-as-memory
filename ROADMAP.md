@@ -11,15 +11,18 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Project skeleton, CI
 - [x] Grid "visit each item once" task with optional markable objects, combined collect-and-mark action, mark cost, interruptions, mark-erasure probe
 - [x] Internal-memory budget: k-bit finite-state controller with memory wipes (`src/wam/agents/fsc.py`)
-- [ ] Soft cost per bit (λ·k in the reward) and a k-dim continuous-state version
+- [x] Soft cost per bit (λ per held bit per step), E7: prunes idle bits, does not push towards notes (`docs/r1_first_result.md`)
+- [ ] k-dim continuous-state version
 - [x] Tabular RL from scratch: memoryless + finite-state controller, Sarsa(λ)
 - [x] Small recurrent (GRU) baseline trained with policy gradient, to check that H3 is not an artifact of tabular Sarsa (it partly is: see `docs/r1_first_result.md`)
 - [x] First result: does the agent learn to mark objects when memory is costly? `docs/r1_first_result.md`
 - [x] Scaling in N items (H4, tabular) and separate COLLECT/MARK ablation
-- [ ] GRU scaling in N; information-bottleneck cost on the GRU state
+- [ ] GRU scaling in N (script + notebook ready: `notebooks/r1_gru_scaling.ipynb`, not run yet)
+- [ ] Information-bottleneck cost on the GRU state
 
 ## R2 – MuJoCo manipulation tasks
-- [ ] Task A: process each of N objects exactly once (objects can be nudged / rotated as markers)
+- [x] Task A: process each of N objects exactly once, notes = rotated / pushed-back place pose (`docs/r2_task_a_first_result.md`; kinematic pick, no arm yet)
+- [ ] Task A with a simulated gripper (note costs real motion)
 - [ ] Task B: remember which container was heavy / locked (lid can be left ajar)
 - [ ] Task C: count-to-K (repeat an action K times; tokens can be moved)
 - [ ] Scripted experts + demo datasets; interruption / reset-mid-episode variants
@@ -34,6 +37,6 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [ ] Empirical check of the bounds on R1/R2 tasks
 
 ## R5 – Paper
-- [ ] Find open workshop calls (ICRA / RSS / CoRL 2027) and log deadlines in `docs/venues.md`
+- [ ] Find open workshop calls (ICRA / RSS / CoRL 2027) and log deadlines in `docs/venues.md` (timelines logged 2026-12-14; no calls open yet, re-check Feb 2027)
 - [ ] Figures, result tables, ablations
 - [ ] Workshop paper draft (author writes the text), then extend to main conference
