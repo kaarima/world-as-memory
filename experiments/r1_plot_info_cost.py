@@ -30,7 +30,8 @@ def main() -> None:
                         label=label)
             ax.set_xticks(range(len(x)), [f"{v:g}" for v in x])
             ax.set(xlabel="price per nat per step", ylabel=ylabel)
-    axes[1].set_yscale("symlog", linthresh=1)
+    axes[1].set_yscale("symlog", linthresh=0.1)
+    axes[1].set_ylim(bottom=0)
     axes[0].legend(fontsize=7)
     for ax, t in zip(axes, "abcd"):
         ax.set_title(f"({t})")
