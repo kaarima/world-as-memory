@@ -67,6 +67,7 @@ def main() -> None:
                        ("e8_gru_scaling", ["n_items", "marks", "hidden"]),
                        ("e7_bit_cost", ["interrupt", "mark_cost", "bit_cost"], f7),
                        ("e9_info_cost", ["marks", "mark_cost", "info_cost"], f9),
+                       ("e9w_info_warmup", ["marks", "info_cost"], f9),
                        ("a1_fsc", ["kind", "interrupt", "notes", "k"], fa),
                        ("a2_gru", ["interrupt", "wipe", "notes", "hidden"], fa),
                        ("a3_fsc_gripper", ["kind", "time_cost", "interrupt", "notes", "k"], fa)]:

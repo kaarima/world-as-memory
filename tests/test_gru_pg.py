@@ -143,3 +143,15 @@ def test_high_info_cost_shuts_internal_memory():
     dear.train(env, 32 * 400)
     b_cheap, b_dear = cheap.evaluate(env, 200)["mem_bits"], dear.evaluate(env, 200)["mem_bits"]
     assert b_dear < 0.5 * b_cheap
+
+
+def test_info_price_ramps_up_during_warmup():
+    env = VisitOnce(length=3, n_items=1, max_steps=12, allow_marks=False, seed=0)
+    ag = GRUAgent(env.length + 2, N_ACTIONS, hidden=4, batch=8, info_cost=0.1,
+                  info_warmup=0.5, seed=0)
+    ag.train(env, 8 * 3)  # 3 iterations: frac 0, 0.5, 1
+    assert np.isclose(ag._price, 0.1)
+    ag2 = GRUAgent(env.length + 2, N_ACTIONS, hidden=4, batch=8, info_cost=0.1,
+                   info_warmup=0.5, seed=0)
+    ag2.train(env, 8 * 1)
+    assert ag2._price == 0.0

@@ -204,10 +204,13 @@ class GRUAgent:
     clip: float = 1.0
     wipe_prob: float = 0.0
     info_cost: float | None = None
+    info_warmup: float = 0.0
     seed: int | None = None
 
     def __post_init__(self) -> None:
-        """``info_cost=None``: plain GRU. A number (0 included) adds the bottleneck."""
+        """``info_cost=None``: plain GRU. A number (0 included) adds the bottleneck.
+        ``info_warmup``: fraction of training over which the price ramps up from 0."""
+        self._price = self.info_cost or 0.0
         self.rng = np.random.default_rng(self.seed)
         self.policy = GRUPolicy(self.n_in, self.n_actions, self.hidden, seed=self.seed,
                                 bottleneck=self.info_cost is not None)
@@ -293,7 +296,7 @@ class GRUAgent:
             noise = ro["noise"]
             carried = np.zeros_like(mask)  # step t's state is read at t+1
             carried[:-1] = mask[1:]
-            kl_weight = self.info_cost * carried / max(1.0, mask.sum())
+            kl_weight = self._price * carried / max(1.0, mask.sum())
         grads = self.policy.backward(ro["cache"], ro["keep"], dlogits, dvalue, noise, kl_weight)
         norm = np.sqrt(sum((g**2).sum() for g in grads.values()))
         if norm > self.clip:
@@ -310,6 +313,9 @@ class GRUAgent:
         for it in range(n_iter):
             frac = it / max(1, n_iter - 1)
             beta = self.entropy_start + (self.entropy_end - self.entropy_start) * frac
+            if self.info_cost:
+                ramp = min(1.0, frac / self.info_warmup) if self.info_warmup > 0 else 1.0
+                self._price = self.info_cost * ramp
             ro = self.rollout(envs)
             self.update(ro, beta)
             curve.append(float(ro["return"].mean()))
