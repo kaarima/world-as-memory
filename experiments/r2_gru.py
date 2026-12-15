@@ -6,8 +6,13 @@ Same GRU and hyperparameters as experiments/r1_gru.py (e6), on ``ProcessOnce``
 box here, raw note signal (``encode_process_once``). Clearing probe: every box
 put back in canonical pose after step 10.
 
+Each finished run is appended to ``a2_gru.partial.jsonl`` so a stopped job keeps
+what it has done. Long on CPU (roughly 15 CPU-minutes per 64-unit run): the full
+grid is for notebooks/r2_gru_task_a.ipynb.
+
 Usage:
     python experiments/r2_gru.py --out docs/results/r2 [--episodes 96000] [--seeds 5]
+        [--hidden 4 16 64] [--conds interrupt wipe]
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ import argparse
 import itertools
 import json
 import subprocess
+import sys
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -54,24 +60,36 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--eval-episodes", type=int, default=500)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--hidden", type=int, nargs="+", default=[4, 16, 64])
+    ap.add_argument("--conds", nargs="+", choices=["interrupt", "wipe"],
+                    default=["interrupt", "wipe"])
     args = ap.parse_args()
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
-    conds = [(m, h, ip, w) for m, h in itertools.product([False, True], [4, 16, 64])
-             for ip, w in [(0.1, 0.0), (0.0, 0.2)]]
+    loss = {"interrupt": (0.1, 0.0), "wipe": (0.0, 0.2)}
+    conds = [(m, h, *loss[c]) for m, h in itertools.product([False, True], args.hidden)
+             for c in args.conds]
     cfgs = [dict(notes=m, hidden=h, interrupt=ip, wipe=w, seed=s, episodes=args.episodes,
                  eval_episodes=args.eval_episodes)
             for (m, h, ip, w), s in itertools.product(conds, range(args.seeds))]
     # longest runs first so the pool finishes evenly
     cfgs.sort(key=lambda c: -c["hidden"])
-    with Pool(args.workers) as pool:
-        results = pool.map(run, cfgs, chunksize=1)
-    meta = {"commit": commit, "base_env": BASE, "clear_step": CLEAR_STEP,
-            "command": f"python experiments/r2_gru.py --out {args.out} --episodes {args.episodes} "
-                       f"--seeds {args.seeds} --eval-episodes {args.eval_episodes}"}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    partial = out / "a2_gru.partial.jsonl"
+    results = []
+    with Pool(args.workers) as pool, partial.open("a") as f:
+        for r in pool.imap_unordered(run, cfgs):
+            results.append(r)
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+            print(f"{len(results)}/{len(cfgs)} done", file=sys.stderr, flush=True)
+    meta = {"commit": commit, "base_env": BASE, "clear_step": CLEAR_STEP,
+            "command": f"python experiments/r2_gru.py --out {args.out} --episodes {args.episodes} "
+                       f"--seeds {args.seeds} --eval-episodes {args.eval_episodes} "
+                       f"--hidden {' '.join(map(str, args.hidden))} --conds {' '.join(args.conds)}"}
     (out / "a2_gru.json").write_text(json.dumps({"meta": meta, "runs": results}, indent=1))
+    partial.unlink()
     print(f"a2_gru: {len(results)} runs")
 
 
