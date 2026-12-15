@@ -77,4 +77,4 @@ Findings
 3. **Fragility again (H5).** Under interruptions, clearing the table after step 10 drops return from ~2.6–2.9 to 0.3–1.0.
 4. The memoryless agent without notes does worse than in A1 (−6.8 vs −3.0) because it keeps re-processing boxes; with no way to tell them apart it never learns to stop. Not a property of notes.
 
-Caveats: weld grasp, no fingers; 3 seeds (one seed of the k=2, cheap-note, no-interruption cell is weaker, hence the 0.93 ± 0.10); the reward per second of motion is a modelling choice, the time itself comes from the simulated trajectory.
+Caveats: weld grasp, no fingers; 3 seeds (in each of the two k=2 cells with 0.93 ± 0.10 one seed reaches only 0.78–0.79 success); the reward per second of motion is a modelling choice, the time itself comes from the simulated trajectory.
