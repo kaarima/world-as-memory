@@ -2,6 +2,24 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-15 (session 5)
+Done
+- GRU on MuJoCo Task A (A2, 3 seeds, hidden 4 and 64): same as the toy. A 64-unit GRU without notes matches notes under interruptions (2.97 vs 2.94); notes win under memory wipes (2.94 vs 2.26) and at 4 units (2.89 vs −0.19). Full grid in `notebooks/r2_gru_task_a.ipynb`.
+- Information cost on the GRU memory (E9): a learned noise channel on the carried state, priced per nat (variational bound, Alemi et al. 2016). With notes, memory falls from hundreds of bits to ~0.1 bit per step with no loss (success 0.97–1.00), and the agent stops keeping an internal backup (clearing notes: 2.27 → 0.5–0.8). Cheap notes get over-used as memory gets dearer (3.1 → 4.5 per episode).
+- **Negative / unresolved:** without notes the priced GRU collapses even at a tiny price, also with a price warm-up (E9w). Curves show learn-then-collapse, so it is a training instability, not the real trade-off. Don't use the no-notes column as evidence yet.
+- Task A with a hand (A3): mocap hand, weld grasp, box carried and put down; the note is a wrist turn or push in the air, charged by its extra motion time. Same picture as A1, plus a clean crossover: with 2 bits and no interruptions notes go 2.7 → 1.6 → 0 as a note costs 0.02 → 0.2 → 0.8; with interruptions the agent keeps writing them at 0.2 (2.6 per episode).
+- Related work: VIB (1612.00410), IBAC/SNI (1910.12911), quantized bottleneck insertion (1811.12530) added to `docs/related_work.md`.
+- Work now on the branch `dev/world-as-memory-daily`.
+Decisions
+- The bottleneck prices only memory across time (heads read the current step for free); this differs from IBAC, which compresses the current observation.
+- Notes in A3 are priced by simulated motion time × a reward rate, not a hand-set constant.
+- A2 ran as three slices with 3 seeds; the 5-seed grid goes to Kaggle.
+Next
+- Stabilize the priced GRU without notes (separate KL clipping, lower lr, selective noise injection), then redo E9's no-notes column.
+- Check whether the extra cheap notes under a memory price carry information or are repeats.
+- Real fingers in Task A (contact grasp); then Task B.
+- Karima: run `notebooks/r2_gru_task_a.ipynb` and `notebooks/r1_gru_scaling.ipynb` on Kaggle.
+
 ## 2026-12-14 (session 4)
 Done
 - Soft memory cost (E7): `FSCAgent(bit_cost=...)` charges per held bit per step. It prunes idle internal memory (bits held 1.0 → 0.25–0.5) with no loss and removes most over-marking. **Negative result:** a costlier memory does not make the agent write more notes; note count is set by the note cost alone.

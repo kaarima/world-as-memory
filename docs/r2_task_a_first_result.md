@@ -78,3 +78,30 @@ Findings
 4. The memoryless agent without notes does worse than in A1 (−6.8 vs −3.0) because it keeps re-processing boxes; with no way to tell them apart it never learns to stop. Not a property of notes.
 
 Caveats: weld grasp, no fingers; 3 seeds (in each of the two k=2 cells with 0.93 ± 0.10 one seed reaches only 0.78–0.79 success); the reward per second of motion is a modelling choice, the time itself comes from the simulated trajectory.
+
+## Follow-up (session 5): GRU on Task A (A2)
+
+Same GRU actor-critic and settings as R1 E6 (`experiments/r2_gru.py`): kinematic Task A (A1 env), yaw notes at cost 0.02, input = one-hot slot, box here and the raw note signal (`encode_process_once`; the GRU has to learn the threshold), 96 000 episodes, evaluation on 500 episodes with sampled actions, clearing probe after step 10. **3 seeds** (0–2) per cell and only hidden 4 and 64; the full grid (hidden 4/16/64, 5 seeds) is `notebooks/r2_gru_task_a.ipynb`.
+
+    python experiments/r2_gru.py --out docs/results/r2 --episodes 96000 --seeds 3 --eval-episodes 500 --hidden 64 --conds interrupt
+    python experiments/r2_gru.py --out docs/results/r2 --episodes 96000 --seeds 3 --eval-episodes 500 --hidden 64 --conds wipe
+    python experiments/r2_gru.py --out docs/results/r2 --episodes 96000 --seeds 3 --eval-episodes 500 --hidden 4 --conds interrupt wipe
+
+Run as three slices (commits `decbd20`, `7ae199d`, `a15e034`; the GRU and env code are the same in all three) and merged into `docs/results/r2/a2_gru.json`.
+
+| memory loss | notes | hidden | success | return | return, notes cleared |
+|---|---|---|---|---|---|
+| interruptions 0.1 | no | 4 | 0.23 ± 0.04 | −0.19 ± 0.09 | −0.27 |
+| interruptions 0.1 | yes | 4 | 0.98 ± 0.00 | 2.89 ± 0.01 | 0.44 ± 0.04 |
+| interruptions 0.1 | no | 64 | 0.99 ± 0.02 | 2.97 ± 0.04 | 2.97 |
+| interruptions 0.1 | yes | 64 | 1.00 ± 0.00 | 2.94 ± 0.00 | 1.52 ± 0.79 |
+| wipes 0.2 | no | 4 | 0.48 ± 0.10 | 0.88 ± 0.72 | 0.86 |
+| wipes 0.2 | yes | 4 | 1.00 ± 0.00 | 2.92 ± 0.00 | 1.19 ± 0.08 |
+| wipes 0.2 | no | 64 | 0.96 ± 0.02 | 2.26 ± 0.10 | 2.27 |
+| wipes 0.2 | yes | 64 | 1.00 ± 0.00 | 2.94 ± 0.00 | 2.41 ± 0.20 |
+
+Findings (same as the toy E6, now with physical boxes and noisy pose reading)
+1. **A large GRU closes the interruption gap.** 64 units without notes: 0.99 success, return 2.97, the same as with notes (2.94). Notes do not beat large internal memory on interruptions alone.
+2. **Notes still win under internal-memory loss.** With wipes, 64 units: 2.94 with notes vs 2.26 without (toy: 2.94 vs 2.21).
+3. **Notes stand in for capacity.** 4 units: 2.89–2.92 with notes vs −0.19 / 0.88 without.
+4. **Small GRUs rely on the notes, large ones keep a backup** (clearing the table: 0.44 / 1.19 for 4 units vs 1.52 / 2.41 for 64), as in the toy.
