@@ -173,6 +173,7 @@ class ProcessOnce:
         p = self.pos
         sig = self.note_signal(p) if self.has_box[p] else 0.0
         self._last_note = bool(self.has_box[p] and sig > self.note_threshold())
+        self._last_sig = sig
         return np.array([p / (self.n_slots - 1), float(self.has_box[p]), sig])
 
     def obs_index(self) -> int:
@@ -224,6 +225,16 @@ class ProcessOnce:
 
     def success(self) -> bool:
         return bool(np.all(self.processed[self.has_box]))
+
+
+def encode_process_once(env: ProcessOnce) -> np.ndarray:
+    """GRU input: one-hot slot, box here, and the raw note signal scaled so that
+    a clean note reads ~1 (the learner has to find the threshold itself)."""
+    x = np.zeros(env.n_slots + 2)
+    x[env.pos] = 1.0
+    x[env.n_slots] = float(env.has_box[env.pos])
+    x[env.n_slots + 1] = env._last_sig / (2 * env.note_threshold())
+    return x
 
 
 def scripted_expert(env: ProcessOnce, use_notes: bool = True):
