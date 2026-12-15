@@ -210,3 +210,40 @@ Produced at commit `4b0be26`; raw JSON `docs/results/r1/e7_bit_cost.json`.
 - **It also removes most over-marking when notes are free** (no interruptions: 8.1 → 3.5 notes per episode).
 - **Negative result: a costlier memory does not push the agent towards notes.** The number of notes is set almost entirely by the note cost; across the bit-cost axis it stays flat (or falls). The expected continuous trade-off (pay for bits → write more notes) does not show up. Most likely the agent was holding bits it did not need (the task needs ~1 bit), so the cost just removes idle bits.
 - **Caveat on the measure:** "set bits" depends on how memory states are labelled (the agent can put its most common state on 0). It is a storage cost, not an information cost. The next step is a cost on the information in memory (entropy / mutual information with history), which is labelling-free, ideally on the GRU.
+
+## Follow-up (session 5): information cost on the GRU state (E9)
+
+![info cost](figures/r1_info_cost.png)
+
+A labelling-free memory cost, replacing E7's popcount. The 64-unit GRU now carries `h + s·eps` to the next step (`eps ~ N(0, I)`, learned per-unit noise scale `s`) and pays `beta × KL(N(h, s²) || N(0, I))` per carried step (`GRUAgent(info_cost=beta)`, `src/wam/agents/gru_pg.py`). The KL is the variational bound of Alemi et al. (arXiv 1612.00410) on the information the carried state holds about the past, so `beta` is a price per nat of internal memory per step. Unlike IBAC (Igl et al., arXiv 1910.12911), the bottleneck is only on what is kept across time: the heads read the current step's noise-free state. Gradients are checked against finite differences (`tests/test_gru_pg.py`).
+
+Toy task as E6 (length 6, 3 items, 40 steps, interruptions 0.1), 96 000 episodes, 5 seeds, evaluation on 500 episodes with sampled actions; probe: all notes erased after step 10. "Memory bits" is the KL bound in bits per carried step, averaged over evaluation steps; it is an upper bound and very loose when the learned noise is small (hundreds of bits at beta = 0).
+
+    python experiments/r1_gru.py --exp e9 --out docs/results/r1 --episodes 96000 --seeds 5 --eval-episodes 500
+    python experiments/r1_gru.py --exp e9w --out docs/results/r1 --episodes 96000 --seeds 5 --eval-episodes 500
+    python experiments/r1_plot_info_cost.py docs/results/r1 docs/figures   (run from experiments/)
+
+E9 at commit `17d0d02`, E9w (price ramped up over the first half of training, no notes) at commit `c7edf8f`. Raw JSON: `docs/results/r1/e9_info_cost.json`, `e9w_info_warmup.json`.
+
+| notes | note cost | price / nat | success | return | notes / ep | memory bits / step | return, notes erased |
+|---|---|---|---|---|---|---|---|
+| no | – | 0 | 0.96 ± 0.03 | 2.91 ± 0.08 | 0 | 313 | 2.92 |
+| no | – | 0.001 | 0.18 ± 0.19 | −0.91 ± 1.22 | 0 | 261 ± 188 | −0.89 |
+| no | – | 0.01 | 0.18 ± 0.07 | −0.71 ± 0.13 | 0 | 1.96 | −0.79 |
+| no | – | 0.1 | 0.13 ± 0.01 | −0.86 ± 0.11 | 0 | 0.07 | −0.87 |
+| yes | 0.02 | 0 | 1.00 ± 0.00 | 2.94 ± 0.00 | 3.06 | 267 | 2.27 ± 0.08 |
+| yes | 0.02 | 0.001 | 0.99 ± 0.00 | 2.92 ± 0.01 | 3.29 | 24.8 | 1.46 ± 0.61 |
+| yes | 0.02 | 0.01 | 0.98 ± 0.01 | 2.86 ± 0.02 | 4.02 | 3.53 | 0.61 ± 0.05 |
+| yes | 0.02 | 0.1 | 0.98 ± 0.00 | 2.85 ± 0.02 | 4.46 | 0.14 | 0.80 ± 0.05 |
+| yes | 0.3 | 0 | 1.00 ± 0.00 | 2.10 ± 0.00 | 3.00 | 259 | 1.34 ± 0.10 |
+| yes | 0.3 | 0.001 | 0.99 ± 0.01 | 2.07 ± 0.01 | 2.99 | 13.6 | −1.10 ± 0.07 |
+| yes | 0.3 | 0.01 | 0.99 ± 0.01 | 2.05 ± 0.01 | 3.01 | 1.12 | −0.55 ± 0.04 |
+| yes | 0.3 | 0.1 | 0.97 ± 0.01 | 1.99 ± 0.05 | 3.01 | 0.09 | −0.56 ± 0.06 |
+
+Full table (all six prices) from `python experiments/r1_report.py docs/results/r1`.
+
+Findings
+- **With notes, internal memory can be priced almost to zero at no cost to the task.** Success stays 0.97–1.00 and return drops by at most 0.1 while the memory bound falls from hundreds of bits to ~0.1 bit per step. The notes carry what the task needs.
+- **Pricing memory removes the internal backup (H5 becomes sharper).** At price 0 the GRU with notes keeps a copy in its state: erasing the notes only costs 0.7 (cheap notes) or 0.8 (dear notes) of return. Once memory has a price, erasing the notes drops return to 0.5–0.8 (cheap notes) or below zero (dear notes). The agent stops storing what the world already stores.
+- **Cheap notes get over-used as memory gets dearer.** With note cost 0.02, notes per episode rise from 3.1 to 4.5 as the price grows; with note cost 0.3 they stay at exactly 3. This is the first sign of the expected trade-off (dearer memory, more writing) that E7's popcount cost did not show, but the extra notes are repeats on already-processed items, not new information. Worth checking before calling it a trade-off.
+- **Negative / unresolved: the no-notes GRU collapses even at a tiny price (0.001), and a price warm-up does not fix it.** A memory of three items needs about 3 bits, worth far more than 0.001 × 2 nats × 40 steps, so an optimal agent should keep it. Per-seed curves show agents that learn the task and then fall apart late in training (e.g. E9w seed 2: return 2.3 → −2.4), so this is a training instability, not the true price–return curve. The no-notes column must not be used as evidence that notes "beat" priced memory until training is stable. Likely causes: the KL gradient shares one clipped gradient norm with the policy gradient, and noisy carried states raise policy-gradient variance (the problem Igl et al.'s selective noise injection addresses). Next: clip the KL separately, lower the learning rate, try SNI.
