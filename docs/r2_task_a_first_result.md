@@ -42,3 +42,39 @@ Raw per-seed JSON: `docs/results/r2/a1_fsc.json`.
 - Kinematic pick, no arm: contact physics only matters for how the box settles and how readable the note is. The next step is a simulated gripper (or a mocap hand with a weld grasp) so that a note costs real motion.
 - The pose estimate is a stand-in for perception; nothing here uses images.
 - Without interruptions the probe hardly matters for k=0 (one sweep, no revisits), so the probe numbers that mean something are the interruption rows.
+
+## Follow-up (session 5): a hand that carries the box, notes priced by motion (A3)
+
+Env `GripperProcessOnce` (`src/wam/envs/mj_gripper_process_once.py`): same task, actions, rewards and observations, but PROCESS / PROCESS_NOTE now run a simulated pick-and-place. A mocap hand moves down to the box at 0.3 m/s, a weld constraint is switched on (stand-in for a closed gripper, no finger contacts yet), the hand lifts the box to 8 cm, carries it back over the slot, lowers it and releases it; the box settles under contact physics. The note is an extra motion while the box is in the air: a 45° wrist turn at 2 rad/s, or a 4 cm move back. **Motion is charged, not set by hand:** each process costs `time_cost` per second of executed hand motion beyond a plain pick-and-place (0.77 s), so a yaw note costs ≈ 0.02 at `time_cost` 0.05 and re-processing a noted box plain pays the turn back.
+
+Same tabular agents as A1 (15 000 episodes, 300 evaluation episodes, clearing probe after step 10), **3 seeds** (0–2) per cell, mean ± std.
+
+    python experiments/r2_task_a.py --env gripper --out docs/results/r2 --episodes 15000 --seeds 3 --eval-episodes 300
+    python experiments/r1_report.py docs/results/r2
+
+At commit `10166f4` (4 CPU cores, about an hour). Raw JSON: `docs/results/r2/a3_fsc_gripper.json`.
+
+| interruptions | notes | k | time cost (yaw note cost) | success | return | notes / ep | return, notes cleared |
+|---|---|---|---|---|---|---|---|
+| 0 | no | 0 | 0.05 | 0.00 ± 0.00 | −6.77 ± 5.32 | 0 | −7.09 |
+| 0 | no | 2 | 0.05 | 1.00 ± 0.00 | 3.00 ± 0.00 | 0 | 3.00 |
+| 0 | yes | 0 | 0.05 (0.02) | 1.00 ± 0.00 | 2.94 ± 0.00 | 3.00 | 2.94 |
+| 0 | yes | 2 | 0.05 (0.02) | 0.93 ± 0.10 | 2.71 ± 0.33 | 2.73 | 2.37 ± 0.53 |
+| 0 | yes | 2 | 0.5 (≈0.2) | 0.93 ± 0.10 | 2.54 ± 0.07 | 1.57 ± 0.66 | 2.41 ± 0.08 |
+| 0 | yes | 2 | 2.0 (≈0.8) | 1.00 ± 0.00 | 2.89 ± 0.00 | 0.00 | 2.89 |
+| 0.1 | no | 0 | 0.05 | 0.00 ± 0.00 | −4.86 ± 2.63 | 0 | −4.68 |
+| 0.1 | no | 2 | 0.05 | 0.47 ± 0.25 | 1.14 ± 0.73 | 0 | 1.12 |
+| 0.1 | yes | 0 | 0.05 (0.02) | 0.87 ± 0.14 | 2.59 ± 0.40 | 2.82 | 0.69 ± 0.03 |
+| 0.1 | yes | 2 | 0.05 (0.02) | 0.96 ± 0.02 | 2.86 ± 0.04 | 2.96 | 0.99 ± 0.06 |
+| 0.1 | yes | 2 | 0.5 (≈0.2) | 0.93 ± 0.03 | 2.30 ± 0.07 | 2.60 ± 0.21 | 0.32 ± 0.06 |
+| 0.1 | yes | 2 | 2.0 (≈0.8) | 0.75 ± 0.08 | 1.39 ± 0.24 | 0.50 ± 0.01 | 0.98 ± 0.40 |
+| 0.1 | offset notes | 0 | 0.05 (≈0.007) | 0.94 ± 0.05 | 2.81 ± 0.15 | 2.92 | 0.79 ± 0.03 |
+| 0.1 | offset notes | 2 | 0.05 (≈0.007) | 0.95 ± 0.02 | 2.86 ± 0.04 | 2.95 | 1.00 ± 0.05 |
+
+Findings
+1. **The A1 picture survives a carried box.** Memoryless + notes: success 1.00 without interruptions and 0.87–0.94 with them, against 0.00 without notes; 2 bits alone reach 0.47 under interruptions. Notes written by a wrist turn or a push while the box is in the hand settle and stay readable.
+2. **Clean note-cost crossover with a physical cost (H2).** With 2 bits and no interruptions, notes per episode fall from 2.7 to 1.6 to 0 as the yaw note costs 0.02, 0.2, 0.8: when internal memory is enough, the agent stops paying for the wrist turn. With interruptions the crossover moves: at a note cost of 0.2 the agent still writes 2.6 notes per episode, and at 0.8 it still writes some (0.5) and gets more return (1.39) than 2 bits alone (1.14).
+3. **Fragility again (H5).** Under interruptions, clearing the table after step 10 drops return from ~2.6–2.9 to 0.3–1.0.
+4. The memoryless agent without notes does worse than in A1 (−6.8 vs −3.0) because it keeps re-processing boxes; with no way to tell them apart it never learns to stop. Not a property of notes.
+
+Caveats: weld grasp, no fingers; 3 seeds (one seed of the k=2, cheap-note, no-interruption cell is weaker, hence the 0.93 ± 0.10); the reward per second of motion is a modelling choice, the time itself comes from the simulated trajectory.
