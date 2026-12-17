@@ -19,7 +19,9 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Scaling in N items (H4, tabular) and separate COLLECT/MARK ablation
 - [ ] GRU scaling in N (script + notebook ready: `notebooks/r1_gru_scaling.ipynb`, not run yet)
 - [x] Information-bottleneck cost on the GRU state: price per nat on the carried state, E9 (`docs/r1_first_result.md`)
-- [ ] Stable training of the priced GRU without notes (E9 collapse is a training instability: separate KL clipping, lower lr, selective noise injection)
+- [x] Stable training of the priced GRU without notes: clip the noisy carried state, cap the noise scale, learned prior; E10 (`docs/r1_first_result.md`)
+- [ ] Is the no-notes E10 curve the real trade-off? Longer training at prices 0.003–0.03, and a hand-built cheapest memory as a reference
+- [ ] Do the extra cheap notes under a memory price carry information, or are they repeats?
 
 ## R2 – MuJoCo manipulation tasks
 - [x] Task A: process each of N objects exactly once, notes = rotated / pushed-back place pose (`docs/r2_task_a_first_result.md`; kinematic pick, no arm yet)
