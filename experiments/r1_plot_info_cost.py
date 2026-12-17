@@ -1,6 +1,6 @@
-"""Figure for E9 (information cost on the GRU state vs notes).
+"""Figure for E9 / E10 (information cost on the GRU state vs notes).
 
-Usage: python experiments/r1_plot_info_cost.py docs/results/r1 docs/figures
+Usage: python experiments/r1_plot_info_cost.py docs/results/r1 docs/figures [e9|e10]
 """
 
 from __future__ import annotations
@@ -21,7 +21,10 @@ PANELS = [("eval.return", "return"), ("eval.mem_bits", "memory bits per step (KL
 
 def main() -> None:
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
-    runs = json.loads((src / "e9_info_cost.json").read_text())["runs"]
+    exp = sys.argv[3] if len(sys.argv) > 3 else "e9"
+    name, fig_name = {"e9": ("e9_info_cost", "r1_info_cost"),
+                      "e10": ("e10_info_cost_stable", "r1_info_cost_stable")}[exp]
+    runs = json.loads((src / f"{name}.json").read_text())["runs"]
     fig, axes = plt.subplots(1, 4, figsize=(12, 2.9), constrained_layout=True)
     for marks, cost, color, label in CONDS:
         for ax, (path, ylabel) in zip(axes, PANELS):
@@ -35,7 +38,7 @@ def main() -> None:
     axes[0].legend(fontsize=7)
     for ax, t in zip(axes, "abcd"):
         ax.set_title(f"({t})")
-    fig.savefig(dst / "r1_info_cost.png", dpi=200)
+    fig.savefig(dst / f"{fig_name}.png", dpi=200)
 
 
 if __name__ == "__main__":
