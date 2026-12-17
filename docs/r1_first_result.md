@@ -247,3 +247,47 @@ Findings
 - **Pricing memory removes the internal backup (H5 becomes sharper).** At price 0 the GRU with notes keeps a copy in its state: erasing the notes only costs 0.7 (cheap notes) or 0.8 (dear notes) of return. Once memory has a price, erasing the notes drops return to 0.5–0.8 (cheap notes) or below zero (dear notes). The agent stops storing what the world already stores.
 - **Cheap notes get over-used as memory gets dearer.** With note cost 0.02, notes per episode rise from 3.1 to 4.5 as the price grows; with note cost 0.3 they stay at exactly 3. This is the first sign of the expected trade-off (dearer memory, more writing) that E7's popcount cost did not show, but the extra notes are repeats on already-processed items, not new information. Worth checking before calling it a trade-off.
 - **Negative / unresolved: the no-notes GRU collapses even at a tiny price (0.001), and a price warm-up does not fix it.** A memory of three items needs about 3 bits, worth far more than 0.001 × 2 nats × 40 steps, so an optimal agent should keep it. Per-seed curves show agents that learn the task and then fall apart late in training (e.g. E9w seed 2: return 2.3 → −2.4), so this is a training instability, not the true price–return curve. The no-notes column must not be used as evidence that notes "beat" priced memory until training is stable. Likely causes: the KL gradient shares one clipped gradient norm with the policy gradient, and noisy carried states raise policy-gradient variance (the problem Igl et al.'s selective noise injection addresses). Next: clip the KL separately, lower the learning rate, try SNI.
+
+## Follow-up (session 6): stable priced memory without notes (E10)
+
+![info cost, stable](figures/r1_info_cost_stable.png)
+
+**Cause of the E9 collapse.** In a one-seed diagnostic run (price 0.001, no notes, not committed as a result) the mean |h| of the GRU state grew from 0.3 to above 1 while return fell, and the learned noise scale grew past the prior's (s up to e^1.3 ≈ 3.7). The noise is added to the state the GRU keeps; where the update gate holds the old state (z near 1, which is how a GRU remembers) the noise adds up step after step like a random walk, so the state drifts far outside the range of `tanh` and the heads read garbage. Nothing stopped the noise from growing beyond the prior, where it only destroys information.
+
+**Fix** (`GRUAgent(carry_clip=1.0, max_noise=1.0, learned_prior=True)`, `src/wam/agents/gru_pg.py`, gradients checked in `tests/test_gru_pg.py`):
+- clip the noisy carried state to [−1, 1];
+- cap the noise scale at the prior's (s ≤ σ);
+- learn the prior N(μ, σ²) per unit instead of N(0, 1), so a unit that holds a constant value no longer pays h²/2 per step.
+
+Clip and cap are deterministic, so by the data-processing inequality the KL is still an upper bound on the information carried; any prior gives an upper bound, so learning it only tightens it. The numbers in this section are therefore not directly comparable to E9's memory bits.
+
+Same grid as E9 (toy task, 64 units, interruptions 0.1, 96 000 episodes, 5 seeds, 500 evaluation episodes, notes erased after step 10 in the probe), commit `cb86184`. Raw JSON: `docs/results/r1/e10_info_cost_stable.json`.
+
+    python experiments/r1_gru.py --exp e10 --out docs/results/r1 --episodes 96000 --seeds 5 --eval-episodes 500
+    python experiments/r1_plot_info_cost.py docs/results/r1 docs/figures e10   (run from experiments/)
+
+| notes | note cost | price / nat | success | return | notes / ep | memory bits / step | return, notes erased |
+|---|---|---|---|---|---|---|---|
+| no | – | 0 | 0.92 ± 0.05 | 2.76 ± 0.15 | 0 | 304 | 2.79 |
+| no | – | 0.001 | 0.69 ± 0.06 | 2.03 ± 0.19 | 0 | 23.5 | 2.02 |
+| no | – | 0.003 | 0.64 ± 0.06 | 1.76 ± 0.09 | 0 | 8.6 | 1.71 |
+| no | – | 0.01 | 0.32 ± 0.05 | 0.29 ± 0.23 | 0 | 1.1 | 0.26 |
+| no | – | 0.03 | 0.26 ± 0.03 | −0.26 ± 0.10 | 0 | 0.15 | −0.25 |
+| no | – | 0.1 | 0.15 ± 0.04 | −0.77 ± 0.13 | 0 | 0.05 | −0.77 |
+| yes | 0.02 | 0 | 1.00 ± 0.00 | 2.94 ± 0.00 | 3.06 | 248 | 2.37 ± 0.13 |
+| yes | 0.02 | 0.001 | 0.99 ± 0.01 | 2.92 ± 0.02 | 3.28 | 11.4 | 0.78 ± 0.68 |
+| yes | 0.02 | 0.01 | 0.98 ± 0.01 | 2.88 ± 0.02 | 3.49 | 2.5 | 0.61 ± 0.07 |
+| yes | 0.02 | 0.1 | 0.98 ± 0.00 | 2.89 ± 0.01 | 3.34 | 0.02 | 0.82 ± 0.04 |
+| yes | 0.3 | 0 | 1.00 ± 0.00 | 2.10 ± 0.00 | 3.00 | 246 | 0.86 ± 0.99 |
+| yes | 0.3 | 0.001 | 0.99 ± 0.01 | 2.07 ± 0.02 | 2.99 | 5.5 | −0.99 ± 0.08 |
+| yes | 0.3 | 0.01 | 0.98 ± 0.01 | 2.06 ± 0.02 | 2.98 | 1.8 | −0.80 ± 0.06 |
+| yes | 0.3 | 0.1 | 0.99 ± 0.01 | 2.08 ± 0.01 | 2.99 | 0.02 | −0.56 ± 0.07 |
+
+Full table (all six prices) from `python experiments/r1_report.py docs/results/r1`.
+
+Findings
+- **The collapse is gone.** No seed learns the task and then falls apart. Without notes, return now falls smoothly with the price: 2.76 → 2.03 → 1.76 → 0.29 → −0.26 → −0.77. Price 0 is slightly lower than E9 (2.76 vs 2.91), one seed (2.50) pulling the mean down.
+- **With notes, the price still does not matter** (return 2.88–2.94 at every price with cheap notes, 2.06–2.10 with dear notes), and the memory bound falls to ~0.02 bit per step. At price 0.003 notes give 2.89 against 1.76 without; at 0.01, 2.88 against 0.29.
+- **The internal backup disappears again once memory has a price** (return with notes erased: 2.37 → 0.4–0.8 for cheap notes, 0.86 → below −0.5 for dear notes). Same as E9, so this finding did not depend on the unstable training.
+- **Cheap notes: 3.3–3.5 per episode under a price, against 3.06 at price 0.** Smaller rise than E9 (up to 4.5). Still not checked whether the extra notes carry information.
+- **Caveat: the no-notes curve is still not the optimal trade-off.** A rough estimate: memory is worth about 3.5 of return here (2.76 with it vs −0.8 without), a successful episode takes about 15 steps (E9 evaluation), and the task needs at most 3 bits ≈ 2.1 nats per step, so an ideal memory would cost about 0.01 × 2.1 × 15 ≈ 0.3 at price 0.01. Losing 2.5 of return at that price means the GRU is not finding the cheapest memory; a Gaussian noise channel needs more nats than the ideal, and the price-0.01 learning curves were still rising at the end of training. So the fair reading is: *without notes, priced memory is costlier and harder to learn; with notes, the price stops mattering.* It is not yet evidence that the best possible priced memory loses to notes at these prices.
