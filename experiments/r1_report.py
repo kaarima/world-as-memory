@@ -13,9 +13,9 @@ from pathlib import Path
 import numpy as np
 
 KEYS = ["marks", "notes", "kind", "combined_note", "n_items", "k", "hidden", "interrupt", "mark_cost",
-        "bit_cost", "wipe"]
+        "bit_cost", "wipe", "info_cost", "time_cost"]
 DEFAULTS = {"combined_note": True, "n_items": 3, "hidden": None, "k": None, "mark_cost": 0.02,
-            "bit_cost": 0.0}
+            "bit_cost": 0.0, "info_cost": None, "time_cost": None}
 
 
 def load(path: Path) -> dict:
@@ -56,6 +56,8 @@ def main() -> None:
           "eval_scrambled.return"]
     fa = ["eval.success", "eval.return", "eval.marks", "eval.recollect",
           "eval_cleared.return", "eval_cleared.recollect"]
+    f9 = ["eval.success", "eval.return", "eval.marks", "eval.mem_bits", "eval.recollect",
+          "eval_scrambled.return"]
     for name, show, *fields in [("e1_memory_vs_marks", ["interrupt", "marks", "k"]),
                        ("e2_mark_cost", ["k", "mark_cost"]),
                        ("e3_memory_wipe", ["marks", "wipe"]),
@@ -64,7 +66,12 @@ def main() -> None:
                        ("e6_gru", ["interrupt", "wipe", "marks", "hidden"]),
                        ("e8_gru_scaling", ["n_items", "marks", "hidden"]),
                        ("e7_bit_cost", ["interrupt", "mark_cost", "bit_cost"], f7),
-                       ("a1_fsc", ["kind", "interrupt", "notes", "k"], fa)]:
+                       ("e9_info_cost", ["marks", "mark_cost", "info_cost"], f9),
+                       ("e9w_info_warmup", ["marks", "info_cost"], f9),
+                       ("e10_info_cost_stable", ["marks", "mark_cost", "info_cost"], f9),
+                       ("a1_fsc", ["kind", "interrupt", "notes", "k"], fa),
+                       ("a2_gru", ["interrupt", "wipe", "notes", "hidden"], fa),
+                       ("a3_fsc_gripper", ["kind", "time_cost", "interrupt", "notes", "k"], fa)]:
         ff = fields[0] if fields else f
         if not (d / f"{name}.json").exists():
             continue

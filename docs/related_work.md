@@ -66,5 +66,13 @@ Takeaway: the field is converging on ever more elaborate *internal* memory (gate
 - LLM agents writing notes to files (e.g. text memory files) are memory in a digital store, not the physical task scene.
 - Cloos et al., *Is this machine playing?* (arXiv 2610.07130, 2026): agents move objects on a simulated island, but memory is text files and the world is reset hourly; not framed as memory.
 
+## 5. Pricing internal memory (for the R1 information cost, added 2026-12-15)
+
+| Work | What it does | Difference from our E9 cost |
+|---|---|---|
+| A. A. Alemi, I. Fischer, J. V. Dillon, K. Murphy. *Deep Variational Information Bottleneck.* arXiv **1612.00410**, 2016 (ICLR 2017). | Variational bound: a stochastic encoder p(z\|x) with a KL to a fixed prior upper-bounds I(X; Z). | We use the same bound, on the state a recurrent policy carries from one step to the next. |
+| M. Igl, K. Ciosek, Y. Li, S. Tschiatschek, C. Zhang, S. Devlin, K. Hofmann. *Generalization in Reinforcement Learning with Selective Noise Injection and Information Bottleneck* (IBAC, SNI). arXiv **1910.12911**, NeurIPS 2019. | VIB on the features of the current observation inside an actor-critic, for generalization (Multiroom, Coinrun). | Theirs compresses what is read from the current state; ours prices only what is kept across time (memory), and the policy reads the current observation for free. |
+| A. Koul, S. Greydanus, A. Fern. *Learning Finite State Representations of Recurrent Policy Networks* (Quantized Bottleneck Insertion). arXiv **1811.12530**, ICLR 2019. | Inserts quantized bottlenecks into a trained RNN policy to read off a small finite-state machine (e.g. 3 memory states for Pong). | Post-hoc analysis of memory size, not a cost during training; a possible tool to count how many memory states our GRUs actually use. |
+
 ## Search log
 Queries (web + arXiv, Dec 2026): "artifacts as memory beyond the agent boundary"; "robot manipulation external memory environment markers stigmergy"; "autostigmergy reinforcement learning environment as memory"; "cognitive offloading embodied agent environment as memory"; "robot leaves physical marker to remember task progress"; "agents learn to intentionally create artifacts externalize memory"; "epistemic actions robot learning rearrange objects"; "memory-constrained agent writes into environment"; "robot swarm stigmergy markers"; "environment as memory / world as memory robot manipulation"; plus each arXiv ID in ROADMAP R0. Re-run the search before submission (fast-moving area).

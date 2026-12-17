@@ -18,11 +18,16 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] First result: does the agent learn to mark objects when memory is costly? `docs/r1_first_result.md`
 - [x] Scaling in N items (H4, tabular) and separate COLLECT/MARK ablation
 - [ ] GRU scaling in N (script + notebook ready: `notebooks/r1_gru_scaling.ipynb`, not run yet)
-- [ ] Information-bottleneck cost on the GRU state
+- [x] Information-bottleneck cost on the GRU state: price per nat on the carried state, E9 (`docs/r1_first_result.md`)
+- [x] Stable training of the priced GRU without notes: clip the noisy carried state, cap the noise scale, learned prior; E10 (`docs/r1_first_result.md`)
+- [ ] Is the no-notes E10 curve the real trade-off? Longer training at prices 0.003–0.03, and a hand-built cheapest memory as a reference
+- [ ] Do the extra cheap notes under a memory price carry information, or are they repeats?
 
 ## R2 – MuJoCo manipulation tasks
 - [x] Task A: process each of N objects exactly once, notes = rotated / pushed-back place pose (`docs/r2_task_a_first_result.md`; kinematic pick, no arm yet)
-- [ ] Task A with a simulated gripper (note costs real motion)
+- [x] Task A with a simulated hand (mocap hand, weld grasp; a note is charged by its extra motion time) (`src/wam/envs/mj_gripper_process_once.py`)
+- [ ] Task A with real fingers (contact grasp instead of the weld)
+- [x] GRU on Task A (`experiments/r2_gru.py`)
 - [ ] Task B: remember which container was heavy / locked (lid can be left ajar)
 - [ ] Task C: count-to-K (repeat an action K times; tokens can be moved)
 - [ ] Scripted experts + demo datasets; interruption / reset-mid-episode variants

@@ -78,3 +78,15 @@ def test_scripted_expert_solves_task_with_interruptions():
             obs, _, done = env.step(pol(obs))
         succ.append(env.success() and env.n_recollect == 0)
     assert np.mean(succ) > 0.9
+
+
+def test_gru_encoding_reads_the_note_signal():
+    from wam.envs.mj_process_once import encode_process_once
+
+    env = ProcessOnce(n_slots=4, n_objects=1, seed=0)
+    env.reset()
+    _go_to_box(env)
+    x = encode_process_once(env)
+    assert x.shape == (6,) and x[env.pos] == 1.0 and x[4] == 1.0 and abs(x[5]) < 0.4
+    env.step(PROCESS_NOTE)
+    assert encode_process_once(env)[5] > 0.6

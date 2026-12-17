@@ -12,6 +12,29 @@ the update is Adam with gradient-norm clipping.
 ``wipe_prob`` resets the hidden state to zero between steps (memory loss), as
 in ``FSCAgent``.
 
+``info_cost`` (beta) puts a variational information bottleneck on the state
+carried to the next step: the carried state is ``h + s * eps`` with
+``eps ~ N(0, I)`` and a learned per-unit noise scale ``s = exp(log_s)``, and each
+carried step costs ``beta * KL(N(h, s^2) || N(0, I))`` nats. The KL upper-bounds
+the information the carried state holds about the past, so beta is a price per
+nat of internal memory per step (a soft, learned capacity instead of a fixed
+hidden size). The policy and value heads read the noise-free ``h`` of the
+current step: only memory across time is charged, not reading the current
+observation.
+
+``carry_clip`` (with the bottleneck) clips the noisy carried state to
+``[-c, c]``. Without it the noise added at each step accumulates as a random walk
+wherever the update gate keeps the old state (z near 1), which is exactly how a
+GRU holds memory, so the state drifts far outside the range of ``tanh``. A clip is
+a deterministic function of the channel output, so by the data-processing
+inequality the KL is still an upper bound on the information carried.
+
+``learned_prior`` replaces the N(0, I) prior with N(mu, sigma^2), mu and sigma
+learned per unit. Any prior gives an upper bound on the information (the gap is
+the KL from the true marginal to the prior), so learning it only tightens the
+bound. With the fixed prior a unit that holds a constant value (no information)
+still pays h^2 / 2 nats per step.
+
 Envs must expose ``reset()``, ``step(a) -> (obs, r, done)``, ``success()`` and
 a feature vector observation; ``encode`` turns an env into the input vector.
 """
@@ -45,6 +68,9 @@ class GRUPolicy:
     n_actions: int
     hidden: int = 16
     seed: int | None = None
+    bottleneck: bool = False
+    carry_clip: float | None = None
+    learned_prior: bool = False
     params: dict = field(init=False)
 
     def __post_init__(self) -> None:
@@ -59,7 +85,34 @@ class GRUPolicy:
         p["bp"] = np.zeros(a)
         p["wv"] = rng.normal(0, 0.01, (h, 1))
         p["bv"] = np.zeros(1)
+        if self.bottleneck:
+            p["log_s"] = np.full(h, -2.0)
+            if self.learned_prior:
+                p["prior_mu"] = np.zeros(h)
+                p["prior_log_sigma"] = np.zeros(h)
         self.params = p
+
+    @staticmethod
+    def kl(h: np.ndarray, log_s: np.ndarray, mu: np.ndarray | float = 0.0,
+           log_sigma: np.ndarray | float = 0.0) -> np.ndarray:
+        """KL(N(h, s^2) || N(mu, sigma^2)) per batch row, in nats."""
+        v = np.exp(2 * (log_s - log_sigma))
+        return 0.5 * (((h - mu) ** 2) * np.exp(-2 * log_sigma) + v - 1.0
+                      - 2 * (log_s - log_sigma)).sum(-1)
+
+    def kl_of(self, h: np.ndarray) -> np.ndarray:
+        """KL of the carried state h under this policy's noise scale and prior."""
+        p = self.params
+        if self.learned_prior:
+            return self.kl(h, p["log_s"], p["prior_mu"], p["prior_log_sigma"])
+        return self.kl(h, p["log_s"])
+
+    def carry(self, h_new: np.ndarray, eps: np.ndarray) -> np.ndarray:
+        """State passed to the next step: h + s * eps, clipped if ``carry_clip``."""
+        c = h_new + np.exp(self.params["log_s"]) * eps
+        if self.carry_clip is not None:
+            c = np.clip(c, -self.carry_clip, self.carry_clip)
+        return c
 
     def cell(self, x: np.ndarray, h: np.ndarray) -> tuple[np.ndarray, dict]:
         p = self.params
@@ -79,12 +132,21 @@ class GRUPolicy:
         return probs, value
 
     def backward(self, cache: list[dict], keep: np.ndarray, dlogits: np.ndarray,
-                 dvalue: np.ndarray) -> dict:
+                 dvalue: np.ndarray, noise: np.ndarray | None = None,
+                 kl_weight: np.ndarray | None = None) -> dict:
         """BPTT. cache[t] from ``cell``; keep[t] (B,) masks the hidden passed to t+1;
-        dlogits (T, B, A) and dvalue (T, B) are loss gradients at each step."""
+        dlogits (T, B, A) and dvalue (T, B) are loss gradients at each step.
+
+        With the bottleneck, noise[t] (B, H) is the eps used for the state carried
+        from t to t+1, and kl_weight[t] (B,) the loss weight of that step's KL."""
         p = self.params
         g = {k: np.zeros_like(v) for k, v in p.items()}
         dh_next = np.zeros_like(cache[0]["h"])
+        if self.bottleneck:
+            s = np.exp(p["log_s"])
+            mu, inv_var = 0.0, 1.0
+            if self.learned_prior:
+                mu, inv_var = p["prior_mu"], np.exp(-2 * p["prior_log_sigma"])
         for t in reversed(range(len(cache))):
             c = cache[t]
             hn = c["h_new"]
@@ -92,7 +154,19 @@ class GRUPolicy:
             g["bp"] += dlogits[t].sum(0)
             g["wv"] += hn.T @ dvalue[t][:, None]
             g["bv"] += dvalue[t].sum(keepdims=True)
-            dh = dlogits[t] @ p["Wp"].T + dvalue[t][:, None] @ p["wv"].T + keep[t][:, None] * dh_next
+            dcarry = keep[t][:, None] * dh_next
+            if self.bottleneck and self.carry_clip is not None:
+                dcarry = dcarry * (np.abs(hn + s * noise[t]) < self.carry_clip)
+            dh = dlogits[t] @ p["Wp"].T + dvalue[t][:, None] @ p["wv"].T + dcarry
+            if self.bottleneck:
+                g["log_s"] += (dcarry * s * noise[t]).sum(0)
+                w = kl_weight[t][:, None]
+                d = (hn - mu) * inv_var
+                dh += w * d
+                g["log_s"] += (w * (s**2 * inv_var - 1.0)).sum(0)
+                if self.learned_prior:
+                    g["prior_mu"] -= (w * d).sum(0)
+                    g["prior_log_sigma"] += (w * (1.0 - (s**2 + (hn - mu) ** 2) * inv_var)).sum(0)
             z, r, n, h, x = c["z"], c["r"], c["n"], c["h"], c["x"]
             dn = dh * (1 - z)
             dz = dh * (h - n)
@@ -173,11 +247,26 @@ class GRUAgent:
     entropy_end: float = 0.005
     clip: float = 1.0
     wipe_prob: float = 0.0
+    info_cost: float | None = None
+    info_warmup: float = 0.0
+    carry_clip: float | None = None
+    max_noise: float | None = None
+    learned_prior: bool = False
     seed: int | None = None
 
     def __post_init__(self) -> None:
+        """``info_cost=None``: plain GRU. A number (0 included) adds the bottleneck.
+        ``info_warmup``: fraction of training over which the price ramps up from 0.
+        ``carry_clip``: see ``GRUPolicy``. ``max_noise``: upper limit on the learned
+        noise scale s after each update (s = 1 is the prior; more noise than the
+        prior never lowers the KL, it only destroys information; with ``learned_prior``
+        the limit is ``max_noise * sigma``). ``learned_prior``: see ``GRUPolicy``."""
+        self._price = self.info_cost or 0.0
         self.rng = np.random.default_rng(self.seed)
-        self.policy = GRUPolicy(self.n_in, self.n_actions, self.hidden, seed=self.seed)
+        self.policy = GRUPolicy(self.n_in, self.n_actions, self.hidden, seed=self.seed,
+                                bottleneck=self.info_cost is not None,
+                                carry_clip=self.carry_clip,
+                                learned_prior=self.learned_prior)
         self.opt = Adam(lr=self.lr)
 
     def rollout(self, envs: list, greedy: bool = False, record: bool = True) -> dict:
@@ -187,8 +276,10 @@ class GRUAgent:
             e.reset()
         h = np.zeros((B, H))
         alive = np.ones(B, dtype=bool)
-        caches, keeps, probs_l, vals_l, acts, rews, masks = [], [], [], [], [], [], []
+        caches, keeps, probs_l, vals_l, acts, rews, masks, noises = [], [], [], [], [], [], [], []
         totals = np.zeros(B)
+        kl_sum, kl_n = np.zeros(B), np.zeros(B)
+        bn = self.policy.bottleneck
         while alive.any():
             x = np.stack([self.encode(e) for e in envs])
             h_new, cache = self.policy.cell(x, h)
@@ -215,7 +306,16 @@ class GRUAgent:
                 acts.append(a)
                 rews.append(r)
                 masks.append(now_alive.astype(float))
-            h = h_new * keep[:, None]
+            carry = h_new
+            if bn:
+                eps = self.rng.normal(size=h_new.shape)
+                carry = self.policy.carry(h_new, eps)
+                if record:
+                    noises.append(eps)
+                used = alive  # the carried state is read only if the episode goes on
+                kl_sum += self.policy.kl_of(h_new) * used
+                kl_n += used
+            h = carry * keep[:, None]
         out = {
             "return": totals,
             "success": np.array([float(e.success()) for e in envs]),
@@ -223,10 +323,14 @@ class GRUAgent:
             "recollect": np.array([float(getattr(e, "n_recollect", 0)) for e in envs]),
             "steps": np.array([float(e.t) for e in envs]),
         }
+        if bn:  # mean nats per carried step, reported in bits
+            out["mem_bits"] = kl_sum / np.maximum(kl_n, 1) / np.log(2)
         if record:
             out.update(cache=caches, keep=np.array(keeps), probs=np.array(probs_l),
                        values=np.array(vals_l), actions=np.array(acts),
                        rewards=np.array(rews), mask=np.array(masks))
+            if bn:
+                out["noise"] = np.array(noises)
         return out
 
     def update(self, ro: dict, entropy_coef: float) -> float:
@@ -239,11 +343,21 @@ class GRUAgent:
         loss, dlogits, dvalue = pg_loss_grads(
             ro["probs"], ro["values"], ro["actions"], G, mask, self.value_coef, entropy_coef
         )
-        grads = self.policy.backward(ro["cache"], ro["keep"], dlogits, dvalue)
+        noise = kl_weight = None
+        if self.policy.bottleneck:
+            noise = ro["noise"]
+            carried = np.zeros_like(mask)  # step t's state is read at t+1
+            carried[:-1] = mask[1:]
+            kl_weight = self._price * carried / max(1.0, mask.sum())
+        grads = self.policy.backward(ro["cache"], ro["keep"], dlogits, dvalue, noise, kl_weight)
         norm = np.sqrt(sum((g**2).sum() for g in grads.values()))
         if norm > self.clip:
             grads = {k: g * self.clip / norm for k, g in grads.items()}
         self.opt.step(self.policy.params, grads)
+        if self.policy.bottleneck and self.max_noise is not None:
+            p = self.policy.params
+            top = np.log(self.max_noise) + p.get("prior_log_sigma", 0.0)
+            p["log_s"] = np.minimum(p["log_s"], top)
         return float(loss)
 
     def train(self, env, episodes: int) -> list[float]:
@@ -255,6 +369,9 @@ class GRUAgent:
         for it in range(n_iter):
             frac = it / max(1, n_iter - 1)
             beta = self.entropy_start + (self.entropy_end - self.entropy_start) * frac
+            if self.info_cost:
+                ramp = min(1.0, frac / self.info_warmup) if self.info_warmup > 0 else 1.0
+                self._price = self.info_cost * ramp
             ro = self.rollout(envs)
             self.update(ro, beta)
             curve.append(float(ro["return"].mean()))
@@ -266,4 +383,6 @@ class GRUAgent:
         for i, e in enumerate(envs):
             e.rng = np.random.default_rng((env.seed or 0) * 100_003 + i)
         ro = self.rollout(envs, greedy=greedy, record=False)
-        return {k: float(ro[k].mean()) for k in ("return", "success", "marks", "recollect", "steps")}
+        keys = ("return", "success", "marks", "recollect", "steps") + (
+            ("mem_bits",) if self.policy.bottleneck else ())
+        return {k: float(ro[k].mean()) for k in keys}
