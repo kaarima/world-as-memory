@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from wam.agents.gru_pg import GRUAgent, GRUPolicy, encode_visit_once, pg_loss_grads
 from wam.envs.visit_once import N_ACTIONS, VisitOnce
@@ -90,24 +91,28 @@ def _bottleneck_loss(pol, xs, keeps, noise, cl, cv, klw):
     p = pol.params
     h = np.zeros((xs.shape[1], pol.hidden))
     loss, cache = 0.0, []
-    s = np.exp(p["log_s"])
     for t in range(len(xs)):
         h_new, c = pol.cell(xs[t], h)
         cache.append(c)
         logits = h_new @ p["Wp"] + p["bp"]
         value = (h_new @ p["wv"] + p["bv"])[:, 0]
         loss += (cl[t] * logits).sum() + (cv[t] * value).sum()
-        loss += (klw[t] * GRUPolicy.kl(h_new, p["log_s"])).sum()
-        h = (h_new + s * noise[t]) * keeps[t][:, None]
+        loss += (klw[t] * pol.kl_of(h_new)).sum()
+        h = pol.carry(h_new, noise[t]) * keeps[t][:, None]
     return loss, cache
 
 
-def test_bottleneck_bptt_matches_finite_differences():
+@pytest.mark.parametrize("carry_clip, learned_prior", [(None, False), (0.8, False),
+                                                        (None, True), (0.8, True)])
+def test_bottleneck_bptt_matches_finite_differences(carry_clip, learned_prior):
     rng = np.random.default_rng(3)
     T, B, D, A, H = 5, 3, 4, 3, 6
-    pol = GRUPolicy(D, A, hidden=H, seed=4, bottleneck=True)
+    pol = GRUPolicy(D, A, hidden=H, seed=4, bottleneck=True, carry_clip=carry_clip,
+                    learned_prior=learned_prior)
     for k in pol.params:
         pol.params[k] = pol.params[k] + rng.normal(0, 0.3, pol.params[k].shape)
+    if carry_clip is not None:
+        pol.params["log_s"] += 1.5  # enough noise that some carried units are clipped
     xs = rng.normal(size=(T, B, D))
     keeps = np.ones((T, B))
     keeps[1, 2] = 0.0
@@ -115,6 +120,9 @@ def test_bottleneck_bptt_matches_finite_differences():
     klw = rng.uniform(0, 1, size=(T, B))
     cl, cv = rng.normal(size=(T, B, A)), rng.normal(size=(T, B))
     _, cache = _bottleneck_loss(pol, xs, keeps, noise, cl, cv, klw)
+    if carry_clip is not None:
+        pre = np.array([c["h_new"] for c in cache]) + np.exp(pol.params["log_s"]) * noise
+        assert 0.1 < (np.abs(pre) > carry_clip).mean() < 0.9
     grads = pol.backward(cache, keeps, cl, cv, noise, klw)
     eps = 1e-6
     for k, w in pol.params.items():
@@ -132,6 +140,34 @@ def test_bottleneck_bptt_matches_finite_differences():
 def test_kl_is_zero_for_the_prior_and_positive_otherwise():
     assert np.isclose(GRUPolicy.kl(np.zeros((1, 4)), np.zeros(4))[0], 0.0)
     assert GRUPolicy.kl(np.full((1, 4), 0.5), np.full(4, -1.0))[0] > 0
+    # learned prior: zero when the posterior equals it
+    mu, ls = np.full(4, 0.7), np.full(4, -0.5)
+    assert np.isclose(GRUPolicy.kl(np.full((1, 4), 0.7), ls, mu, ls)[0], 0.0)
+
+
+def test_learned_prior_removes_the_cost_of_a_constant_unit():
+    """A unit that always holds the same value carries no information; with the
+    fixed N(0, 1) prior it still pays h^2 / 2, with a learned prior it pays 0."""
+    h = np.full((10, 1), 0.9)
+    log_s = np.zeros(1)
+    assert GRUPolicy.kl(h, log_s)[0] > 0.4
+    assert np.isclose(GRUPolicy.kl(h, log_s, np.full(1, 0.9), np.zeros(1))[0], 0.0)
+
+
+def test_carry_clip_bounds_the_noisy_state():
+    pol = GRUPolicy(3, 2, hidden=5, seed=0, bottleneck=True, carry_clip=1.0)
+    pol.params["log_s"][:] = np.log(3.0)
+    c = pol.carry(np.full((4, 5), 0.9), np.random.default_rng(0).normal(size=(4, 5)))
+    assert np.abs(c).max() <= 1.0
+
+
+def test_max_noise_caps_the_learned_scale():
+    env = VisitOnce(length=3, n_items=1, max_steps=12, allow_marks=False, seed=0)
+    ag = GRUAgent(env.length + 2, N_ACTIONS, hidden=4, batch=8, info_cost=1.0,
+                  max_noise=1.0, seed=0)
+    ag.policy.params["log_s"][:] = 2.0
+    ag.train(env, 8 * 2)
+    assert ag.policy.params["log_s"].max() <= 0.0
 
 
 def test_high_info_cost_shuts_internal_memory():
