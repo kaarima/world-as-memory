@@ -20,8 +20,10 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [ ] GRU scaling in N (script + notebook ready: `notebooks/r1_gru_scaling.ipynb`, not run yet)
 - [x] Information-bottleneck cost on the GRU state: price per nat on the carried state, E9 (`docs/r1_first_result.md`)
 - [x] Stable training of the priced GRU without notes: clip the noisy carried state, cap the noise scale, learned prior; E10 (`docs/r1_first_result.md`)
-- [ ] Is the no-notes E10 curve the real trade-off? Longer training at prices 0.003–0.03, and a hand-built cheapest memory as a reference
-- [ ] Do the extra cheap notes under a memory price carry information, or are they repeats?
+- [x] Hand-built cheapest memory as a reference for E10 (E12): the no-notes GRU is far below it, so the E10 curve is a learning failure (`docs/r1_first_result.md`)
+- [ ] Longer training of the no-notes priced GRU at prices 0.003–0.03 (E13, notebook ready: `notebooks/r1_long_priced_memory.ipynb`, not run yet)
+- [x] Do the extra cheap notes under a memory price carry information? No: repeats and unused breadcrumbs from sampling noise, while the agent runs to the time-out instead of calling DONE (E11)
+- [ ] Close the free time-out loophole (small cost per step or time-out penalty) and re-check E10–E12
 
 ## R2 – MuJoCo manipulation tasks
 - [x] Task A: process each of N objects exactly once, notes = rotated / pushed-back place pose (`docs/r2_task_a_first_result.md`; kinematic pick, no arm yet)

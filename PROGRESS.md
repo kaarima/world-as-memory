@@ -2,6 +2,22 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-18 (session 7)
+Done
+- E11: each note write is now sorted into new item mark / repeat on a marked cell / breadcrumb on an empty cell, with a probe that blocks breadcrumbs. Under a memory price the extra notes (0.3–0.5 per episode) are half repeats and half breadcrumbs; blocking breadcrumbs changes nothing, and with greedy actions they are 0. They are sampling noise, not information. E11 reproduces E10 exactly seed for seed.
+- Side finding: under any price the note agents stop calling DONE and let the 40-step time-out end the episode (11.5 → 40 steps, success 0.97–0.99). Knowing "all done" needs a count in memory, and the task does not charge for time, so the price removes it.
+- E12: hand-built "frontier" memory for the no-notes task (one number, 1.34 bits per step, return 3.0 under interruptions), priced ideally and through the GRU's own noisy channel. The no-notes GRU is 1.5–2.8 below it in priced objective at every positive price, so E10's no-notes curve is a learning failure.
+- Notes still beat even the ideal hand-built memory above ~0.007 per nat (price 0.1: 2.83 vs 2.09). Below ~0.03 a good internal memory would beat the learned note agents' objective, because they keep memory they do not need.
+- E13 (no-notes runs, 4x longer training) script and Kaggle notebook ready, not run.
+- Related work: Tishby & Polani 2011, Rubin, Shamir & Tishby 2012 (value vs information).
+Decisions
+- The claim "notes beat priced internal memory" now needs a price range and a reference line: in this toy, above ~0.003–0.007 per nat.
+- Proposed (needs Karima): add a small cost per step or a time-out penalty to the tasks, so the free time-out stops hiding the "when am I done" memory.
+Next
+- Karima: run `notebooks/r1_long_priced_memory.ipynb` (E13), plus the two older notebooks (E8, A2 grid).
+- Re-run E10–E12 with a step cost once Karima decides; then a task that needs more memory (more items, Task B/C) to move the crossover.
+- Same stable bottleneck on MuJoCo Task A; real fingers in Task A.
+
 ## 2026-12-17 (session 6)
 Done
 - Found why the priced GRU without notes collapsed (E9): the noise added to the kept state piles up like a random walk wherever the GRU holds memory (update gate near 1), so the state drifts out of `tanh` range; the learned noise also grew past the prior's.
