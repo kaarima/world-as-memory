@@ -17,6 +17,13 @@ If ``clear_marks_at`` is set, all marks are erased after that step (someone
 else tidied the scene): a probe of how much a policy relies on its notes.
 With ``combined_note=False`` COLLECT_MARK does not mark (it is a plain
 COLLECT), so a note always takes a separate MARK step (ablation).
+
+Every write is sorted into one of three kinds, to check what notes carry:
+``n_marks_item`` (a new mark on an unmarked item), ``n_marks_repeat`` (a write on
+a cell that is already marked: the world does not change, so it carries no new
+information) and ``n_marks_empty`` (a new mark on a cell with no item, a
+breadcrumb). With ``block_empty_marks=True`` writes on empty cells are still
+charged but leave no mark (a probe of whether breadcrumbs are used).
 """
 
 from __future__ import annotations
@@ -39,6 +46,7 @@ class VisitOnce:
     interrupt_prob: float = 0.0
     clear_marks_at: int | None = None
     combined_note: bool = True
+    block_empty_marks: bool = False
     seed: int | None = None
     rng: np.random.Generator = field(init=False)
 
@@ -58,6 +66,9 @@ class VisitOnce:
         self.pos = 0
         self.t = 0
         self.n_marks = 0
+        self.n_marks_item = 0
+        self.n_marks_repeat = 0
+        self.n_marks_empty = 0
         self.n_recollect = 0
         return self._obs()
 
@@ -74,8 +85,16 @@ class VisitOnce:
     def _write_mark(self) -> float:
         if not self.allow_marks:
             return 0.0
-        self.marks[self.pos] = True
+        p = self.pos
         self.n_marks += 1
+        if self.marks[p]:
+            self.n_marks_repeat += 1
+        elif self.items[p]:
+            self.n_marks_item += 1
+        else:
+            self.n_marks_empty += 1
+        if self.items[p] or not self.block_empty_marks:
+            self.marks[p] = True
         return -self.mark_cost
 
     def _collect(self) -> float:
