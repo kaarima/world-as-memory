@@ -15,6 +15,10 @@ e10: e9 with the stabilized bottleneck: noisy carried state clipped to [-1, 1], 
 e11: what do the notes carry? e10's cheap-note runs (cost 0.02), with each write sorted
     into new item mark / repeat on a marked cell / breadcrumb on an empty cell, and an
     extra evaluation where breadcrumbs are charged but leave no mark.
+e13: is e10's no-notes curve the real trade-off? The no-notes runs at prices 0.003, 0.01
+    and 0.03 trained longer (run with --episodes 384000, 4x e10). Compare with the
+    hand-built reference (experiments/r1_reference.py). Long on CPU: run it from
+    notebooks/r1_long_priced_memory.ipynb.
 
 Same task as experiments/r1_marks.py (length 6, 3 items, 40 steps, note cost 0.02).
 The GRU is evaluated with sampled actions (its training policy); the mark-erasure
@@ -69,7 +73,8 @@ def main() -> None:
     ap.add_argument("--episodes", type=int, default=96000)
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--eval-episodes", type=int, default=500)
-    ap.add_argument("--exp", choices=["e6", "e8", "e9", "e9w", "e10", "e11"], default="e6")
+    ap.add_argument("--exp", choices=["e6", "e8", "e9", "e9w", "e10", "e11", "e13"],
+                    default="e6")
     ap.add_argument("--workers", type=int, default=None)
     args = ap.parse_args()
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
@@ -102,6 +107,12 @@ def main() -> None:
                              carry_clip=1.0, max_noise=1.0, learned_prior=True,
                              interrupt=0.1, wipe=0.0, seed=seed, episodes=args.episodes,
                              eval_episodes=args.eval_episodes, probe_breadcrumbs=True))
+    elif args.exp == "e13":
+        for beta, seed in itertools.product([0.003, 0.01, 0.03], range(args.seeds)):
+            cfgs.append(dict(exp="e13", marks=False, mark_cost=0.02, info_cost=beta, hidden=64,
+                             carry_clip=1.0, max_noise=1.0, learned_prior=True,
+                             interrupt=0.1, wipe=0.0, seed=seed, episodes=args.episodes,
+                             eval_episodes=args.eval_episodes))
     elif args.exp == "e9w":
         for beta, seed in itertools.product([0.001, 0.003, 0.01, 0.03], range(args.seeds)):
             cfgs.append(dict(exp="e9w", marks=False, mark_cost=0.02, info_cost=beta,
@@ -122,7 +133,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     name = {"e6": "e6_gru", "e8": "e8_gru_scaling", "e9": "e9_info_cost",
             "e9w": "e9w_info_warmup", "e10": "e10_info_cost_stable",
-            "e11": "e11_note_content"}[args.exp]
+            "e11": "e11_note_content", "e13": "e13_long_priced_memory"}[args.exp]
     (out / f"{name}.json").write_text(json.dumps({"meta": meta, "runs": results}, indent=1))
     print(f"{name}: {len(results)} runs")
 
