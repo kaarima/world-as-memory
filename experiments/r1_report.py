@@ -54,6 +54,8 @@ def main() -> None:
          "eval_scrambled.return", "eval_scrambled.recollect"]
     f7 = ["eval.success", "eval.return", "eval.marks", "eval.bits_held", "eval.recollect",
           "eval_scrambled.return"]
+    f11 = ["eval.return", "eval.marks", "eval.marks_item", "eval.marks_repeat", "eval.marks_empty",
+           "eval.mem_bits", "eval_no_breadcrumbs.return"]
     fa = ["eval.success", "eval.return", "eval.marks", "eval.recollect",
           "eval_cleared.return", "eval_cleared.recollect"]
     f9 = ["eval.success", "eval.return", "eval.marks", "eval.mem_bits", "eval.recollect",
@@ -69,6 +71,8 @@ def main() -> None:
                        ("e9_info_cost", ["marks", "mark_cost", "info_cost"], f9),
                        ("e9w_info_warmup", ["marks", "info_cost"], f9),
                        ("e10_info_cost_stable", ["marks", "mark_cost", "info_cost"], f9),
+                       ("e11_note_content", ["mark_cost", "info_cost"], f11),
+                       ("e13_long_priced_memory", ["marks", "info_cost"], f9),
                        ("a1_fsc", ["kind", "interrupt", "notes", "k"], fa),
                        ("a2_gru", ["interrupt", "wipe", "notes", "hidden"], fa),
                        ("a3_fsc_gripper", ["kind", "time_cost", "interrupt", "notes", "k"], fa)]:
