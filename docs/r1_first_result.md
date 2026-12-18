@@ -291,3 +291,62 @@ Findings
 - **The internal backup disappears again once memory has a price** (return with notes erased: 2.37 → 0.4–0.8 for cheap notes, 0.86 → below −0.5 for dear notes). Same as E9, so this finding did not depend on the unstable training.
 - **Cheap notes: 3.3–3.5 per episode under a price, against 3.06 at price 0.** Smaller rise than E9 (up to 4.5). Still not checked whether the extra notes carry information.
 - **Caveat: the no-notes curve is still not the optimal trade-off.** A rough estimate: memory is worth about 3.5 of return here (2.76 with it vs −0.8 without), a successful episode takes about 15 steps (E9 evaluation), and the task needs at most 3 bits ≈ 2.1 nats per step, so an ideal memory would cost about 0.01 × 2.1 × 15 ≈ 0.3 at price 0.01. Losing 2.5 of return at that price means the GRU is not finding the cheapest memory; a Gaussian noise channel needs more nats than the ideal, and the price-0.01 learning curves were still rising at the end of training. So the fair reading is: *without notes, priced memory is costlier and harder to learn; with notes, the price stops mattering.* It is not yet evidence that the best possible priced memory loses to notes at these prices.
+
+## Follow-up (session 7): what the extra notes carry (E11), and a hand-built reference for E10 (E12)
+
+### E11: the extra cheap notes carry nothing the policy uses
+
+E10's cheap-note runs (note cost 0.02, 64 units, interruptions 0.1, stabilized bottleneck, 96 000 episodes, 5 seeds, 500 evaluation episodes) again, with every note write sorted into three kinds: a new mark on an unmarked item, a repeat on a cell that is already marked (the world does not change, so it cannot carry new information), and a breadcrumb on an empty cell. One more evaluation charges breadcrumbs but leaves no mark (`VisitOnce(block_empty_marks=True)`): if the policy reads its breadcrumbs, return should drop. Commit `68e9597`. Raw JSON: `docs/results/r1/e11_note_content.json`. The training is the same as E10 seed for seed, and every run reproduces E10's evaluation return exactly.
+
+    python experiments/r1_gru.py --exp e11 --out docs/results/r1 --episodes 96000 --seeds 5 --eval-episodes 500
+
+| price / nat | return | notes / ep | new item marks | repeats | breadcrumbs | memory bits / step | return, breadcrumbs blocked |
+|---|---|---|---|---|---|---|---|
+| 0 | 2.94 ± 0.00 | 3.06 | 3.00 | 0.03 | 0.03 | 248 | 2.94 ± 0.00 |
+| 0.003 | 2.89 ± 0.02 | 3.33 | 2.98 | 0.19 | 0.16 | 3.8 | 2.89 ± 0.03 |
+| 0.01 | 2.88 ± 0.02 | 3.49 | 2.98 | 0.24 | 0.27 | 2.5 | 2.90 ± 0.02 |
+| 0.1 | 2.89 ± 0.01 | 3.34 | 2.98 | 0.20 | 0.16 | 0.02 | 2.89 ± 0.02 |
+
+Findings
+- **The extra notes are not information.** The new item marks stay at ~3 (one per item). The extra 0.3–0.5 notes per episode are half repeats, which change nothing in the world, and half breadcrumbs, and blocking the breadcrumbs does not lower return at any price (differences ≤ 0.02, within seed noise).
+- **They are sampling noise.** With greedy actions (`eval_greedy` in the JSON) repeats and breadcrumbs are exactly 0.00 at every price.
+- **Why there is room for noise: under any price the agent stops calling DONE.** At price 0 an episode lasts 11.5 steps; at every positive price it runs to the 40-step limit (success still 0.97–0.99). Knowing when all three items are done takes a count held in memory; the task has no cost per step and a time-out after all items are collected costs nothing, so the cheapest policy drops the count and lets the clock end the episode. The extra notes are the few stray writes of a stochastic policy over the ~29 extra steps.
+- **Task-design caveat (for Karima):** the free time-out is a loophole. A small cost per step, or a penalty for timing out, would make "knowing when you are done" worth memory again. All R1 tasks so far have it.
+
+### E12: the cheapest memory without notes, as a reference for E10
+
+Hand-built "frontier" policy (`src/wam/agents/reference.py`): it keeps one number, the count `f` of cells it has dealt with from the left; it walks to cell `f`, collects if there is an item, moves the frontier on, calls DONE at the end, and after an interruption walks back. It never re-collects or misses an item, with no notes, so it gets return 3.0 under interruptions 0.1. Its memory is priced two ways:
+
+- **ideal:** `f` is a function of the past, so it holds H(f_t) nats at step t; summed over carried steps, 9.06 nats per episode (1.34 bits per carried step). No memory with this policy can be charged less.
+- **through the GRU's channel:** `f` is written as a level in [−1, 1], carried as `clip(level + s·ε, −1, 1)` and read back as the nearest level (noise can corrupt it), and charged the KL to one Gaussian prior shared by all steps, fitted to the levels, which is what the GRU bottleneck pays per unit. For each price the noise scale `s` with the best priced objective is used (41 values from 0.005 to 1).
+
+Calling DONE at once (return −3, no memory) is the floor. E10's GRUs are priced the same way: return − price × (mean KL per carried step × carried steps); this is an approximation (a product of means, not a mean of products). Commit `ad36b10`, 20 000 evaluation episodes, evaluation seed 10 000. Raw JSON: `docs/results/r1/e12_reference.json`.
+
+    python experiments/r1_reference.py --out docs/results/r1 --episodes 20000
+    python r1_plot_reference.py ../docs/results/r1 ../docs/figures   (run from experiments/)
+
+![reference](figures/r1_reference.png)
+
+Priced objective (return − price × nats), mean over 5 seeds for the GRUs:
+
+| price / nat | frontier, ideal | frontier, GRU channel | GRU, no notes | GRU, notes 0.02 | GRU, notes 0.3 |
+|---|---|---|---|---|---|
+| 0 | 3.00 | 3.00 | 2.76 | 2.94 | 2.10 |
+| 0.001 | 2.99 | 2.97 | 1.50 | 2.69 | 1.92 |
+| 0.003 | 2.97 | 2.92 | 1.06 | 2.59 | 1.81 |
+| 0.01 | 2.91 | 2.76 | 0.00 | 2.21 | 1.57 |
+| 0.03 | 2.73 | 2.31 | −0.38 | 2.21 | 2.00 |
+| 0.1 | 2.09 | 0.85 | −0.90 | 2.83 | 2.02 |
+
+At these prices the reference keeps its return at 2.87–3.00 (the channel version lowers `s` only a little: 0.04–0.07).
+
+Findings
+- **E10's no-notes curve is a learning failure, not the trade-off.** At every positive price the no-notes GRU is 1.5–3.0 below the hand-built memory sent through the *same* noisy channel (e.g. 0.00 vs 2.76 at price 0.01; return 0.29 vs 3.00). This confirms the E10 caveat with a measured reference instead of a rough estimate.
+- **Notes still win at high prices, even against the best hand-built memory.** Ideal notes cost about 3 × 0.02 = 0.06 per episode and need no memory; the frontier memory costs 9.06 × price nats. So notes are cheaper above about 0.007 per nat against the ideal, and above about 0.003 against the GRU channel. At price 0.1 the learned note agent (2.83) beats even the ideal internal memory (2.09).
+- **At low and middle prices (≤ 0.03) a good internal memory would beat the learned note agents' objective**, because the note agents still pay for memory they do not need (23–103 nats per episode at prices 0.003–0.03, part of it held over the ~29 extra wandering steps found in E11). Their return is fine (2.88–2.92); their memory is not minimal.
+- **The memory this task needs is tiny** (1.34 bits per step). The notes-vs-memory crossover therefore sits at a low price. A task that needs more memory (more items, longer horizon, Task B/C) should move it; this is what H4 predicts and what the paper should show.
+
+Caveats
+- The frontier policy is one hand-built strategy, not a proven optimum; a cheaper one might exist (it would only widen the gap to the GRU). The "ideal" line is a lower bound on the cost for this policy, not for every policy.
+- The reference is evaluated on 20 000 episodes with a fixed seed; the GRUs on 500 per seed.
+- Whether a longer-trained GRU reaches the reference is open: E13 (`notebooks/r1_long_priced_memory.ipynb`, 4× training at prices 0.003–0.03) is ready, not run.
