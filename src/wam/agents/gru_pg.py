@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 GATES = ("z", "r", "n")
+NOTE_KINDS = ("marks_item", "marks_repeat", "marks_empty")
 
 
 def sigmoid(x: np.ndarray) -> np.ndarray:
@@ -323,6 +324,9 @@ class GRUAgent:
             "recollect": np.array([float(getattr(e, "n_recollect", 0)) for e in envs]),
             "steps": np.array([float(e.t) for e in envs]),
         }
+        for kind in NOTE_KINDS:  # what the notes were written on (VisitOnce only)
+            if hasattr(envs[0], f"n_{kind}"):
+                out[kind] = np.array([float(getattr(e, f"n_{kind}")) for e in envs])
         if bn:  # mean nats per carried step, reported in bits
             out["mem_bits"] = kl_sum / np.maximum(kl_n, 1) / np.log(2)
         if record:
@@ -383,6 +387,6 @@ class GRUAgent:
         for i, e in enumerate(envs):
             e.rng = np.random.default_rng((env.seed or 0) * 100_003 + i)
         ro = self.rollout(envs, greedy=greedy, record=False)
-        keys = ("return", "success", "marks", "recollect", "steps") + (
+        keys = ("return", "success", "marks", "recollect", "steps") + NOTE_KINDS + (
             ("mem_bits",) if self.policy.bottleneck else ())
-        return {k: float(ro[k].mean()) for k in keys}
+        return {k: float(ro[k].mean()) for k in keys if k in ro}
