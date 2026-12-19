@@ -150,3 +150,8 @@ def test_bit_cost_makes_agent_drop_useless_memory():
     ev_cost = costly.evaluate(VisitOnce(length=4, n_items=2, max_steps=20, seed=1), 100)
     assert ev_cost["bits_held"] < ev_free["bits_held"]
     assert ev_cost["success"] > 0.9
+
+
+def test_q_init_sets_optimistic_values():
+    agent = FSCAgent(n_obs=3, n_env_actions=2, memory_bits=1, q_init=1.5, seed=0)
+    assert agent.q.shape == (6, 4) and np.all(agent.q == 1.5)

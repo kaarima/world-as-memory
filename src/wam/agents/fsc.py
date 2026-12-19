@@ -13,6 +13,11 @@ held information, lambda * bits). Memory 0 is free, so the agent can learn to
 use fewer bits than it has. The cost is part of the learning signal only;
 ``run_episode`` reports the task return and the memory cost separately.
 
+``q_init`` sets every initial action value (0 by default). An optimistic value
+(above any reachable return) makes the greedy policy try every joint action in
+a state before settling, which tabular agents need when a note only works if it
+is written every time (Task C, the tally).
+
 Works with any env exposing ``reset()``, ``step(a) -> (obs, r, done)``,
 ``obs_index()``, ``n_obs`` and ``n_actions`` (or a module-level N_ACTIONS
 passed as ``n_env_actions``).
@@ -35,6 +40,7 @@ class FSCAgent:
     lam: float = 0.9
     wipe_prob: float = 0.0
     bit_cost: float = 0.0
+    q_init: float = 0.0
     seed: int | None = None
     rng: np.random.Generator = field(init=False)
 
@@ -43,7 +49,7 @@ class FSCAgent:
         self.n_mem = 2**self.memory_bits
         self.n_states = self.n_obs * self.n_mem
         self.n_joint = self.n_env_actions * self.n_mem
-        self.q = np.zeros((self.n_states, self.n_joint))
+        self.q = np.full((self.n_states, self.n_joint), float(self.q_init))
         self.popcount = np.array([bin(m).count("1") for m in range(self.n_mem)], dtype=float)
 
     def state(self, obs_idx: int, mem: int) -> int:
