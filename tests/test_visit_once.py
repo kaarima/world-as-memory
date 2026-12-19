@@ -59,3 +59,19 @@ def test_blocked_empty_marks_cost_but_leave_no_trace():
     env.pos = item
     env.step(MARK)
     assert env.marks[item]
+
+
+def test_step_cost_is_charged_every_step_and_makes_the_timeout_costly():
+    env = VisitOnce(length=4, n_items=1, max_steps=5, step_cost=0.1, seed=0)
+    env.reset()
+    _, r, _ = env.step(LEFT)
+    assert np.isclose(r, -0.1)
+    env.reset()
+    total, done = 0.0, False
+    while not done:
+        _, r, done = env.step(LEFT)
+        total += r
+    assert np.isclose(total, -0.5 - 1.0)  # 5 steps, one item left
+    env.reset()
+    _, r, done = env.step(DONE)
+    assert done and np.isclose(r, -0.1 - 1.0)

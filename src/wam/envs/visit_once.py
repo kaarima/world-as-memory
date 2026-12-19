@@ -24,6 +24,11 @@ a cell that is already marked: the world does not change, so it carries no new
 information) and ``n_marks_empty`` (a new mark on a cell with no item, a
 breadcrumb). With ``block_empty_marks=True`` writes on empty cells are still
 charged but leave no mark (a probe of whether breadcrumbs are used).
+
+``step_cost`` (default 0) is charged on every step, so running into the
+``max_steps`` time-out costs more than calling DONE as soon as all items are
+collected. Without it the time-out is free, and a policy can skip keeping the
+"all done" count in memory (finding of E11).
 """
 
 from __future__ import annotations
@@ -47,6 +52,7 @@ class VisitOnce:
     clear_marks_at: int | None = None
     combined_note: bool = True
     block_empty_marks: bool = False
+    step_cost: float = 0.0
     seed: int | None = None
     rng: np.random.Generator = field(init=False)
 
@@ -108,23 +114,23 @@ class VisitOnce:
 
     def step(self, action: int) -> tuple[np.ndarray, float, bool]:
         self.t += 1
-        reward, done = 0.0, False
+        reward, done = -self.step_cost, False
         p = self.pos
         if action == LEFT:
             self.pos = max(0, p - 1)
         elif action == RIGHT:
             self.pos = min(self.length - 1, p + 1)
         elif action == COLLECT:
-            reward = self._collect()
+            reward += self._collect()
         elif action == MARK:
-            reward = self._write_mark()
+            reward += self._write_mark()
         elif action == COLLECT_MARK:
-            reward = self._collect()
+            reward += self._collect()
             if self.items[p] and self.combined_note:
                 reward += self._write_mark()
         elif action == DONE:
             done = True
-            reward = -float(np.sum(self.items & ~self.collected))
+            reward += -float(np.sum(self.items & ~self.collected))
         if not done and self.interrupt_prob > 0 and self.rng.random() < self.interrupt_prob:
             self.pos = int(self.rng.integers(self.length))
         if self.clear_marks_at is not None and self.t == self.clear_marks_at:
