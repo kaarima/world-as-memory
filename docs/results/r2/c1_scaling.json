@@ -1,0 +1,10096 @@
+{
+ "meta": {
+  "commit": "e957037",
+  "q_init": 1.5,
+  "lam": 0.9,
+  "eps_starts": [
+   0.3,
+   0.1
+  ],
+  "clear_step": "K // 2 + 1",
+  "max_steps": "2K + 4",
+  "command": "python experiments/r2_task_c.py --out docs/results/r2 --episodes 20000 --seeds 3 --eval-episodes 300 --grid scaling"
+ },
+ "runs": [
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.977,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.995,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.976,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.992,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 5.986666666666666,
+    "steps": 7.99,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.959,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.983,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.958,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.979,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.886,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.933,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.899,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.943,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.9,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.6666666666666666
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.6666666666666666
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.946,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.895,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.938,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.887,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.941,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.884,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.944,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8665000000000004,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.9042200000000005,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8495900000000004,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.9192000000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8495500000000004,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.9142500000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8928800000000003,
+   "eval": {
+    "return": 0.9800000000000004,
+    "success": 1.0,
+    "marks": 1.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.6666666666666666
+   },
+   "eval_cleared": {
+    "return": -1.04,
+    "success": 0.0,
+    "marks": 2.0,
+    "recollect": 1.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.9309200000000003,
+   "eval": {
+    "return": 0.9800000000000004,
+    "success": 1.0,
+    "marks": 1.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": -1.04,
+    "success": 0.0,
+    "marks": 2.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.2
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8777100000000002,
+   "eval": {
+    "return": 0.9800000000000004,
+    "success": 1.0,
+    "marks": 1.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.6666666666666663
+   },
+   "eval_cleared": {
+    "return": -1.04,
+    "success": 0.0,
+    "marks": 2.0,
+    "recollect": 1.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.9149700000000003,
+   "eval": {
+    "return": 0.9800000000000004,
+    "success": 1.0,
+    "marks": 1.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.04,
+    "success": 0.0,
+    "marks": 2.0,
+    "recollect": 1.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8635700000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.9275800000000003,
+   "eval": {
+    "return": 0.9734000000000003,
+    "success": 0.9966666666666667,
+    "marks": 0.9966666666666667,
+    "recollect": 0.0,
+    "steps": 2.9966666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 0.33388888888888885
+   },
+   "eval_cleared": {
+    "return": 0.9800000000000004,
+    "success": 1.0,
+    "marks": 1.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.995,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5229166666666667
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5216666666666666
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5225
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5275
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.967,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5233333333333333
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5179166666666667
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.994,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0016666666666666668
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 5.986666666666666,
+    "steps": 7.99,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 6.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.738,
+   "eval": {
+    "return": 0.8333333333333334,
+    "success": 0.9166666666666666,
+    "marks": 0.0,
+    "recollect": 0.12333333333333334,
+    "steps": 3.1233333333333335,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": 0.82,
+    "success": 0.91,
+    "marks": 0.0,
+    "recollect": 0.15,
+    "steps": 3.15,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.749,
+   "eval": {
+    "return": 0.7466666666666667,
+    "success": 0.8733333333333333,
+    "marks": 0.0,
+    "recollect": 0.21333333333333335,
+    "steps": 3.2133333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": 0.7866666666666666,
+    "success": 0.8933333333333333,
+    "marks": 0.0,
+    "recollect": 0.16666666666666666,
+    "steps": 3.1666666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.719,
+   "eval": {
+    "return": 0.8266666666666667,
+    "success": 0.9133333333333333,
+    "marks": 0.0,
+    "recollect": 0.15,
+    "steps": 3.15,
+    "mem_cost": 0.0,
+    "bits_held": 1.3441111111111113
+   },
+   "eval_cleared": {
+    "return": 0.8266666666666667,
+    "success": 0.9133333333333333,
+    "marks": 0.0,
+    "recollect": 0.14,
+    "steps": 3.14,
+    "mem_cost": 0.0,
+    "bits_held": 1.3438730158730159
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.748,
+   "eval": {
+    "return": 0.82,
+    "success": 0.91,
+    "marks": 0.0,
+    "recollect": 0.16,
+    "steps": 3.16,
+    "mem_cost": 0.0,
+    "bits_held": 0.6773253968253968
+   },
+   "eval_cleared": {
+    "return": 0.8466666666666667,
+    "success": 0.9233333333333333,
+    "marks": 0.0,
+    "recollect": 0.11666666666666667,
+    "steps": 3.1166666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.6750555555555555
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.7,
+   "eval": {
+    "return": 0.84,
+    "success": 0.92,
+    "marks": 0.0,
+    "recollect": 0.14666666666666667,
+    "steps": 3.1466666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 1.3439999999999999
+   },
+   "eval_cleared": {
+    "return": 0.7933333333333333,
+    "success": 0.8966666666666666,
+    "marks": 0.0,
+    "recollect": 0.19,
+    "steps": 3.19,
+    "mem_cost": 0.0,
+    "bits_held": 1.347984126984127
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.728,
+   "eval": {
+    "return": 0.84,
+    "success": 0.92,
+    "marks": 0.0,
+    "recollect": 0.12666666666666668,
+    "steps": 3.1266666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 1.3327619047619048
+   },
+   "eval_cleared": {
+    "return": 0.7866666666666666,
+    "success": 0.8933333333333333,
+    "marks": 0.0,
+    "recollect": 0.17333333333333334,
+    "steps": 3.1733333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.3337777777777777
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.727,
+   "eval": {
+    "return": 0.8333333333333334,
+    "success": 0.9166666666666666,
+    "marks": 0.0,
+    "recollect": 0.12333333333333334,
+    "steps": 3.1233333333333335,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": 0.82,
+    "success": 0.91,
+    "marks": 0.0,
+    "recollect": 0.15,
+    "steps": 3.15,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.756,
+   "eval": {
+    "return": 0.76,
+    "success": 0.88,
+    "marks": 0.0,
+    "recollect": 0.19,
+    "steps": 3.19,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   },
+   "eval_cleared": {
+    "return": 0.8133333333333334,
+    "success": 0.9066666666666666,
+    "marks": 0.0,
+    "recollect": 0.15,
+    "steps": 3.15,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.726,
+   "eval": {
+    "return": 0.8066666666666666,
+    "success": 0.9033333333333333,
+    "marks": 0.0,
+    "recollect": 0.16666666666666666,
+    "steps": 3.1666666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 1.6673492063492064
+   },
+   "eval_cleared": {
+    "return": 0.7933333333333333,
+    "success": 0.8966666666666666,
+    "marks": 0.0,
+    "recollect": 0.17333333333333334,
+    "steps": 3.1733333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.666238095238095
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.739,
+   "eval": {
+    "return": 0.8266666666666667,
+    "success": 0.9133333333333333,
+    "marks": 0.0,
+    "recollect": 0.13,
+    "steps": 3.13,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   },
+   "eval_cleared": {
+    "return": 0.8333333333333334,
+    "success": 0.9166666666666666,
+    "marks": 0.0,
+    "recollect": 0.14666666666666667,
+    "steps": 3.1466666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.709,
+   "eval": {
+    "return": 0.82,
+    "success": 0.91,
+    "marks": 0.0,
+    "recollect": 0.16333333333333333,
+    "steps": 3.1633333333333336,
+    "mem_cost": 0.0,
+    "bits_held": 1.6682936507936506
+   },
+   "eval_cleared": {
+    "return": 0.7933333333333333,
+    "success": 0.8966666666666666,
+    "marks": 0.0,
+    "recollect": 0.18666666666666668,
+    "steps": 3.1866666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 1.6670555555555553
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.8049999999999999
+   },
+   "final_train_return": 0.735,
+   "eval": {
+    "return": 0.8133333333333334,
+    "success": 0.9066666666666666,
+    "marks": 0.0,
+    "recollect": 0.14333333333333334,
+    "steps": 3.1433333333333335,
+    "mem_cost": 0.0,
+    "bits_held": 1.6676111111111107
+   },
+   "eval_cleared": {
+    "return": 0.8,
+    "success": 0.9,
+    "marks": 0.0,
+    "recollect": 0.18,
+    "steps": 3.18,
+    "mem_cost": 0.0,
+    "bits_held": 1.666674603174603
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8645200000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.9062300000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8526800000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8973100000000004,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8584700000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.9132000000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8769500000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.678888888888889
+   },
+   "eval_cleared": {
+    "return": -1.062266666666667,
+    "success": 0.0,
+    "marks": 3.1133333333333333,
+    "recollect": 1.1133333333333333,
+    "steps": 4.113333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 0.9733333333333334
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.9055600000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.36111111111111116
+   },
+   "eval_cleared": {
+    "return": -1.061266666666667,
+    "success": 0.0,
+    "marks": 3.0633333333333335,
+    "recollect": 1.0633333333333332,
+    "steps": 4.0633333333333335,
+    "mem_cost": 0.0,
+    "bits_held": 0.7358333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8410800000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.658888888888889
+   },
+   "eval_cleared": {
+    "return": -1.0436,
+    "success": 0.0,
+    "marks": 2.18,
+    "recollect": 1.13,
+    "steps": 4.13,
+    "mem_cost": 0.0,
+    "bits_held": 0.7378333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8954400000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.3333333333333333
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 2.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.19999999999999998
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8698400000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.3611111111111111
+   },
+   "eval_cleared": {
+    "return": -1.0620666666666672,
+    "success": 0.0,
+    "marks": 3.1033333333333335,
+    "recollect": 1.1033333333333333,
+    "steps": 4.1033333333333335,
+    "mem_cost": 0.0,
+    "bits_held": 0.501
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 2,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.96
+   },
+   "final_train_return": 0.8490700000000002,
+   "eval": {
+    "return": 0.8867333333333337,
+    "success": 0.9533333333333334,
+    "marks": 0.9966666666666667,
+    "recollect": 0.05,
+    "steps": 3.0433333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.0118333333333334
+   },
+   "eval_cleared": {
+    "return": -1.0392,
+    "success": 0.0,
+    "marks": 1.96,
+    "recollect": 2.04,
+    "steps": 5.04,
+    "mem_cost": 0.0,
+    "bits_held": 1.0231746031746032
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.979,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.978,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.954,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.977,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.994,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.836,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.914,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.845,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.913,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.842,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.9966666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.2491666666666668
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.917,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.0033333333333333335,
+    "steps": 4.003333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.0006666666666666
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.844,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.909,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.847,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.902,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.867,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.006666666666666667,
+    "steps": 4.006666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.7491666666666668
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.919,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.9966666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.2491666666666668
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8080799999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8627299999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8220799999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8656899999999996,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8317599999999996,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8784099999999996,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8150999999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 3.0,
+    "steps": 7.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8804000000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0600000000000003,
+    "success": 0.0,
+    "marks": 3.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.8333333333333331
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8327400000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   },
+   "eval_cleared": {
+    "return": -1.0600000000000003,
+    "success": 0.0,
+    "marks": 3.0,
+    "recollect": 1.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.4000000000000001
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8934000000000003,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   },
+   "eval_cleared": {
+    "return": -1.0600000000000003,
+    "success": 0.0,
+    "marks": 3.0,
+    "recollect": 1.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.2
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8437300000000002,
+   "eval": {
+    "return": 0.9533333333333334,
+    "success": 0.9966666666666667,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 3.9966666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 0.7497222222222222
+   },
+   "eval_cleared": {
+    "return": -1.0600000000000003,
+    "success": 0.0,
+    "marks": 3.0,
+    "recollect": 1.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.7999999999999999
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.8862400000000002,
+   "eval": {
+    "return": 0.96,
+    "success": 1.0,
+    "marks": 2.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.7508333333333334
+   },
+   "eval_cleared": {
+    "return": -1.0600000000000003,
+    "success": 0.0,
+    "marks": 3.0,
+    "recollect": 1.0,
+    "steps": 5.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.7999999999999999
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 1.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 1.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.992,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 1.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 1.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.967,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0033333333333333335
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.961,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 7.0,
+    "steps": 10.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.593,
+   "eval": {
+    "return": 0.6933333333333334,
+    "success": 0.8466666666666667,
+    "marks": 0.0,
+    "recollect": 0.31666666666666665,
+    "steps": 4.316666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.5038571428571428
+   },
+   "eval_cleared": {
+    "return": 0.6933333333333334,
+    "success": 0.8466666666666667,
+    "marks": 0.0,
+    "recollect": 0.37333333333333335,
+    "steps": 4.37,
+    "mem_cost": 0.0,
+    "bits_held": 1.5003862433862434
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.629,
+   "eval": {
+    "return": 0.7933333333333333,
+    "success": 0.8966666666666666,
+    "marks": 0.0,
+    "recollect": 0.18666666666666668,
+    "steps": 4.1866666666666665,
+    "mem_cost": 0.0,
+    "bits_held": 1.5038095238095237
+   },
+   "eval_cleared": {
+    "return": 0.6866666666666666,
+    "success": 0.8433333333333334,
+    "marks": 0.0,
+    "recollect": 0.32666666666666666,
+    "steps": 4.326666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.5024285714285712
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.598,
+   "eval": {
+    "return": 0.7933333333333333,
+    "success": 0.8966666666666666,
+    "marks": 0.0,
+    "recollect": 0.24333333333333335,
+    "steps": 4.243333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.2453611111111111
+   },
+   "eval_cleared": {
+    "return": 0.74,
+    "success": 0.87,
+    "marks": 0.0,
+    "recollect": 0.31666666666666665,
+    "steps": 4.316666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.2451084656084654
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.666,
+   "eval": {
+    "return": 0.6733333333333333,
+    "success": 0.8366666666666667,
+    "marks": 0.0,
+    "recollect": 0.37333333333333335,
+    "steps": 4.373333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.2538571428571428
+   },
+   "eval_cleared": {
+    "return": 0.8,
+    "success": 0.9,
+    "marks": 0.0,
+    "recollect": 0.25,
+    "steps": 4.25,
+    "mem_cost": 0.0,
+    "bits_held": 1.2537023809523808
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.587,
+   "eval": {
+    "return": 0.66,
+    "success": 0.83,
+    "marks": 0.0,
+    "recollect": 0.33666666666666667,
+    "steps": 4.326666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.0320714285714285
+   },
+   "eval_cleared": {
+    "return": 0.6666666666666666,
+    "success": 0.8333333333333334,
+    "marks": 0.0,
+    "recollect": 0.34,
+    "steps": 4.34,
+    "mem_cost": 0.0,
+    "bits_held": 1.029478835978836
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.635,
+   "eval": {
+    "return": 0.7066666666666667,
+    "success": 0.8533333333333334,
+    "marks": 0.0,
+    "recollect": 0.2966666666666667,
+    "steps": 4.296666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.0154484126984127
+   },
+   "eval_cleared": {
+    "return": 0.6933333333333334,
+    "success": 0.8466666666666667,
+    "marks": 0.0,
+    "recollect": 0.33666666666666667,
+    "steps": 4.336666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.01665873015873
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.573,
+   "eval": {
+    "return": 0.7066666666666667,
+    "success": 0.8533333333333334,
+    "marks": 0.0,
+    "recollect": 0.31333333333333335,
+    "steps": 4.3133333333333335,
+    "mem_cost": 0.0,
+    "bits_held": 1.7547579365079367
+   },
+   "eval_cleared": {
+    "return": 0.6866666666666666,
+    "success": 0.8433333333333334,
+    "marks": 0.0,
+    "recollect": 0.38,
+    "steps": 4.376666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.7563584656084656
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.635,
+   "eval": {
+    "return": 0.72,
+    "success": 0.86,
+    "marks": 0.0,
+    "recollect": 0.27666666666666667,
+    "steps": 4.276666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.7296349206349206
+   },
+   "eval_cleared": {
+    "return": 0.6866666666666666,
+    "success": 0.8433333333333334,
+    "marks": 0.0,
+    "recollect": 0.3433333333333333,
+    "steps": 4.343333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.725420634920635
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.594,
+   "eval": {
+    "return": 0.72,
+    "success": 0.86,
+    "marks": 0.0,
+    "recollect": 0.3233333333333333,
+    "steps": 4.323333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 2.247546296296296
+   },
+   "eval_cleared": {
+    "return": 0.6733333333333333,
+    "success": 0.8366666666666667,
+    "marks": 0.0,
+    "recollect": 0.3433333333333333,
+    "steps": 4.343333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 2.2497513227513224
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.65,
+   "eval": {
+    "return": 0.7,
+    "success": 0.85,
+    "marks": 0.0,
+    "recollect": 0.3433333333333333,
+    "steps": 4.343333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.2535555555555553
+   },
+   "eval_cleared": {
+    "return": 0.78,
+    "success": 0.89,
+    "marks": 0.0,
+    "recollect": 0.2633333333333333,
+    "steps": 4.263333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.254329365079365
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.579,
+   "eval": {
+    "return": 0.6733333333333333,
+    "success": 0.8366666666666667,
+    "marks": 0.0,
+    "recollect": 0.34,
+    "steps": 4.336666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.531261904761905
+   },
+   "eval_cleared": {
+    "return": 0.68,
+    "success": 0.84,
+    "marks": 0.0,
+    "recollect": 0.32666666666666666,
+    "steps": 4.326666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.5311031746031747
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.7147499999999998
+   },
+   "final_train_return": 0.642,
+   "eval": {
+    "return": 0.7133333333333334,
+    "success": 0.8566666666666667,
+    "marks": 0.0,
+    "recollect": 0.3233333333333333,
+    "steps": 4.323333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.4982936507936508
+   },
+   "eval_cleared": {
+    "return": 0.68,
+    "success": 0.84,
+    "marks": 0.0,
+    "recollect": 0.35333333333333333,
+    "steps": 4.35,
+    "mem_cost": 0.0,
+    "bits_held": 1.4976190476190476
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8071899999999996,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8666599999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8277899999999996,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8655499999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8197799999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8726099999999997,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.7555900000000001,
+   "eval": {
+    "return": 0.8266666666666667,
+    "success": 0.9333333333333333,
+    "marks": 2.0,
+    "recollect": 0.07,
+    "steps": 4.07,
+    "mem_cost": 0.0,
+    "bits_held": 1.1673888888888888
+   },
+   "eval_cleared": {
+    "return": -1.0594000000000001,
+    "success": 0.0,
+    "marks": 2.97,
+    "recollect": 1.0666666666666667,
+    "steps": 5.066666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.1358095238095238
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.8486599999999996,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 4.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.9666666666666667
+   },
+   "eval_cleared": {
+    "return": -1.0828,
+    "success": 0.0,
+    "marks": 4.14,
+    "recollect": 1.14,
+    "steps": 5.14,
+    "mem_cost": 0.0,
+    "bits_held": 0.7985555555555555
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.7166700000000001,
+   "eval": {
+    "return": 0.8933333333333333,
+    "success": 0.9666666666666667,
+    "marks": 2.0,
+    "recollect": 0.03333333333333333,
+    "steps": 4.033333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 0.991
+   },
+   "eval_cleared": {
+    "return": -1.0592000000000004,
+    "success": 0.0,
+    "marks": 2.96,
+    "recollect": 2.0033333333333334,
+    "steps": 6.003333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 0.8292341269841269
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.7786300000000003,
+   "eval": {
+    "return": 0.8333333333333334,
+    "success": 0.9366666666666666,
+    "marks": 2.0,
+    "recollect": 0.06666666666666667,
+    "steps": 4.066666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.0196666666666665
+   },
+   "eval_cleared": {
+    "return": -1.0590000000000002,
+    "success": 0.0,
+    "marks": 2.95,
+    "recollect": 1.0366666666666666,
+    "steps": 5.036666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.0085555555555556
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.71591,
+   "eval": {
+    "return": 0.9133333333333333,
+    "success": 0.9766666666666667,
+    "marks": 2.0,
+    "recollect": 0.023333333333333334,
+    "steps": 4.023333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.2288333333333334
+   },
+   "eval_cleared": {
+    "return": -1.0592000000000004,
+    "success": 0.0,
+    "marks": 2.96,
+    "recollect": 1.0433333333333332,
+    "steps": 5.043333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 0.6632222222222222
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 3,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.94
+   },
+   "final_train_return": 0.6830000000000003,
+   "eval": {
+    "return": 0.8266000000000002,
+    "success": 0.9233333333333333,
+    "marks": 1.0033333333333334,
+    "recollect": 0.13333333333333333,
+    "steps": 4.13,
+    "mem_cost": 0.0,
+    "bits_held": 1.4776666666666667
+   },
+   "eval_cleared": {
+    "return": 0.8066666666666669,
+    "success": 0.9133333333333333,
+    "marks": 1.0,
+    "recollect": 0.14,
+    "steps": 4.14,
+    "mem_cost": 0.0,
+    "bits_held": 1.4680317460317458
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.994,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.983,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.981,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0002380952380952381
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 8.97,
+    "steps": 13.97,
+    "mem_cost": 0.0,
+    "bits_held": 0.0006666666666666668
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.918,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.922,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.7142857142857143
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.7142857142857143
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.978,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.992,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.778,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0709523809523807
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0714285714285714
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3322222222222222
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 3.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.779,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.5
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.853,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.5
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.746,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.845,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.8333333333333333
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.8333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.783,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.868,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 5.983333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 2.1627777777777775
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.1666666666666665
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": -0.98918,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7677600000000001,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7205400000000002,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7804000000000003,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": -0.9886199999999999,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.8172700000000002,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7289000000000001,
+   "eval": {
+    "return": 0.9200000000000002,
+    "success": 1.0,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.8333333333333331
+   },
+   "eval_cleared": {
+    "return": -1.1200000000000003,
+    "success": 0.0,
+    "marks": 6.0,
+    "recollect": 2.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.8088199999999998,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.3333333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7372599999999998,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.6666666666666666
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.625
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7955699999999999,
+   "eval": {
+    "return": 0.9399999999999996,
+    "success": 1.0,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.5
+   },
+   "eval_cleared": {
+    "return": -1.0999999999999999,
+    "success": 0.0,
+    "marks": 5.0,
+    "recollect": 2.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.25
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7557699999999999,
+   "eval": {
+    "return": 0.9200000000000002,
+    "success": 1.0,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.1200000000000003,
+    "success": 0.0,
+    "marks": 6.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5555555555555555
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.8328399999999996,
+   "eval": {
+    "return": 0.9333333333333329,
+    "success": 0.9966666666666667,
+    "marks": 3.0,
+    "recollect": 0.0,
+    "steps": 5.993333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 0.6652777777777777
+   },
+   "eval_cleared": {
+    "return": -1.08,
+    "success": 0.0,
+    "marks": 4.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.7777777777777777
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.983,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 8.97,
+    "steps": 13.97,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.995,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.522142857142857
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5214285714285712
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.995,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.981,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 8.97,
+    "steps": 13.97,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.996,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0002380952380952381
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.962,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5223809523809522
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.520952380952381
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.974,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.719047619047619
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.72
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0476190476190474
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0385714285714285
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 8.97,
+    "steps": 13.97,
+    "mem_cost": 0.0,
+    "bits_held": 0.0006666666666666668
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.5475618749999995
+   },
+   "final_train_return": 0.385,
+   "eval": {
+    "return": 0.47333333333333333,
+    "success": 0.7366666666666667,
+    "marks": 0.0,
+    "recollect": 1.05,
+    "steps": 7.03,
+    "mem_cost": 0.0,
+    "bits_held": 1.7183068043068042
+   },
+   "eval_cleared": {
+    "return": 0.5666666666666667,
+    "success": 0.7833333333333333,
+    "marks": 0.0,
+    "recollect": 0.8,
+    "steps": 6.79,
+    "mem_cost": 0.0,
+    "bits_held": 1.7061688774188772
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.5475618749999995
+   },
+   "final_train_return": 0.405,
+   "eval": {
+    "return": 0.44666666666666666,
+    "success": 0.7233333333333334,
+    "marks": 0.0,
+    "recollect": 0.9333333333333333,
+    "steps": 6.92,
+    "mem_cost": 0.0,
+    "bits_held": 1.6339036149036146
+   },
+   "eval_cleared": {
+    "return": 0.52,
+    "success": 0.76,
+    "marks": 0.0,
+    "recollect": 0.9166666666666666,
+    "steps": 6.91,
+    "mem_cost": 0.0,
+    "bits_held": 1.638978484478484
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.5475618749999995
+   },
+   "final_train_return": 0.397,
+   "eval": {
+    "return": 0.5133333333333333,
+    "success": 0.7566666666666667,
+    "marks": 0.0,
+    "recollect": 0.9033333333333333,
+    "steps": 6.89,
+    "mem_cost": 0.0,
+    "bits_held": 1.670882228882229
+   },
+   "eval_cleared": {
+    "return": 0.5066666666666667,
+    "success": 0.7533333333333333,
+    "marks": 0.0,
+    "recollect": 0.97,
+    "steps": 6.95,
+    "mem_cost": 0.0,
+    "bits_held": 1.6689082214082211
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.5475618749999995
+   },
+   "final_train_return": 0.459,
+   "eval": {
+    "return": 0.48,
+    "success": 0.74,
+    "marks": 0.0,
+    "recollect": 0.98,
+    "steps": 6.963333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.8281459096459096
+   },
+   "eval_cleared": {
+    "return": 0.5866666666666667,
+    "success": 0.7933333333333333,
+    "marks": 0.0,
+    "recollect": 0.79,
+    "steps": 6.78,
+    "mem_cost": 0.0,
+    "bits_held": 1.8314095534095538
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.5475618749999995
+   },
+   "final_train_return": 0.378,
+   "eval": {
+    "return": 0.5866666666666667,
+    "success": 0.7933333333333333,
+    "marks": 0.0,
+    "recollect": 0.7266666666666667,
+    "steps": 6.716666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.8372588707588708
+   },
+   "eval_cleared": {
+    "return": 0.4866666666666667,
+    "success": 0.7433333333333333,
+    "marks": 0.0,
+    "recollect": 0.9433333333333334,
+    "steps": 6.933333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.84256425981426
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.5475618749999995
+   },
+   "final_train_return": 0.452,
+   "eval": {
+    "return": 0.58,
+    "success": 0.79,
+    "marks": 0.0,
+    "recollect": 0.7866666666666666,
+    "steps": 6.766666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.5363440725940727
+   },
+   "eval_cleared": {
+    "return": 0.46,
+    "success": 0.73,
+    "marks": 0.0,
+    "recollect": 1.0,
+    "steps": 6.996666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.545566257816258
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7013500000000001,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7944600000000002,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": -0.9873099999999999,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7882500000000002,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": -0.98619,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 9.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7904100000000002,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 6.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 9.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.6630900000000001,
+   "eval": {
+    "return": 0.8266666666666669,
+    "success": 0.9533333333333334,
+    "marks": 4.0,
+    "recollect": 0.05333333333333334,
+    "steps": 6.053333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.349920634920635
+   },
+   "eval_cleared": {
+    "return": -1.1189333333333336,
+    "success": 0.0,
+    "marks": 5.946666666666666,
+    "recollect": 2.04,
+    "steps": 8.04,
+    "mem_cost": 0.0,
+    "bits_held": 1.1623148148148148
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.6748099999999997,
+   "eval": {
+    "return": 0.7399999999999998,
+    "success": 0.9,
+    "marks": 3.0,
+    "recollect": 0.15,
+    "steps": 6.15,
+    "mem_cost": 0.0,
+    "bits_held": 1.00625
+   },
+   "eval_cleared": {
+    "return": -1.078,
+    "success": 0.0,
+    "marks": 3.9,
+    "recollect": 2.966666666666667,
+    "steps": 8.966666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.0084517797017796
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.64497,
+   "eval": {
+    "return": 0.8333333333333335,
+    "success": 0.9566666666666667,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 5.956666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.9754444444444444
+   },
+   "eval_cleared": {
+    "return": -1.1206000000000003,
+    "success": 0.0,
+    "marks": 6.03,
+    "recollect": 2.033333333333333,
+    "steps": 8.033333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 0.8875
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.7063,
+   "eval": {
+    "return": 0.8266666666666669,
+    "success": 0.9533333333333334,
+    "marks": 4.0,
+    "recollect": 0.04666666666666667,
+    "steps": 6.046666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.8542857142857141
+   },
+   "eval_cleared": {
+    "return": -1.118866666666667,
+    "success": 0.0,
+    "marks": 5.943333333333333,
+    "recollect": 2.0966666666666667,
+    "steps": 8.096666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 1.0116296296296297
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.6041399999999999,
+   "eval": {
+    "return": 0.8200000000000002,
+    "success": 0.95,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 5.95,
+    "mem_cost": 0.0,
+    "bits_held": 0.99
+   },
+   "eval_cleared": {
+    "return": -1.1212000000000002,
+    "success": 0.0,
+    "marks": 6.06,
+    "recollect": 2.1066666666666665,
+    "steps": 8.106666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.1091666666666666
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 5,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.9
+   },
+   "final_train_return": 0.6487299999999997,
+   "eval": {
+    "return": 0.7599999999999998,
+    "success": 0.91,
+    "marks": 3.0,
+    "recollect": 0.043333333333333335,
+    "steps": 5.993333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.3384920634920634
+   },
+   "eval_cleared": {
+    "return": -1.0808,
+    "success": 0.0,
+    "marks": 4.04,
+    "recollect": 2.0833333333333335,
+    "steps": 8.083333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 1.2424907407407408
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.983,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.992,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5001851851851852
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.991,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.984,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.669,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.677,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.625
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.625
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.803,
+   "eval": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.665,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 7.993333333333333,
+    "mem_cost": 0.0,
+    "bits_held": 1.8748611111111113
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.875
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 1.0
+   },
+   "final_train_return": 0.794,
+   "eval": {
+    "return": 0.9933333333333333,
+    "success": 0.9966666666666667,
+    "marks": 0.0,
+    "recollect": 0.02,
+    "steps": 8.02,
+    "mem_cost": 0.0,
+    "bits_held": 1.749404761904762
+   },
+   "eval_cleared": {
+    "return": 1.0,
+    "success": 1.0,
+    "marks": 0.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.75
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": -0.9867100000000001,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.6953400000000001,
+   "eval": {
+    "return": 0.8600000000000002,
+    "success": 1.0,
+    "marks": 7.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.22,
+    "success": 0.0,
+    "marks": 11.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": -0.9988699999999999,
+   "eval": {
+    "return": -1.0199999999999996,
+    "success": 0.0,
+    "marks": 1.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.04,
+    "success": 0.0,
+    "marks": 2.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.71204,
+   "eval": {
+    "return": 0.8600000000000002,
+    "success": 1.0,
+    "marks": 7.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.22,
+    "success": 0.0,
+    "marks": 11.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": -1.00422,
+   "eval": {
+    "return": -1.0199999999999996,
+    "success": 0.0,
+    "marks": 1.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.04,
+    "success": 0.0,
+    "marks": 2.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.71038,
+   "eval": {
+    "return": 0.8600000000000002,
+    "success": 1.0,
+    "marks": 7.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.22,
+    "success": 0.0,
+    "marks": 11.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.6065900000000001,
+   "eval": {
+    "return": 0.9200000000000002,
+    "success": 1.0,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.125
+   },
+   "eval_cleared": {
+    "return": -1.1200000000000003,
+    "success": 0.0,
+    "marks": 6.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0833333333333333
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.74251,
+   "eval": {
+    "return": 0.9200000000000002,
+    "success": 1.0,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.1200000000000003,
+    "success": 0.0,
+    "marks": 6.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.6516100000000001,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.875
+   },
+   "eval_cleared": {
+    "return": -1.1400000000000003,
+    "success": 0.0,
+    "marks": 7.0,
+    "recollect": 3.0,
+    "steps": 11.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.9090909090909092
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.7333100000000001,
+   "eval": {
+    "return": 0.9000000000000002,
+    "success": 1.0,
+    "marks": 5.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.16,
+    "success": 0.0,
+    "marks": 8.0,
+    "recollect": 3.0,
+    "steps": 11.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.9090909090909092
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.6284700000000002,
+   "eval": {
+    "return": 0.88,
+    "success": 1.0,
+    "marks": 6.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.1245833333333333
+   },
+   "eval_cleared": {
+    "return": -1.18,
+    "success": 0.0,
+    "marks": 9.0,
+    "recollect": 6.0,
+    "steps": 14.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.1428571428571426
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.0,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.7426400000000001,
+   "eval": {
+    "return": 0.9133333333333336,
+    "success": 0.9966666666666667,
+    "marks": 4.0,
+    "recollect": 0.0,
+    "steps": 7.996666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.1250595238095238
+   },
+   "eval_cleared": {
+    "return": -1.1200000000000003,
+    "success": 0.0,
+    "marks": 6.0,
+    "recollect": 3.0,
+    "steps": 11.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0909090909090908
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.985,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 10.976666666666667,
+    "steps": 17.98,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5224074074074074
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5218518518518518
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5225925925925926
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5207407407407406
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.983,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 1,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.988,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.522962962962963
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5227777777777777
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.98,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5201851851851852
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.5216666666666666
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.994,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0627777777777778
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0531481481481482
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.986,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.6937037037037037
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.6962962962962963
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.983,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.9996296296296296
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "none",
+    "return": -1.0
+   },
+   "final_train_return": -0.987,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.39667459218749945
+   },
+   "final_train_return": -0.982,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.39667459218749945
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.39667459218749945
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.7738888888888888
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.765
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.39667459218749945
+   },
+   "final_train_return": -0.989,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.52037037037037
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.5209259259259262
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.39667459218749945
+   },
+   "final_train_return": -0.993,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.8920370370370376
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.8937037037037037
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": false,
+   "k": 3,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "counter",
+    "return": 0.39667459218749945
+   },
+   "final_train_return": -0.99,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 1.9996296296296296
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 2.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": -0.98772,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.7216899999999999,
+   "eval": {
+    "return": 0.8600000000000002,
+    "success": 1.0,
+    "marks": 7.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.22,
+    "success": 0.0,
+    "marks": 11.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": -0.98773,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.70756,
+   "eval": {
+    "return": 0.8600000000000002,
+    "success": 1.0,
+    "marks": 7.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.22,
+    "success": 0.0,
+    "marks": 11.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": -0.9858199999999999,
+   "eval": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.0,
+    "success": 0.0,
+    "marks": 0.0,
+    "recollect": 11.0,
+    "steps": 18.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 0,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.71251,
+   "eval": {
+    "return": 0.8600000000000002,
+    "success": 1.0,
+    "marks": 7.0,
+    "recollect": 0.0,
+    "steps": 8.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   },
+   "eval_cleared": {
+    "return": -1.22,
+    "success": 0.0,
+    "marks": 11.0,
+    "recollect": 4.0,
+    "steps": 12.0,
+    "mem_cost": 0.0,
+    "bits_held": 0.0
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.48342000000000007,
+   "eval": {
+    "return": 0.7066666666666669,
+    "success": 0.9033333333333333,
+    "marks": 5.0,
+    "recollect": 0.043333333333333335,
+    "steps": 7.99,
+    "mem_cost": 0.0,
+    "bits_held": 0.8875661375661378
+   },
+   "eval_cleared": {
+    "return": -1.139466666666667,
+    "success": 0.0,
+    "marks": 6.973333333333334,
+    "recollect": 3.026666666666667,
+    "steps": 11.026666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.9241060606060605
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 0,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.6571800000000002,
+   "eval": {
+    "return": 0.8133333333333332,
+    "success": 0.9666666666666667,
+    "marks": 6.0,
+    "recollect": 0.0,
+    "steps": 7.966666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.8763095238095239
+   },
+   "eval_cleared": {
+    "return": -1.1987999999999999,
+    "success": 0.0,
+    "marks": 9.94,
+    "recollect": 5.76,
+    "steps": 13.76,
+    "mem_cost": 0.0,
+    "bits_held": 0.8046897546897547
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.5083500000000001,
+   "eval": {
+    "return": 0.7048000000000001,
+    "success": 0.9033333333333333,
+    "marks": 5.093333333333334,
+    "recollect": 0.03666666666666667,
+    "steps": 7.976666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.8838425925925926
+   },
+   "eval_cleared": {
+    "return": -1.1632666666666667,
+    "success": 0.0,
+    "marks": 8.163333333333334,
+    "recollect": 3.1633333333333336,
+    "steps": 11.163333333333334,
+    "mem_cost": 0.0,
+    "bits_held": 0.8218104118104118
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 1,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.50069,
+   "eval": {
+    "return": 0.6200000000000002,
+    "success": 0.85,
+    "marks": 4.0,
+    "recollect": 0.15,
+    "steps": 8.086666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 0.8761675824175825
+   },
+   "eval_cleared": {
+    "return": -1.1171333333333338,
+    "success": 0.0,
+    "marks": 5.8566666666666665,
+    "recollect": 2.0766666666666667,
+    "steps": 10.076666666666666,
+    "mem_cost": 0.0,
+    "bits_held": 0.8147233877233877
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.3,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.5618700000000001,
+   "eval": {
+    "return": 0.7866666666666666,
+    "success": 0.9533333333333334,
+    "marks": 6.0,
+    "recollect": 0.05,
+    "steps": 8.046666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.1407698412698415
+   },
+   "eval_cleared": {
+    "return": -1.1795333333333333,
+    "success": 0.0,
+    "marks": 8.976666666666667,
+    "recollect": 4.776666666666666,
+    "steps": 12.776666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 1.238120879120879
+   }
+  },
+  {
+   "grid": "scaling",
+   "K": 7,
+   "notes": true,
+   "k": 2,
+   "wipe": 0.05,
+   "mark_cost": 0.02,
+   "seed": 2,
+   "eps_start": 0.1,
+   "episodes": 20000,
+   "eval_episodes": 300,
+   "reference": {
+    "policy": "tally",
+    "return": 0.86
+   },
+   "final_train_return": 0.5959700000000001,
+   "eval": {
+    "return": 0.7400000000000002,
+    "success": 0.92,
+    "marks": 5.0,
+    "recollect": 0.04,
+    "steps": 7.996666666666667,
+    "mem_cost": 0.0,
+    "bits_held": 0.9011931216931217
+   },
+   "eval_cleared": {
+    "return": -1.159,
+    "success": 0.0,
+    "marks": 7.95,
+    "recollect": 3.04,
+    "steps": 11.04,
+    "mem_cost": 0.0,
+    "bits_held": 0.8465229215229215
+   }
+  }
+ ]
+}
