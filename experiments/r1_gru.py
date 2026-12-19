@@ -19,6 +19,9 @@ e13: is e10's no-notes curve the real trade-off? The no-notes runs at prices 0.0
     and 0.03 trained longer (run with --episodes 384000, 4x e10). Compare with the
     hand-built reference (experiments/r1_reference.py). Long on CPU: run it from
     notebooks/r1_long_priced_memory.ipynb.
+e14 (optional, waits for a decision): e10 with a cost of 0.01 per step, so the free
+    40-step time-out found in e11 no longer hides the "all done" memory. Same prices
+    and note settings as e10. Long on CPU: notebooks/r1_step_cost.ipynb.
 
 Same task as experiments/r1_marks.py (length 6, 3 items, 40 steps, note cost 0.02).
 The GRU is evaluated with sampled actions (its training policy); the mark-erasure
@@ -47,7 +50,8 @@ SCRAMBLE_STEP = 10
 def run(cfg: dict) -> dict:
     base = dict(BASE, **cfg.get("env", {}))
     env = VisitOnce(**base, allow_marks=cfg["marks"], mark_cost=cfg.get("mark_cost", 0.02),
-                    interrupt_prob=cfg["interrupt"], seed=cfg["seed"])
+                    interrupt_prob=cfg["interrupt"], step_cost=cfg.get("step_cost", 0.0),
+                    seed=cfg["seed"])
     agent = GRUAgent(base["length"] + 2, N_ACTIONS, hidden=cfg["hidden"], lr=1e-2,
                      wipe_prob=cfg["wipe"], info_cost=cfg.get("info_cost"),
                      info_warmup=cfg.get("info_warmup", 0.0), carry_clip=cfg.get("carry_clip"),
@@ -73,7 +77,7 @@ def main() -> None:
     ap.add_argument("--episodes", type=int, default=96000)
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--eval-episodes", type=int, default=500)
-    ap.add_argument("--exp", choices=["e6", "e8", "e9", "e9w", "e10", "e11", "e13"],
+    ap.add_argument("--exp", choices=["e6", "e8", "e9", "e9w", "e10", "e11", "e13", "e14"],
                     default="e6")
     ap.add_argument("--workers", type=int, default=None)
     args = ap.parse_args()
@@ -101,6 +105,14 @@ def main() -> None:
                              carry_clip=1.0, max_noise=1.0, learned_prior=True,
                              interrupt=0.1, wipe=0.0, seed=seed, episodes=args.episodes,
                              eval_episodes=args.eval_episodes))
+    elif args.exp == "e14":
+        notes = [(False, 0.02), (True, 0.02), (True, 0.3)]
+        for (marks, cost), beta, seed in itertools.product(
+                notes, [0.0, 0.001, 0.003, 0.01, 0.03, 0.1], range(args.seeds)):
+            cfgs.append(dict(exp="e14", marks=marks, mark_cost=cost, info_cost=beta, hidden=64,
+                             carry_clip=1.0, max_noise=1.0, learned_prior=True, step_cost=0.01,
+                             interrupt=0.1, wipe=0.0, seed=seed, episodes=args.episodes,
+                             eval_episodes=args.eval_episodes, probe_breadcrumbs=True))
     elif args.exp == "e11":
         for beta, seed in itertools.product([0.0, 0.003, 0.01, 0.1], range(args.seeds)):
             cfgs.append(dict(exp="e11", marks=True, mark_cost=0.02, info_cost=beta, hidden=64,
@@ -133,7 +145,8 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     name = {"e6": "e6_gru", "e8": "e8_gru_scaling", "e9": "e9_info_cost",
             "e9w": "e9w_info_warmup", "e10": "e10_info_cost_stable",
-            "e11": "e11_note_content", "e13": "e13_long_priced_memory"}[args.exp]
+            "e11": "e11_note_content", "e13": "e13_long_priced_memory",
+            "e14": "e14_step_cost"}[args.exp]
     (out / f"{name}.json").write_text(json.dumps({"meta": meta, "runs": results}, indent=1))
     print(f"{name}: {len(results)} runs")
 
