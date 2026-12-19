@@ -74,6 +74,9 @@ def figure(cells: dict, out: Path) -> None:
                     m.append(np.mean(v))
                     s.append(np.std(v))
             ax.errorbar(ks, m, yerr=s, marker="o", capsize=3, label=label)
+        if wipe > 0:
+            kk = np.arange(2, 8)
+            ax.plot(kk, (1 - wipe) ** kk, "k--", lw=1, label="ideal counter, (1 - wipe)^K")
         ax.set_title(f"memory wipes {wipe} per step")
         ax.set_xlabel("K (repetitions to count)")
         ax.set_xticks([2, 3, 5, 7])
