@@ -2,6 +2,24 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-19 (session 8)
+Done
+- R2 Task C in MuJoCo (`CountToK`): press exactly K times; the note is a tally (slide one token per press to a "done" line), tokens settle under contact physics and are read through noisy poses. No free time-out (running out of time gives −1).
+- C1 scaling grid (288 runs): internal memory counts to K if and only if k ≥ ⌈log2(K+1)⌉ (2 bits to 3, 3 bits to 7); the memoryless tally works at every K, at a cost of one note per press (return 0.86 at K = 7). Under wipes learned counters sit on the ideal (1 − w)^K line (0.90, 0.86, 0.75) while the tally stays at 1.00. Tidying the tokens mid-count drops every note user to 0; counters do not care.
+- Agents with notes and 2 bits mix the two (3 and 4.3 notes at K = 5 and 7) but over-write: one token plus 4 memory states already distinguish 8 counts.
+- C1 cost grid (96 runs): notes fall as they get dearer and wipes keep more of them, but the learned mixtures lose to the better pure policy, and spare memory hurts under wipes (K = 7: 0.62 with 3 bits vs 0.86 memoryless). The predicted switch near c* ≈ 0.09 does not appear as a switch.
+- **Negative:** 3 bits under wipes at K = 7 never learns (success 0 vs 0.70 ideal).
+- Learner change for Task C: optimistic initial values (`FSCAgent(q_init=...)`, default 0 keeps old results) and the better of two exploration schedules per cell, chosen on training returns. Without it a tally fails at K ≥ 5 for learning reasons alone: one plain press corrupts the count.
+- Related work: text scratchpads (Notes-to-Self 2602.21013, Heed 2611.41246), counting in robot memory (ReCAT 2609.35200, POPGym 2303.01859), memoryless RL in POMDPs (Singh et al. 1994, Loch & Singh 1998). Still nothing where the policy changes the scene to keep a count.
+- Step cost (optional, not run): `VisitOnce(step_cost=...)` (off by default), `--exp e14` and `notebooks/r1_step_cost.ipynb`, waiting for Karima's decision.
+Decisions
+- Task C claims: the capacity threshold and the wipe line are clean; the note-cost trade-off is only qualitative with the tabular learner.
+- Text scratchpads count as internal memory in our framing (they live in the model's input and are lost on a restart). Needs Karima's approval for the paper.
+Next
+- Karima: decide on the step cost (then run `notebooks/r1_step_cost.ipynb`); still to run E13, E8 and the A2 grid notebooks.
+- GRU with the priced bottleneck on Task C (does a better learner find the cheap mixture and the switch at c*?).
+- Task C readability sweep; Task B; real fingers in Task A.
+
 ## 2026-12-18 (session 7)
 Done
 - E11: each note write is now sorted into new item mark / repeat on a marked cell / breadcrumb on an empty cell, with a probe that blocks breadcrumbs. Under a memory price the extra notes (0.3–0.5 per episode) are half repeats and half breadcrumbs; blocking breadcrumbs changes nothing, and with greedy actions they are 0. They are sampling noise, not information. E11 reproduces E10 exactly seed for seed.

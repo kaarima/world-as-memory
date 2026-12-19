@@ -23,7 +23,7 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Hand-built cheapest memory as a reference for E10 (E12): the no-notes GRU is far below it, so the E10 curve is a learning failure (`docs/r1_first_result.md`)
 - [ ] Longer training of the no-notes priced GRU at prices 0.003–0.03 (E13, notebook ready: `notebooks/r1_long_priced_memory.ipynb`, not run yet)
 - [x] Do the extra cheap notes under a memory price carry information? No: repeats and unused breadcrumbs from sampling noise, while the agent runs to the time-out instead of calling DONE (E11)
-- [ ] Close the free time-out loophole (small cost per step or time-out penalty) and re-check E10–E12
+- [ ] Close the free time-out loophole (small cost per step or time-out penalty) and re-check E10–E12 (prepared, waits for Karima's decision: `VisitOnce(step_cost=...)`, `--exp e14`, `notebooks/r1_step_cost.ipynb`)
 
 ## R2 – MuJoCo manipulation tasks
 - [x] Task A: process each of N objects exactly once, notes = rotated / pushed-back place pose (`docs/r2_task_a_first_result.md`; kinematic pick, no arm yet)
@@ -31,7 +31,8 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [ ] Task A with real fingers (contact grasp instead of the weld)
 - [x] GRU on Task A (`experiments/r2_gru.py`)
 - [ ] Task B: remember which container was heavy / locked (lid can be left ajar)
-- [ ] Task C: count-to-K (repeat an action K times; tokens can be moved)
+- [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
+- [ ] Task C follow-ups: tally readability sweep, K shown only at the start, GRU with the priced bottleneck on Task C
 - [ ] Scripted experts + demo datasets; interruption / reset-mid-episode variants
 
 ## R3 – Policies
