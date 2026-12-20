@@ -9,6 +9,10 @@ Sarsa(lambda)) on ``CountToK``. Two grids:
 - ``cost``: note-cost crossover. K in {3, 7} with just enough bits for an
   internal counter, notes allowed, note cost 0.02 / 0.05 / 0.15 / 0.3, wipes 0
   or 0.05.
+- ``read``: readability sweep. K in {3, 7}, tally read noise (``obs_noise``)
+  0.01 / 0.015 / 0.02 m (the other grids use 0.005; the threshold is 0.025 m
+  from both lines), wipes 0 or 0.05; tally with 0 or 2 bits, and the counter
+  (no notes, just enough bits).
 
 Learner protocol. Every run uses optimistic initial values (``q_init=1.5``)
 and lambda 0.9. Two exploration schedules are trained for every cell and seed:
@@ -21,7 +25,7 @@ the internal counter needs more, so one fixed schedule would favour one side.
 Probe: every token is put back on the "to do" line after step K // 2 + 1.
 
 Usage:
-    python experiments/r2_task_c.py --out docs/results/r2 [--episodes 20000] [--seeds 3] [--grid scaling|cost]
+    python experiments/r2_task_c.py --out docs/results/r2 [--episodes 20000] [--seeds 3] [--grid scaling|cost|read]
 """
 
 from __future__ import annotations
@@ -42,6 +46,7 @@ from wam.envs.mj_count_to_k import N_ACTIONS, CountToK
 EPS_STARTS = (0.3, 0.1)
 Q_INIT = 1.5
 LAM = 0.9
+OBS_NOISE = 0.005  # env default; the scaling and cost grids use it
 
 
 def bits_needed(k_target: int) -> int:
@@ -54,7 +59,7 @@ def clear_step(k_target: int) -> int:
 
 def make_env(cfg: dict, seed: int, **extra) -> CountToK:
     return CountToK(k_target=cfg["K"], allow_notes=cfg["notes"], mark_cost=cfg["mark_cost"],
-                    seed=seed, **extra)
+                    obs_noise=cfg.get("obs_noise", OBS_NOISE), seed=seed, **extra)
 
 
 def run(cfg: dict) -> dict:
@@ -106,11 +111,26 @@ def grid_cost(episodes: int, seeds: int, eval_episodes: int) -> list[dict]:
     return _expand(cells, episodes, seeds, eval_episodes, "cost")
 
 
+def grid_read(episodes: int, seeds: int, eval_episodes: int) -> list[dict]:
+    """Readability sweep: the same agents with a noisier tally read.
+
+    obs_noise 0.005 is the scaling grid (same cells), so only the noisier
+    levels are run here. Without notes the tokens never move, so the noise only
+    makes phantom reads that carry no information.
+    """
+    cells = []
+    for K, wipe, sigma in itertools.product([3, 7], [0.0, 0.05], [0.01, 0.015, 0.02]):
+        cells += [(K, True, 0, wipe, 0.02, sigma), (K, True, 2, wipe, 0.02, sigma),
+                  (K, False, bits_needed(K), wipe, 0.02, sigma)]
+    return _expand(cells, episodes, seeds, eval_episodes, "read")
+
+
 def _expand(cells, episodes, seeds, eval_episodes, grid) -> list[dict]:
-    return [dict(grid=grid, K=K, notes=n, k=k, wipe=w, mark_cost=c, seed=s, eps_start=e,
-                 episodes=episodes, eval_episodes=eval_episodes,
+    cells = [c if len(c) == 6 else (*c, OBS_NOISE) for c in cells]
+    return [dict(grid=grid, K=K, notes=n, k=k, wipe=w, mark_cost=c, obs_noise=sig, seed=s,
+                 eps_start=e, episodes=episodes, eval_episodes=eval_episodes,
                  reference=reference(K, k, n, w, c))
-            for (K, n, k, w, c) in cells for s in range(seeds) for e in EPS_STARTS]
+            for (K, n, k, w, c, sig) in cells for s in range(seeds) for e in EPS_STARTS]
 
 
 def main() -> None:
@@ -120,13 +140,13 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=3)
     ap.add_argument("--eval-episodes", type=int, default=300)
     ap.add_argument("--workers", type=int, default=None)
-    ap.add_argument("--grid", choices=["scaling", "cost"], default="scaling")
+    ap.add_argument("--grid", choices=["scaling", "cost", "read"], default="scaling")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
-    make = grid_cost if args.grid == "cost" else grid_scaling
+    make = {"scaling": grid_scaling, "cost": grid_cost, "read": grid_read}[args.grid]
     with Pool(args.workers) as pool:
         results = pool.map(run, make(args.episodes, args.seeds, args.eval_episodes), chunksize=1)
     meta = {"commit": commit, "q_init": Q_INIT, "lam": LAM, "eps_starts": EPS_STARTS,
