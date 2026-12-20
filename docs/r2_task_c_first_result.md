@@ -101,5 +101,5 @@ So for the paper: the capacity threshold (findings 1–3) is clean; the cost tra
 ## Caveats
 - Tabular learner and primitive actions; the press itself is not simulated, only the tokens.
 - The learner protocol picks between two exploration schedules per cell on training returns. Without it, the tally loses at K ≥ 5 for learning reasons alone (pilot, see Setup). The comparison is between memory types each given its better schedule, not with one fixed learner.
-- Pose noise is far below the threshold (5 mm vs 25 mm), so reading the tally never fails here; a readability sweep (noise, smaller offsets, more tokens in view) is open.
+- Pose noise is far below the threshold (5 mm vs 25 mm), so reading the tally never fails here. The readability sweep (σ up to 20 mm) is in `docs/theory.md`, section 4: the learned tally follows a closed-form ceiling at K = 3, and the tabular learner breaks for every agent at K = 7 once reads are noisy.
 - K is fixed per environment and known to the policy through training; a version where K is shown only at the start (so it must also be remembered) is open.
