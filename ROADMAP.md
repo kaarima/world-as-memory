@@ -32,7 +32,8 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] GRU on Task A (`experiments/r2_gru.py`)
 - [ ] Task B: remember which container was heavy / locked (lid can be left ajar)
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
-- [ ] Task C follow-ups: tally readability sweep, K shown only at the start, GRU with the priced bottleneck on Task C
+- [x] Task C readability sweep (`docs/theory.md`, section 4)
+- [ ] Task C follow-ups: K shown only at the start, GRU with the priced bottleneck on Task C (also needed for noisy reads at K = 7)
 - [ ] Scripted experts + demo datasets; interruption / reset-mid-episode variants
 
 ## R3 – Policies
@@ -41,8 +42,9 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [ ] Kaggle/Colab notebooks for GPU training
 
 ## R4 – Theory
-- [ ] Bounds relating internal-memory capacity, trace persistence/noise, and achievable return
-- [ ] Empirical check of the bounds on R1/R2 tasks
+- [x] First results for Task C: least notes for a k-bit counter, wipe ceiling (1 − w)^K, read-noise ceiling of the tally (`docs/theory.md`)
+- [x] Empirical check on Task C (C1 grids and the readability sweep)
+- [ ] Bounds for R1 / Task A (memory over sets of items), and for mixtures under both wipes and read noise
 
 ## R5 – Paper
 - [ ] Find open workshop calls (ICRA / RSS / CoRL 2027) and log deadlines in `docs/venues.md` (timelines logged 2026-12-14; no calls open yet, re-check Feb 2027)

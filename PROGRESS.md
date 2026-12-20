@@ -2,6 +2,19 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-20 (session 9)
+Done
+- R4 theory, first part (`docs/theory.md`), for Task C: (1) a deterministic k-bit policy must move at least floor(K / 2^k) tokens to count to K, reachable by a mixed-radix counter; (2) without notes no deterministic policy beats (1 − w)^K under wipes (stochastic ones can, but only for w > 0.35 at K = 7); (3) closed-form success of the tally under read noise, ≈ (1 − p)^(K + 1). Wipes hurt memory once per press, misreads hurt a note once per read: both decay geometrically in K.
+- Checks: memoryless agents write exactly K notes (the bound); agents with spare memory write 2–4x more than they need (K = 7, 2 bits: 4.33 vs 1). Learned counters sit on the wipe ceiling (except the known K = 7 failure).
+- Task C readability sweep (216 runs, read noise up to 20 mm, misreads up to 10.6 % per token): closed forms match simulated hand-built policies within 0.01; the learned tally sits on its ceiling at K = 3 (0.97 / 0.82 / 0.66); with 2 bits the learner moves the count into memory as reads get worse and stays within 0.03 of the better pure store under wipes (0.88 at σ 20 mm vs 0.71 for my hand-built redundant policy).
+- **Negative:** at K = 7 with read noise ≥ 15 mm the tabular learner fails for every agent, even the counter whose reads carry no information (phantom reads split its states). Learner limit, not a result about notes.
+- Code: `wam.agents.count_reference` (hand-built tally / counter / redundant policies and closed forms, tested), `--grid read`, report table and figure.
+Decisions
+- Paper claim for readability: "a learner adapts to the more reliable store", backed at K = 3 only; "better than both stores" is not supported (margin within seed noise).
+Next
+- Still open for Karima: step cost yes/no (then `notebooks/r1_step_cost.ipynb`); whether text scratchpads count as internal memory; four notebooks to run (E13, E8, A2 grid, step cost once decided).
+- GRU on Task C (priced bottleneck), now also needed for noisy reads at K = 7; K shown only at the start; Task B.
+
 ## 2026-12-19 (session 8)
 Done
 - R2 Task C in MuJoCo (`CountToK`): press exactly K times; the note is a tally (slide one token per press to a "done" line), tokens settle under contact physics and are read through noisy poses. No free time-out (running out of time gives −1).
