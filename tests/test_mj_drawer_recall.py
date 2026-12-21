@@ -1,0 +1,117 @@
+import numpy as np
+import pytest
+
+mujoco = pytest.importorskip("mujoco")
+
+from wam.agents import FSCAgent  # noqa: E402
+from wam.agents.drawer_reference import (  # noqa: E402
+    bits_needed,
+    memory_success,
+    misread_probs,
+    note_gap_stats,
+    note_success,
+    run_policy,
+)
+from wam.envs.mj_drawer_recall import CLOSE, CLOSE_AJAR, OPEN0, DrawerRecall, scripted_expert  # noqa: E402
+
+
+def _walk_to_choice(env, ajar=True):
+    while env.stage < env.n_drawers:
+        env.step(CLOSE_AJAR if ajar else CLOSE)
+    while env.stage == env.n_drawers:
+        env.step(CLOSE)
+
+
+def test_only_the_unlocked_drawer_opens_and_is_seen_only_in_front():
+    env = DrawerRecall(n_drawers=3, delay=2, seed=0)
+    for _ in range(10):
+        env.reset()
+        seen = []
+        while env.stage < 3:
+            seen.append(env._front)
+            env.step(CLOSE)
+        assert seen == [int(i == env.target) for i in range(3)]
+        assert all(env.gap(i) < 1e-3 for i in range(3))  # all shut: nothing to read
+
+
+def test_ajar_note_is_read_and_charged_once():
+    env = DrawerRecall(n_drawers=4, delay=3, mark_cost=0.1, seed=1)
+    env.reset()
+    total = 0.0
+    while env.stage < 4:
+        _, r, _ = env.step(CLOSE_AJAR)
+        total += r
+    assert np.isclose(total, -0.1) and env.n_marks == 1
+    assert env._pattern == 1 << env.target
+    assert abs(env.gap(env.target) - env.note_gap) < 0.015
+
+
+def test_choice_reward_and_timeout():
+    env = DrawerRecall(n_drawers=2, delay=1, seed=2)
+    env.reset()
+    _walk_to_choice(env)
+    _, r, done = env.step(OPEN0 + env.target)
+    assert done and r == 1.0 and env.success()
+    env.reset()
+    _walk_to_choice(env)
+    _, r, done = env.step(OPEN0 + 1 - env.target)
+    assert done and r == -1.0 and not env.success()
+    env.reset()
+    _walk_to_choice(env)
+    _, r1, d1 = env.step(CLOSE)
+    _, r2, d2 = env.step(CLOSE)
+    assert not d1 and d2 and r1 + r2 == -1.0 and env.t == env.max_steps
+
+
+def test_notes_disabled_and_clear_probe():
+    env = DrawerRecall(n_drawers=3, delay=2, allow_notes=False, mark_cost=0.5, seed=3)
+    env.reset()
+    _walk_to_choice(env)
+    assert env._pattern == 0 and env.n_marks == 0
+    env = DrawerRecall(n_drawers=3, delay=2, clear_notes_at=4, seed=3)
+    env.reset()
+    while env.t < 4:
+        env.step(CLOSE_AJAR)
+    assert env._pattern == 0  # tidied after step 4
+
+
+def test_vibration_moves_only_the_unlocked_drawer():
+    env = DrawerRecall(n_drawers=3, delay=6, vibration=0.2, seed=4)
+    env.reset()
+    while env.stage < 3:
+        env.step(CLOSE_AJAR)
+    g0 = env.gap(env.target)
+    while env.stage == 3:
+        env.step(CLOSE)
+    assert abs(env.gap(env.target) - g0) > 1e-4
+    assert all(env.gap(i) < 1e-4 for i in range(3) if i != env.target)
+
+
+def test_scripted_expert_and_closed_forms():
+    env = DrawerRecall(n_drawers=4, delay=3, seed=5)
+    pol = scripted_expert(env)
+    wins = 0
+    for _ in range(40):
+        obs = env.reset()
+        done = False
+        while not done:
+            obs, _, done = env.step(pol(obs))
+        wins += env.success()
+    assert wins >= 39
+    assert bits_needed(2) == 1 and bits_needed(3) == 2 and bits_needed(4) == 2
+    assert np.isclose(memory_success(3, 2, 0.0), 1.0)
+    assert np.isclose(memory_success(2, 0, 1.0), 0.5)
+    sim = run_policy(DrawerRecall(n_drawers=3, delay=4, seed=6), "memory", 1500, wipe=0.08, seed=6)
+    assert abs(sim["success"] - memory_success(3, 4, 0.08)) < 0.04
+    noisy = DrawerRecall(n_drawers=3, delay=1, obs_noise=0.009, seed=7)
+    pu, pd = misread_probs(noisy, *note_gap_stats(noisy, 200))
+    sim = run_policy(noisy, "note", 1500, seed=7)
+    assert abs(sim["success"] - note_success(3, pu, pd)) < 0.04
+
+
+def test_memoryless_agent_learns_the_ajar_note():
+    env = DrawerRecall(n_drawers=2, delay=2, mark_cost=0.02, seed=0)
+    agent = FSCAgent(env.n_obs, env.n_actions, memory_bits=0, q_init=1.5, seed=0)
+    agent.train(env, 3000, eps_start=0.1)
+    ev = agent.evaluate(DrawerRecall(n_drawers=2, delay=2, mark_cost=0.02, seed=1), 100)
+    assert ev["success"] > 0.95 and abs(ev["marks"] - 1) < 0.1
