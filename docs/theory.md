@@ -1,6 +1,6 @@
 # R4 Theory: what memory and notes can and cannot do in Tasks C and B
 
-Date: 2026-12-20. Scope: Task C (`CountToK`, count to K), the simplest task where the memory a policy needs grows with the task and the note can be read wrongly. Three small results, each checked against the runs in `docs/r2_task_c_first_result.md`. They are first steps towards the R4 item "bounds relating internal-memory capacity, trace persistence / noise and return"; R1 and Task A are not covered yet.
+Date: 2026-12-20. Scope: Task C (`CountToK`, count to K), the simplest task where the memory a policy needs grows with the task and the note can be read wrongly. Three small results, each checked against the runs in `docs/r2_task_c_first_result.md`. They are first steps towards the R4 item "bounds relating internal-memory capacity, trace persistence / noise and return"; R1 and Task A are not covered yet. Section 5 (added 2026-12-21) covers Task B.
 
 Notation. K repetitions to count. A k-bit controller has 2^k memory states, starts in state 0, and a **wipe** sends it back to state 0 with probability w after every step (as `FSCAgent` does). A **note** is one token moved from the "to do" to the "done" line; the policy observes how many tokens it reads on the "done" line. Each read of a token is wrong with probability p_up (a to-do token read as done) or p_down (a done token missed). Code for every number below: `src/wam/agents/count_reference.py`.
 
