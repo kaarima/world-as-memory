@@ -100,7 +100,7 @@ def figure(cells: dict, out: Path) -> None:
     import matplotlib.pyplot as plt
 
     delays = (0, 4, 8, 16)
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6), sharey=True)
     for ax, N in zip(axes, (2, 4)):
         b = 1 if N == 2 else 2
         for wipe, ls in ((0.0, "-"), (0.03, ":")):
@@ -121,7 +121,7 @@ def figure(cells: dict, out: Path) -> None:
         ax.set_xticks(delays)
         ax.grid(alpha=0.3)
     axes[0].set_ylabel("success")
-    axes[1].legend(fontsize=6, loc="lower left")
+    axes[1].legend(fontsize=7, loc="center left", bbox_to_anchor=(1.02, 0.5))
     fig.tight_layout()
     fig.savefig(out, dpi=120)
     print(f"wrote {out}")
