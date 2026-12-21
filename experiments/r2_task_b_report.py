@@ -4,6 +4,11 @@ For every cell and seed the exploration schedule with the higher mean return
 over the last 2000 training episodes is kept (as in Task C); evaluation numbers
 are then averaged over seeds.
 
+References are recomputed here from ``wam.agents.drawer_reference`` (the
+bound without notes for the agent's k bits; the hand-built note policy from the
+JSON), so a run made before a reference formula changed still reports the
+current one.
+
 Usage:
     python experiments/r2_task_b_report.py docs/results/r2 [docs/figures]
 """
@@ -53,10 +58,11 @@ def table(cells: dict, title: str) -> str:
         rs = cells[key]
         sched = "/".join(f"{r['eps_start']:.1f}" for r in sorted(rs, key=lambda r: r["seed"]))
         ref = rs[0]["reference"]
-        if "policy" in ref:
-            ref_txt = f"{ref['policy']} {ref['success']:.2f}"
-        else:
-            ref_txt = f"note {ref['note_success']:.2f} / memory {ref['memory_success']:.2f}"
+        ref_txt = f"no notes ≤ {memory_success(N, D, wipe, k):.2f}"
+        if notes and "note_success" in ref:
+            ref_txt += f"; note {ref['note_success']:.2f}"
+        elif notes and ref.get("policy") == "note":
+            ref_txt += f"; note {ref['success']:.2f}"
         lines.append(
             f"| {N} | {D} | {wipe} | {vib} | {label(notes, k)} | {stat(rs, 'eval', 'success')} | "
             f"{stat(rs, 'eval', 'return')} | {np.mean([r['eval']['marks'] for r in rs]):.2f} | "
@@ -66,7 +72,7 @@ def table(cells: dict, title: str) -> str:
 
 def compact(cells: dict) -> str:
     """Success against delay, one row per agent (the paper-sized table)."""
-    lines = ["### success against delay (mean over 3 seeds; hand-built memory policy in brackets)", "",
+    lines = ["### success against delay (mean over 3 seeds; best possible without notes for that many bits in brackets)", "",
              "| N | wipe | agent | D = 0 | D = 4 | D = 8 | D = 16 |", "|---|---|---|---|---|---|---|"]
     for N in (2, 4):
         b = 1 if N == 2 else 2
@@ -80,8 +86,8 @@ def compact(cells: dict) -> str:
                         row.append("–")
                         continue
                     txt = f"{np.mean([r['eval']['success'] for r in rs]):.2f}"
-                    if not notes and k == b:
-                        txt += f" [{memory_success(N, D, wipe):.2f}]"
+                    if not notes:
+                        txt += f" [{memory_success(N, D, wipe, k):.2f}]"
                     row.append(txt)
                 lines.append(f"| {N} | {wipe} | {label(notes, k)} | " + " | ".join(row) + " |")
     return "\n".join(lines)
@@ -108,7 +114,7 @@ def figure(cells: dict, out: Path) -> None:
                             label=f"{label(notes, k)}, wipes {wipe}")
             dd = np.arange(0, 17)
             ax.plot(dd, [memory_success(N, d, wipe) for d in dd], color="k", ls=ls, lw=1,
-                    label=f"hand-built memory, wipes {wipe}")
+                    label=f"best without notes, wipes {wipe}")
         ax.axhline(1 / N, color="grey", lw=0.8)
         ax.set_title(f"N = {N} drawers")
         ax.set_xlabel("delay D (steps)")

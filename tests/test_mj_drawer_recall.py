@@ -6,6 +6,7 @@ mujoco = pytest.importorskip("mujoco")
 from wam.agents import FSCAgent  # noqa: E402
 from wam.agents.drawer_reference import (  # noqa: E402
     bits_needed,
+    capacity_bound,
     memory_success,
     misread_probs,
     note_gap_stats,
@@ -101,6 +102,11 @@ def test_scripted_expert_and_closed_forms():
     assert bits_needed(2) == 1 and bits_needed(3) == 2 and bits_needed(4) == 2
     assert np.isclose(memory_success(3, 2, 0.0), 1.0)
     assert np.isclose(memory_success(2, 0, 1.0), 0.5)
+    assert np.isclose(memory_success(4, 3, 0.0, k_bits=1), capacity_bound(4, 1)) and capacity_bound(4, 3) == 1.0
+    # the free memory state goes to drawer 0, whose index would face the most wipes
+    w, n, d = 0.1, 3, 2
+    last_free = (1 + sum((1 - w) ** (n + d - j) for j in range(n - 1))) / n
+    assert memory_success(n, d, w) > last_free
     sim = run_policy(DrawerRecall(n_drawers=3, delay=4, seed=6), "memory", 1500, wipe=0.08, seed=6)
     assert abs(sim["success"] - memory_success(3, 4, 0.08)) < 0.04
     noisy = DrawerRecall(n_drawers=3, delay=1, obs_noise=0.009, seed=7)

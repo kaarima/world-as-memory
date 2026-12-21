@@ -15,9 +15,9 @@ over the last 2000 training episodes reported) on ``DrawerRecall``. Grids:
 Probe: every drawer is pushed shut after step N + D // 2 (during the delay, or
 right before the choice when D = 0).
 
-References (hand-built, ``wam.agents.drawer_reference``): the note policy
-(memoryless) and the memory policy (k >= ceil(log2 N), no notes), in closed
-form for the delay grid; for the vibration grid the note policy is simulated in
+References (``wam.agents.drawer_reference``): the hand-built note policy
+(memoryless) and the best policy without notes for the agent's k bits (an upper
+bound), in closed form for the delay grid; for the vibration grid the note policy is simulated in
 the env with the same vibration (no closed form).
 
 Usage:
@@ -84,17 +84,15 @@ def reference(N: int, D: int, k: int, notes: bool, wipe: float, read_probs) -> d
     """Best of the hand-built policies the agent could represent (closed form).
 
     Note: success note_success(N, p_up, p_down), return 2 * success - 1 - cost.
-    Memory (k >= ceil(log2 N)): success memory_success(N, D, wipe). Without
-    either the best is a guess, success 1 / N. Not a proven optimum.
+    Memory: success memory_success(N, D, wipe, k), the best any policy without
+    notes can do with k bits (theory section 5); k = 0 is a guess, 1 / N. The
+    note policy is hand-built, not an optimum (mixtures are not counted).
     """
-    options = {"guess": 2.0 / N - 1.0}
-    succ = {"guess": 1.0 / N}
+    succ = {"memory": memory_success(N, D, wipe, k)}
+    options = {"memory": 2 * succ["memory"] - 1}
     if notes:
         succ["note"] = note_success(N, *read_probs[N])
         options["note"] = 2 * succ["note"] - 1 - MARK_COST
-    if k >= bits_needed(N):
-        succ["memory"] = memory_success(N, D, wipe)
-        options["memory"] = 2 * succ["memory"] - 1
     best = max(options, key=options.get)
     return {"policy": best, "return": options[best], "success": succ[best]}
 
@@ -120,7 +118,7 @@ def grid_vibration(episodes: int, seeds: int, eval_episodes: int) -> list[dict]:
         env = DrawerRecall(n_drawers=4, delay=D, vibration=vib, mark_cost=MARK_COST, seed=777)
         sim = run_policy(env, "note", 3000, seed=777)
         refs[(D, vib)] = {"note_success": sim["success"], "note_return": sim["return"],
-                          "memory_success": memory_success(4, D, 0.0)}
+                          "memory_success": memory_success(4, D, 0.0, 2)}
     return [dict(r, reference=refs[(r["D"], r["vibration"])]) for r in runs]
 
 

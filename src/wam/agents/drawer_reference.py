@@ -7,17 +7,23 @@ to 0):
 
 * ``note``: no memory. Leave the drawer that opened ajar, then open the lowest
   drawer read as ajar (the last drawer if none is).
-* ``memory``: no notes. Memory 0 means "not found yet" and, at the end, "it is
-  the last drawer"; finding it at drawer j < N - 1 stores j + 1. Needs
-  ``ceil(log2(N))`` bits.
+* ``memory``: no notes. Memory holds the index of the drawer that opened; 0
+  means both "drawer 0" and "not found yet" (if it is not drawer 0 the robot
+  will still see it open later). Needs ``ceil(log2(N))`` bits.
 
 Closed forms:
 
-* ``memory_success(N, D, w)``: the index found at drawer j is written at step j
-  and must survive the wipe after every step up to the last delay step, which
-  is N + D - j wipes; a wipe turns the answer into "the last drawer", right only
-  if it was the last one (stored for free). So
-  ``(1 + sum_{j < N-1} (1 - w)**(N + D - j)) / N``.
+* ``memory_success(N, D, w)``: the index found at drawer j >= 1 is written at
+  step j and must survive the wipe after every step up to the last delay step,
+  N + D - j wipes; a wipe turns the answer into "drawer 0", which is then
+  wrong. Drawer 0 is stored for free (memory 0). So
+  ``(1 + sum_{j=1}^{N-1} (1 - w)**(N + D - j)) / N``. This is also an upper
+  bound for every policy without notes, stochastic ones included
+  (``docs/theory.md``, section 5): the free memory state should go to the
+  drawer found first, whose index would have to survive the most wipes.
+* ``capacity_bound(N, k)``: without notes and with k bits, success is at most
+  ``min(1, 2**k / N)`` (the robot can give at most 2^k different answers);
+  ``memory_success(N, D, w, k)`` is the same policy with only 2^k answers.
 * ``note_success(N, p_up, p_down)``: success of ``note`` when each closed
   drawer reads as ajar with probability ``p_up`` and the ajar one reads as
   closed with probability ``p_down``, reads independent. With the target at i
@@ -40,8 +46,15 @@ def bits_needed(n_drawers: int) -> int:
     return math.ceil(math.log2(n_drawers))
 
 
-def memory_success(n: int, delay: int, wipe: float) -> float:
-    return (1.0 + sum((1.0 - wipe) ** (n + delay - j) for j in range(n - 1))) / n
+def memory_success(n: int, delay: int, wipe: float, k_bits: int | None = None) -> float:
+    """Best success without notes; with ``k_bits`` below ceil(log2 N) the policy
+    can only name 2**k drawers, best the first ones (0 .. 2**k - 1)."""
+    m = n if k_bits is None else min(n, 2**k_bits)
+    return (1.0 + sum((1.0 - wipe) ** (n + delay - j) for j in range(1, m))) / n
+
+
+def capacity_bound(n: int, k_bits: int) -> float:
+    return min(1.0, 2**k_bits / n)
 
 
 def note_success(n: int, p_up: float, p_down: float) -> float:
@@ -92,12 +105,12 @@ def _act(policy: str, env: DrawerRecall, mem: int) -> tuple[int, int]:
         return OPEN0 + pick_from_pattern(env._pattern, n), 0
     if policy == "memory":
         if stage < n:
-            if env._front and stage < n - 1:
-                mem = stage + 1
+            if env._front:
+                mem = stage
             return CLOSE, mem
         if stage == n:
             return CLOSE, mem
-        return OPEN0 + (mem - 1 if mem > 0 else n - 1), mem
+        return OPEN0 + mem, mem
     raise ValueError(policy)
 
 
