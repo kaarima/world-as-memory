@@ -30,7 +30,9 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Task A with a simulated hand (mocap hand, weld grasp; a note is charged by its extra motion time) (`src/wam/envs/mj_gripper_process_once.py`)
 - [ ] Task A with real fingers (contact grasp instead of the weld)
 - [x] GRU on Task A (`experiments/r2_gru.py`)
-- [ ] Task B: remember which container was heavy / locked (lid can be left ajar)
+- [x] Task B: remember which drawer opens (the others are locked) across a delay; note = leave it ajar (`docs/r2_task_b_first_result.md`; kinematic, tabular)
+- [x] Task B delay grid and notes that creep shut (vibration grid)
+- [ ] Task B follow-ups: GRU on Task B (does a recurrent learner hold the fact across long delays where tabular Sarsa fails?), heavy-box variant with a real lift
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
 - [x] Task C readability sweep (`docs/theory.md`, section 4)
 - [ ] Task C follow-ups: K shown only at the start, GRU with the priced bottleneck on Task C (also needed for noisy reads at K = 7)
@@ -44,6 +46,7 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 ## R4 – Theory
 - [x] First results for Task C: least notes for a k-bit counter, wipe ceiling (1 − w)^K, read-noise ceiling of the tally (`docs/theory.md`)
 - [x] Empirical check on Task C (C1 grids and the readability sweep)
+- [x] Task B: capacity bound 2^k / N and the best possible memory under wipes, for any policy without notes (`docs/theory.md`, section 5)
 - [ ] Bounds for R1 / Task A (memory over sets of items), and for mixtures under both wipes and read noise
 
 ## R5 – Paper

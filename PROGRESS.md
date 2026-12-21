@@ -2,6 +2,23 @@
 
 Newest entry first. Each entry: what was done, decisions, what's next.
 
+## 2026-12-21 (session 10)
+Done
+- R2 Task B in MuJoCo (`DrawerRecall`): N drawers, one opens, the robot finds it by trying them, waits D steps, then has to open it again. Note = leave that drawer ajar (slide joint with dry friction, read through noise). Hand-built note and memory policies, tests.
+- Theory (`docs/theory.md`, section 5), for any policy without notes, stochastic too: success ≤ 2^k / N with k bits, and under wipes ≤ S* = (1 + Σ_{j≥1} (1 − w)^(N+D−j)) / N, reached by a ⌈log2 N⌉-bit memory that gives its free state to drawer 0 (the obvious "not found = last drawer" encoding is worse). Closed forms match simulation in the tests.
+- Delay grid (432 runs): note agents stay at 0.99–1.00 at every delay with and without wipes; the best possible memory falls with D under wipes (4 drawers, w 0.03: 0.96 → 0.68 from D 0 to 16). With 2 drawers the 1-bit learner sits exactly on S* (0.99, 0.94, 0.88, 0.80).
+- **Negative / learner limit:** with 4 drawers the 2-bit tabular learner fails at long delays even without wipes (0.76 at D 8, 0.64 at D 16, bound 1.00; with wipes 0.32 vs 0.68). Longer training and λ up to 1.0 did not help in pilots. Note agents learn at every delay.
+- Vibration grid (162 runs): when drawers are kicked during the delay, notes decay too (0.95 → 0.86 from D 4 to 16 at 0.15 m/s), learned agents on the hand-built line. Tentative: with unreliable notes the mixed agent keeps a partial backup (one cell, large spread).
+- Mixed agents use memory for short waits (0.35 notes / episode at D 0) and a note every time from D 4 on, with no backup (tidying drops them to chance).
+- Related work: HIDE (2609.38886; `reopen_drawer` is the closest task, memory stays inside the policy) and DexMemArena (2612.21537; facts learned by touch).
+Decisions
+- Task B is the "how long" axis (Task C was "how much"). Paper claim it supports: under memory loss, a note's advantage over the *best possible* internal memory grows with the delay (proved bound on the memory side).
+- The finding "notes make long-delay learning easy for tabular Sarsa" stays out of the paper until a GRU confirms or refutes it.
+- Report references are recomputed by the report script, so the JSON from commit `3835b63` reports the corrected bound.
+Next
+- Still open for Karima: step cost yes/no; text scratchpads as internal memory; four notebooks (E13, E8, A2 grid, step cost once decided).
+- GRU on Task B (long delays) and on Task C (priced bottleneck); one grid with both wipes and vibration (the crossover); Task B with a real lift (heavy box).
+
 ## 2026-12-20 (session 9)
 Done
 - R4 theory, first part (`docs/theory.md`), for Task C: (1) a deterministic k-bit policy must move at least floor(K / 2^k) tokens to count to K, reachable by a mixed-radix counter; (2) without notes no deterministic policy beats (1 − w)^K under wipes (stochastic ones can, but only for w > 0.35 at K = 7); (3) closed-form success of the tally under read noise, ≈ (1 − p)^(K + 1). Wipes hurt memory once per press, misreads hurt a note once per read: both decay geometrically in K.
