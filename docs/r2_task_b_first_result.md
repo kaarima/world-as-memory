@@ -64,7 +64,30 @@ Notes per episode and the tidying probe (selected rows):
 
 ## Notes that creep shut (vibration grid)
 
-_Pending: filled in from `b1_vibration.json` below._
+A note in the world is not free of decay either. In the vibration grid every drawer gets a random kick at each delay step (speed σ 0.05 / 0.1 / 0.15 m/s; dry friction stops it within a few millimetres), so the ajar drawer random-walks and can creep below the 15 mm read threshold. Only the unlocked drawer can move. N = 4, no wipes, D = 4 / 8 / 16, 3 seeds, same learner. ~40 min on 4 cores at commit `3835b63`:
+
+    python experiments/r2_task_b.py --out docs/results/r2 --episodes 20000 --seeds 3 --eval-episodes 300 --grid vibration
+
+Raw JSON: `docs/results/r2/b1_vibration.json`. The hand-built note policy is simulated in the same env (3000 episodes, no closed form for the random walk).
+
+| vibration (m/s) | agent | D = 4 | D = 8 | D = 16 |
+|---|---|---|---|---|
+| 0.05 | note, no memory [hand-built] | 0.99 [0.99] | 0.99 [0.99] | 0.99 [0.99] |
+| 0.05 | note + 2 bits | 0.99 | 0.99 | 0.99 |
+| 0.05 | 2 bits, no notes | 0.73 ± 0.01 | 0.83 ± 0.12 | 0.75 ± 0.21 |
+| 0.1 | note, no memory [hand-built] | 0.98 [0.99] | 0.98 [0.98] | 0.97 [0.96] |
+| 0.1 | note + 2 bits | 0.99 | 0.98 | 0.97 |
+| 0.1 | 2 bits, no notes | 0.83 ± 0.11 | 0.90 ± 0.12 | 0.58 ± 0.19 |
+| 0.15 | note, no memory [hand-built] | 0.96 [0.95] | 0.91 [0.90] | 0.86 [0.86] |
+| 0.15 | note + 2 bits | 0.96 | 0.95 | 0.88 |
+| 0.15 | 2 bits, no notes | 0.85 ± 0.09 | 0.79 ± 0.01 | 0.72 ± 0.13 |
+
+Findings
+6. **Notes decay with the delay too, once the world moves.** At 0.15 m/s the note policy falls from 0.95 to 0.86 between D = 4 and 16; learned note agents sit on the hand-built line (within 0.01). Both stores now decay with the delay, for different reasons: memory through wipes (S*: 0.87 → 0.68 at w = 0.03), notes through the scene (0.95 → 0.86 at 0.15 m/s). Which is better depends on both rates; in this grid notes still win against any memory that loses 3 % per step, and lose against perfect memory. A grid with both wipes and vibration would give the crossover; not run.
+7. **Tentative: with unreliable notes the agent keeps some memory.** At 0.15 m/s and D = 8 the agent with notes and 2 bits beats the pure note agent (0.95 vs 0.91) and keeps 0.56 ± 0.20 success when the drawers are pushed shut (vs 0.16 for the pure note agent); at lower vibration it keeps no backup (0.08–0.31). Same direction as Task C's readability sweep (the learner moves information into the more reliable store), but one cell with a large spread; do not claim it yet.
+8. **The 2-bit memory without notes is noisier than without vibration (0.58–0.90, stds up to 0.21)** although vibration cannot hurt it in principle (bound 1.00; a rattling unlocked drawer can even give the answer away). Moving drawers change the observed pattern, which splits the tabular agent's states, the same learner limit as the noisy reads in Task C. Not a result about memory.
+
+The tidying probe under vibration gives 0.01–0.38 for the note agents: after tidying, the choice is often made in states the agent rarely saw in training (no drawer reads ajar), where its greedy action is arbitrary. Below chance, so read it as "no backup", not as a number.
 
 ## What this means for the paper
 - Task B gives the "how long" axis: the advantage of a note over the *best possible* internal memory grows with the delay under memory loss, with a proven bound on the memory side (theory section 5). Together with Task C (how much) this is the core of a workshop figure.
