@@ -1,4 +1,4 @@
-# R4 Theory, part 1: what memory and notes can and cannot do in Task C
+# R4 Theory: what memory and notes can and cannot do in Tasks C and B
 
 Date: 2026-12-20. Scope: Task C (`CountToK`, count to K), the simplest task where the memory a policy needs grows with the task and the note can be read wrongly. Three small results, each checked against the runs in `docs/r2_task_c_first_result.md`. They are first steps towards the R4 item "bounds relating internal-memory capacity, trace persistence / noise and return"; R1 and Task A are not covered yet.
 
@@ -100,6 +100,26 @@ Findings
 3. **Negative: at K = 7, read noise of 1.5 cm or more breaks the tabular learner for every agent, also for the counter, whose reads carry no information at all.** The tokens never move without notes, yet phantom reads (about 3 in 10 reads at σ = 0.015 with 7 tokens) split the counter's states by observation, and each rare (read, memory) pair has to be learned separately. At σ = 0.01 one seed in three already fails for the tally with wipes and for the counter without them (the ± 0.44 cells). This is a property of the learner (no generalisation across observations), not of notes or of memory; the K = 7 noisy cells say nothing about the hypotheses.
 
 So readability is a real cost of a physical note, it has a clean closed form, and a learner with a small memory adapts to it at K = 3. Testing this at larger K needs a learner that generalises across observations (the GRU), which is already the next Task C item.
+
+## 5. Task B: a fact learned by touch, kept across a delay
+
+Setup (`DrawerRecall`, `src/wam/envs/mj_drawer_recall.py`): N drawers, one opens (uniform at random), the robot tries them in order 0..N−1 and sees "open" only at the one that opens, then waits D steps, then has to open the right one. Without notes nothing in the scene shows which drawer opened. Wipes as before: after every step the memory goes to state 0 with probability w. Code: `src/wam/agents/drawer_reference.py`.
+
+**Claim 5a (capacity, any policy, stochastic too).** Without notes, a k-bit policy succeeds with probability at most min(1, 2^k / N).
+Why: at the choice the observation is the same for every target, so the answer depends only on the memory state m. Success = (1/N) Σ_i Σ_m P(m | i) π(i | m) ≤ (1/N) Σ_m Σ_i π(i | m) = 2^k / N.
+
+**Claim 5b (wipes, any policy without notes, stochastic too).** Success is at most
+
+    S*(N, D, w) = (1 + Σ_{j=1}^{N−1} (1 − w)^(N + D − j)) / N,
+
+and a deterministic policy with ⌈log2 N⌉ bits reaches it.
+Why: if the target is drawer j, the robot learns it at step j, and N + D − j wipe draws follow before the choice. After the last wipe that fires, at step τ ≥ j, the memory is 0 and everything the robot sees afterwards is the same for every target (all drawers shut, the delay has no clock), so its answer has a distribution g_τ that does not depend on the target. Summing over targets, the wiped episodes add at most Σ_τ P(last wipe at τ) Σ_{j ≤ τ} g_τ(j) ≤ P(any wipe after step 0) = 1 − (1 − w)^(N+D) to N · success, and the unwiped ones at most Σ_j (1 − w)^(N+D−j). Adding the two gives S*. Reached by: memory holds the index of the drawer that opened, and state 0 means both "drawer 0" and "not found yet" (if it is not drawer 0 the robot will still see it open later). The free memory state should go to drawer 0, whose index would face the most wipes; giving it to the last drawer (the obvious encoding, "not found = the last one") is strictly worse when w > 0. With only 2^k < N states the same argument gives (1 + Σ_{j=1}^{2^k−1} (1 − w)^(N+D−j)) / N, which is 2^k / N without wipes (5a).
+
+So memory without notes decays with the delay, roughly like (1 − w)^D, and no learner can do better. A note does not depend on D or w at all; it fails only through reads (claim 5c) or if the scene changes.
+
+**Claim 5c (the note policy under read noise, exact).** The hand-built note policy (leave the open drawer ajar, then open the lowest drawer read as ajar, the last one if none) succeeds with probability (1/N) Σ_i [(1 − p_up)^i (1 − p_down) + 1{i = N−1} (1 − p_up)^(N−1) p_down], where p_up is the chance a shut drawer reads as ajar and p_down the chance the ajar one reads as shut. With the default read noise (σ 4 mm, threshold 15 mm, the gap rests at 30 ± 4 mm) both are below 0.5 %.
+
+**When notes pay.** With note cost c the note policy returns 2 S_note − 1 − c, memory 2 S* − 1, so notes win when c < 2 (S_note − S*). Without wipes S* = 1 and notes never pay; with wipes the break-even cost grows with the delay.
 
 ## What this does not cover yet
 - A bound for mixtures under both wipes and read noise (the redundant policy in section 4 is one hand-built point, not an optimum).
