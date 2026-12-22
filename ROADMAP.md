@@ -33,6 +33,8 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Task B: remember which drawer opens (the others are locked) across a delay; note = leave it ajar (`docs/r2_task_b_first_result.md`; kinematic, tabular)
 - [x] Task B delay grid and notes that creep shut (vibration grid)
 - [ ] Task B follow-ups: GRU on Task B (does a recurrent learner hold the fact across long delays where tabular Sarsa fails?), heavy-box variant with a real lift
+- [ ] Task B crossover grid: wipes × vibration, closed-form boundary (best possible memory S* against simulated note survival) with learned agents placed on it
+- [ ] Persistent-register control: k internal bits that survive wipes and cost no motion, to separate "persistent" from "physical" (`docs/problem_formulation.md`)
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
 - [x] Task C readability sweep (`docs/theory.md`, section 4)
 - [ ] Task C follow-ups: K shown only at the start, GRU with the priced bottleneck on Task C (also needed for noisy reads at K = 7)
