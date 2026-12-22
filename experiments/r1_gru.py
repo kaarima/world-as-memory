@@ -19,7 +19,7 @@ e13: is e10's no-notes curve the real trade-off? The no-notes runs at prices 0.0
     and 0.03 trained longer (run with --episodes 384000, 4x e10). Compare with the
     hand-built reference (experiments/r1_reference.py). Long on CPU: run it from
     notebooks/r1_long_priced_memory.ipynb.
-e14 (optional, waits for a decision): e10 with a cost of 0.01 per step, so the free
+e14 (main R1 setting from 2026-12-22): e10 with a cost of 0.01 per step, so the free
     40-step time-out found in e11 no longer hides the "all done" memory. Same prices
     and note settings as e10. Long on CPU: notebooks/r1_step_cost.ipynb.
 

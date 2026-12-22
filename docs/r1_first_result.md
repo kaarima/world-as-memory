@@ -350,3 +350,9 @@ Caveats
 - The frontier policy is one hand-built strategy, not a proven optimum; a cheaper one might exist (it would only widen the gap to the GRU). The "ideal" line is a lower bound on the cost for this policy, not for every policy.
 - The reference is evaluated on 20 000 episodes with a fixed seed; the GRUs on 500 per seed.
 - Whether a longer-trained GRU reaches the reference is open: E13 (`notebooks/r1_long_priced_memory.ipynb`, 4× training at prices 0.003–0.03) is ready, not run.
+
+## Decision (2026-12-22): the R1 toy charges for time from now on
+
+E11 showed that once internal memory has a price, agents drop the "all done" count and let the free 40-step time-out end the episode: the time-out acts as a memory that costs nothing. Tasks B and C already give −1 for running out of time, and memory benchmarks either charge per step (POPGym Labyrinth Explore, MiniGrid) or make a time-out forfeit the rest of the reward (Memory Gym); observing the remaining time (Pardo et al. 2018) is not an option here, since a visible clock is a free external memory (`related_work.md`, section 8).
+
+So VisitOnce runs with `step_cost=0.01` as the main R1 setting: E14 (`python experiments/r1_gru.py --exp e14`, `notebooks/r1_step_cost.ipynb`) re-runs E10 with it, and E11–E12 follow. E7–E13 stay as the record of the free time-out version and as an ablation. Until E14 is in, the R1 crossover price (0.003–0.007 per nat, E12) and "below ~0.03 a good internal memory beats the note agents" are provisional: both partly rest on memory held over the steps the agent wanders until the time-out. With a step cost, knowing when to stop becomes a priced trade-off (about 17 nats to hold the count against about 0.3 return saved at 0.01 per step), so at high prices agents may still choose the time-out; that would be a result, not a bug.
