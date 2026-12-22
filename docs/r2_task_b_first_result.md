@@ -91,4 +91,42 @@ The tidying probe under vibration gives 0.01–0.38 for the note agents: after t
 
 ## What this means for the paper
 - Task B gives the "how long" axis: the advantage of a note over the *best possible* internal memory grows with the delay under memory loss, with a proven bound on the memory side (theory section 5). Together with Task C (how much) this is the core of a workshop figure.
-- The learning result (finding 3) is a second, separate argument for notes: they shorten credit assignment. It needs the GRU check before it goes in the paper.
+- ~~The learning result (finding 3) is a second, separate argument for notes: they shorten credit assignment. It needs the GRU check before it goes in the paper.~~ Checked (next section): a GRU holds the drawer across every delay with 4 drawers, so finding 3 is a property of tabular Sarsa and stays out of the paper as a general claim. What survives is smaller: notes cut the training needed at long delays, and with 8 drawers and D = 64 the GRU without notes does not get there within the budget.
+
+## A recurrent learner on Task B (GRU, b2)
+
+Question: is the tabular learner's failure at long delays (finding 3) a property of the task or of the learner? Same `DrawerRecall` env, learned by the NumPy GRU actor-critic of R1 / Task A (`wam.agents.gru_pg`), input `encode_drawer_recall` (one-hot stage, front drawer open, ajar bit of each drawer). Wipes reset the hidden state to zero after a step with probability w, as in `FSCAgent`, so the bound S* of theory section 5 applies unchanged.
+
+Grid: N ∈ {4, 8} drawers, D ∈ {0, 4, 16, 64}, w ∈ {0, 0.03}, note cost 0.02; GRU with and without notes at hidden 16 and 64, and a memoryless control (notes allowed, hidden state reset every step). 96 000 training episodes (batches of 32), learning rate 1e-2 (hidden 16) or 3e-3 (hidden 64) fixed from a pilot at N = 4, D = 16; 3 seeds; stochastic evaluation on 500 episodes; the clearing probe pushes every drawer shut at step N + D // 2. "Episodes to 90 %": training episodes until the training return first gets 90 % of the way from −1 to the reference return (mean over seeds; a seed that never gets there counts as the full 96 000).
+
+Command (commit `d106eb3`, seeds 0–2):
+
+    python experiments/r2_gru_task_b.py --out docs/results/r2 --episodes 96000 --seeds 3 --eval-episodes 500
+    python experiments/r2_gru_task_b_report.py docs/results/r2 docs/figures
+
+Results: `docs/results/r2/b2_gru.json`, full table from the report script; figure `docs/figures/r2_task_b_gru.png`. Selected rows (hidden 16 / 64 where they differ):
+
+| N | D | wipe | GRU, no notes | bound | GRU + notes | notes / ep | episodes to 90 % (k), no notes vs notes |
+|---|---|---|---|---|---|---|---|
+| 4 | 16 | 0 | 1.00 / 1.00 | 1.00 | 1.00 / 0.99 | 0.32 / 0.34 | 21 / 21 vs 15 / 13 |
+| 4 | 64 | 0 | 1.00 / 1.00 | 1.00 | 1.00 / 1.00 | 0.34 / 0.45 | 31 / 32 vs 22 / 21 |
+| 8 | 16 | 0 | 1.00 / 1.00 | 1.00 | 0.99 / 1.00 | 0.35 / 1.00 | 52 / 57 vs 41 / 37 |
+| 8 | 64 | 0 | 0.73 ± 0.08 / 0.75 ± 0.17 | 1.00 | 0.99 / 0.99 | 0.12 / 0.96 | 96 (3 never) / 94 (2 never) vs 84 / 74 |
+| 4 | 4 | 0.03 | 0.87 / 0.84 | 0.87 | 1.00 / 1.00 | 0.77 / 0.85 | |
+| 4 | 16 | 0.03 | 0.70 / 0.66 | 0.68 | 1.00 / 1.00 | 1.00 / 1.00 | |
+| 4 | 64 | 0.03 | 0.33 / 0.27 | 0.35 | 1.00 / 1.00 | 0.92 / 1.00 | |
+| 8 | 16 | 0.03 | 0.52 / 0.54 | 0.60 | 0.99 / 0.99 | 1.00 / 1.00 | |
+| 8 | 64 | 0.03 | 0.12 / 0.12 | 0.24 | 0.98 / 0.98 | 0.98 / 1.00 | |
+
+The memoryless control reaches 0.99 in every cell (one note per episode) and drops to 0.03–0.11 when the drawers are pushed shut.
+
+Findings
+9. **The tabular failure is a learner limit.** With 4 drawers and no wipes the GRU without notes reaches 1.00 at every delay up to 64, at both sizes and in every seed, where 2-bit tabular Sarsa got 0.64 at D = 16. With 8 drawers it reaches 1.00 up to D = 16. This is the expected result (Ni et al. 2023 report recurrent agents solving Active T-Maze up to length ~100) and it removes finding 3 as a general claim.
+10. **The memory bound is reached by a second learner.** Under wipes the GRU without notes sits on S* or below it in every cell: on it for 4 drawers up to D = 16 (0.87 vs 0.87 at D = 4, 0.70 / 0.66 vs 0.68 at D = 16), below it at the longest waits (4 drawers, D = 64: 0.27–0.33 vs 0.35; 8 drawers, D = 16 and 64: 0.52–0.54 vs 0.60 and 0.12 vs 0.24). The highest cell (0.70 vs 0.68) was re-evaluated on 5000 episodes per seed: 0.677, 0.680, 0.686 against S* = 0.684. No cell beats the bound, as the theory says. Note agents stay at 0.98–1.00 at every delay. So the "how long" result (finding 2) no longer rests on tabular Sarsa.
+11. **Notes still help learning, but only as training cost, and only at long waits.** Without wipes the GRU with notes gets to 90 % with less training than without from D = 16 on (4 drawers: 13–22k vs 21–32k episodes; 8 drawers, D = 16: 37–41k vs 52–57k). At 8 drawers and D = 64 the GRU without notes stays at 0.73–0.75 (bound 1.00; 5 of 6 seeds never reach 90 % in 96k episodes) while note agents reach 0.99. This is a budget statement: longer training might close it, not run. At short waits there is no difference.
+12. **When memory is reliable the GRU mostly uses it; when it is not, the GRU writes a note and keeps a backup it refreshes from the note.** Without wipes, the GRU with notes writes 0.04–0.45 notes per episode at 4 drawers (it keeps the index in memory; tidying costs little). With wipes it writes a note almost every episode (0.73–1.00). Unlike the tabular agents (finding 4), it then keeps an internal backup: when the drawers are pushed shut it keeps 0.98 (D = 0) and 0.93 (D = 4) with 4 drawers, *above* the best memory without notes (0.96, 0.87). That is only possible if it copies the note back into memory while the note is visible: a backup refreshed at the last moment the note is seen has to survive about D − D // 2 + 1 wipes, success ≈ (1 − w)^(D − D//2 + 1) + (1 − (1 − w)^(D − D//2 + 1)) / N = 0.98, 0.93 (4 drawers, D = 0, 4), which matches. At longer waits the backup gets weaker than that line (D = 16: 0.59–0.61 vs 0.82; D = 64: 0.26–0.29 vs 0.52) and at 8 drawers it is weaker still (0.12–0.97 vs 0.45–0.97). Interpretation, 3 seeds: the learner moves information into the more reliable store and keeps the other as a partial backup, the same direction as Task C's readability sweep and finding 7.
+
+What changes for the paper
+- Finding 3 goes out. Notes shorten training at long delays (finding 11), a modest, budget-dependent effect; it can be a sentence, not a claim.
+- Finding 2 (the advantage of a note over the best possible memory grows with the delay under memory loss) is now backed by two learners that reach the bound and by the proof.
+- Finding 12 is a new, testable picture of mixed storage for the paper's discussion: with free memory the policy keeps facts inside; with lossy memory it writes them into the world and refreshes an internal copy from them. It needs more seeds and a probe that clears the note earlier or later before it is a claim.
