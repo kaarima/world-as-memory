@@ -24,6 +24,20 @@ Operational test (adapted from Martin et al.'s "externalizes memory"): a policy 
 
 Writing a note may cost time or effort (mark cost c ≥ 0), so it must pay for itself.
 
+### Where the boundary is: internal memory vs a note
+
+The split is set by the agent–environment interface, not by persistence:
+
+- **Internal memory** is any state the agent carries that the environment's dynamics do not act on and that the agent can set at will and read back without its sensors: the finite-state memory m, a GRU hidden state, a frame stack, a Peshkin-style memory register, and a text scratchpad or chain of thought fed back into a model's own input.
+- **A physical note** is information stored in s_free that the agent can only *write* through its actuators (a motor action, which costs time) and only *read* through its normal sensors (noisy perception). The world's own dynamics act on it: it can creep (Task B vibration), be misread (Task C read noise) or be tidied by someone else (the clearing probe).
+
+This follows the classic rule that whatever the agent cannot change arbitrarily belongs to its environment (Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed.), and the line Martin et al. (2026) draw between explicit memory states the agent manipulates (Peshkin et al. 2001) and memory realized "through environment dynamics and the conventional, unprivileged sensory stream".
+
+Consequences:
+- A text scratchpad (Notes-to-Self, 2602.21013; DexMemArena's GT Memory, 2612.21537) is internal memory here, even though Notes-to-Self calls it "external": the policy writes and reads it directly. Text written on a whiteboard and read through the camera is a physical note.
+- That notes survive a policy restart (the wipe model) is a consequence of the definition, not the definition. A scratchpad saved to disk would also survive a restart, so robustness to wipes alone does not separate the two; a persistent internal register (bits that survive wipes and cost no motion) is the control that separates "persistent" from "physical".
+- "World memory" is an operational term for this interface, not a claim about extended cognition (Clark & Chalmers 1998 would call both kinds extended).
+
 ## Hypotheses
 
 - **H1 (substitution).** When internal memory is scarce (small k or large λ) and notes are available, learned policies use notes and reach the return of a policy with sufficient internal memory. When notes are unavailable, return drops.
