@@ -121,3 +121,18 @@ def test_memoryless_agent_learns_the_ajar_note():
     agent.train(env, 3000, eps_start=0.1)
     ev = agent.evaluate(DrawerRecall(n_drawers=2, delay=2, mark_cost=0.02, seed=1), 100)
     assert ev["success"] > 0.95 and abs(ev["marks"] - 1) < 0.1
+
+
+def test_gru_encoding_matches_the_tabular_observation():
+    from wam.envs.mj_drawer_recall import encode_drawer_recall, encode_size
+
+    env = DrawerRecall(n_drawers=3, delay=2, seed=0)
+    env.reset()
+    x = encode_drawer_recall(env)
+    assert x.shape == (encode_size(3),)
+    assert x[env.stage] == 1.0 and x[: env.n_stages].sum() == 1.0
+    _walk_to_choice(env)
+    x = encode_drawer_recall(env)
+    assert x[env.n_drawers + 1] == 1.0  # choice stage
+    bits = [(env._pattern >> i) & 1 for i in range(3)]
+    assert list(x[env.n_drawers + 3:]) == bits

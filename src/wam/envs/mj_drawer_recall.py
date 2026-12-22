@@ -223,6 +223,22 @@ class DrawerRecall:
         return self.ended_ok
 
 
+def encode_drawer_recall(env: DrawerRecall) -> np.ndarray:
+    """GRU input: one-hot stage (N drawers, delay, choice), whether the drawer in
+    front is open now, and the ajar bit of every drawer (the same noisy reading
+    the tabular agents see). Size ``n_drawers + 3 + n_drawers``."""
+    n = env.n_drawers
+    x = np.zeros(2 * n + 3)
+    x[env.stage] = 1.0
+    x[n + 2] = float(env._front)
+    x[n + 3:] = (env._pattern >> np.arange(n)) & 1
+    return x
+
+
+def encode_size(n_drawers: int) -> int:
+    return 2 * n_drawers + 3
+
+
 def scripted_expert(env: DrawerRecall):
     """Leaves the drawer that opens ajar, then opens the drawer read as ajar.
     Needs no internal memory."""
