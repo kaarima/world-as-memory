@@ -30,4 +30,4 @@ no memory can still do tasks that need memory. if it doesn't, well, it was a cut
 - `docs/`: related work, notes, experiment reports
 - `notebooks/`: GPU notebooks for Kaggle/Colab (one day)
 
-roadmap's in [ROADMAP.md](ROADMAP.md), progress in [PROGRESS.md](PROGRESS.md).
+roadmap's in [ROADMAP.md](ROADMAP.md).
