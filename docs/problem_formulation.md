@@ -36,6 +36,7 @@ This follows the classic rule that whatever the agent cannot change arbitrarily 
 Consequences:
 - A text scratchpad (Notes-to-Self, 2602.21013; DexMemArena's GT Memory, 2612.21537) is internal memory here, even though Notes-to-Self calls it "external": the policy writes and reads it directly. Text written on a whiteboard and read through the camera is a physical note.
 - That notes survive a policy restart (the wipe model) is a consequence of the definition, not the definition. A scratchpad saved to disk would also survive a restart, so robustness to wipes alone does not separate the two; a persistent internal register (bits that survive wipes and cost no motion) is the control that separates "persistent" from "physical".
+- **Watching vs away (an interface assumption).** While it waits, the robot may still see the scene but has no free hand: every delay action is a wait. So during the wait memory can be repaired from a visible note, but the note cannot be repaired from memory. This asymmetry is chosen, not found. Task B makes it a switch (`watch_delay`): away, the robot sees nothing until it comes back, and keeping both stores is plain redundancy; watching, refreshing memory from the note does better (`docs/theory.md`, section 6). A re-mark action during the wait would make the repair go both ways (not modelled).
 - "World memory" is an operational term for this interface, not a claim about extended cognition (Clark & Chalmers 1998 would call both kinds extended).
 
 ## Hypotheses
@@ -45,6 +46,7 @@ Consequences:
 - **H3 (robustness).** Under internal-memory loss (p_wipe > 0) or episode interruptions, world-memory policies degrade much less than internal-memory policies, because notes persist across the loss.
 - **H4 (scaling).** For "visit each of N objects once", internal memory needs ~N bits (log of the number of collected subsets reachable), while world memory needs 0 internal bits for any N, at a cost of N note actions.
 - **H5 (fragility).** Notes fail when s_free is perturbed by others (scramble), giving a measurable failure mode that internal memory does not have. Report this honestly; it bounds when world memory is the right choice.
+- **H6 (crossover, Task B).** When both stores decay (memory through wipes, notes through a moving scene), which one wins flips along a boundary in (wipe rate, note decay) that moves with the delay; keeping both is worth most near that boundary, and a learner that may write notes ends up using both there.
 
 ## First testbed (R1)
 
