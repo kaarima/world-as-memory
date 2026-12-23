@@ -11,10 +11,12 @@ to 0):
   means both "drawer 0" and "not found yet" (if it is not drawer 0 the robot
   will still see it open later). Needs ``ceil(log2(N))`` bits.
 * ``both``: leave the drawer ajar *and* keep its index as ``memory`` does; at
-  the choice open the lowest drawer read as ajar, else the one in memory.
-* ``refresh``: as ``both``, and during the wait copy the lowest drawer read as
-  ajar into memory at every step, so memory only has to last from the moment
-  the note is lost (a note that creeps back out is picked up again).
+  the choice trust a non-zero memory (a wipe only ever sets it to 0, so it is
+  never wrong), else a drawer read as ajar, else look again one step later,
+  else drawer 0.
+* ``refresh``: as ``both``, and copy a drawer read as ajar into a zero memory
+  at every step, so memory only has to last from the moment the note is lost
+  (a note that creeps back out is picked up again).
 
 Closed forms:
 
@@ -37,8 +39,9 @@ Closed forms:
 * ``both_success(N, S*, P_note)``: success of ``both`` when wipes and note
   loss are independent (vibration acts only during the delay, so a note's
   survival q does not depend on which drawer it is on):
-  ``(1 + (N - 1) q + (1 - q) sum_{j>=1} m_j) / N = P_note + (1 - q)(S* - 1/N)``
-  with ``q = (N P_note - 1) / (N - 1)``.
+  ``(1 + sum_{j>=1} (m_j + (1 - m_j) q)) / N = P_note + (1 - q)(S* - 1/N)``
+  with ``q = (N P_note - 1) / (N - 1)`` and P_note the note policy with the
+  same second look (up to misreads).
 * Offline evaluation: ``note_timelines`` runs the always-write note policy in
   the env and records what the robot sees at every step; ``offline_success``
   then replays ``note`` / ``memory`` / ``both`` / ``refresh`` on those records
@@ -46,13 +49,15 @@ Closed forms:
   the same records for every policy and wipe rate removes simulation noise
   from the differences between them.
 * ``info_bound``: an upper bound, up to read noise (a shut drawer misread as
-  ajar), for *every* policy that may leave the drawer ajar, any memory size.
-  After the last wipe (after step tau) the robot knows only what it sees
-  later. If it later sees the target open in front or reads it ajar, it can
-  answer right. If not, the target is a drawer it tried at or before tau, and
-  every such drawer is equally likely: a note's survival does not depend on
-  its drawer. So even a robot told tau answers right with probability at most
-  ``1 / (min(tau, N - 1) + 1)``. Averaging over episodes gives the bound.
+  ajar), for *every* policy that may leave the drawer ajar, any memory size,
+  including one that looks again at the choice. After the last wipe (after
+  step tau) the robot knows only what it sees later. If it later sees the
+  target open in front or reads it ajar, it can answer right. If not, the
+  target is a drawer it tried at or before tau; with thresholded reads every
+  such "no sign" history is the same, and a note's survival does not depend
+  on its drawer, so even a robot told tau answers right with probability at
+  most ``1 / (min(tau, N - 1) + 1)`` (``docs/theory.md`` section 6 has the
+  inequality, also for drawers left unmarked).
 * ``misread_probs(env)``: ``p_up`` and ``p_down`` from the env's read noise and
   the spread of the released note gap (measured, passed in).
 """
@@ -141,15 +146,21 @@ def _act(policy: str, env: DrawerRecall, mem: int) -> tuple[int, int]:
             return CLOSE, mem
         return OPEN0 + mem, mem
     if policy in ("both", "refresh"):
+        if policy == "refresh" and mem == 0 and env._pattern and stage <= n:
+            mem = _lowest(env._pattern)
         if stage < n:
             if env._front:
                 mem = stage
             return (CLOSE_AJAR if env._front else CLOSE), mem
         if stage == n:
-            if policy == "refresh" and env._pattern:
-                mem = _lowest(env._pattern)
             return CLOSE, mem
-        return OPEN0 + (_lowest(env._pattern) if env._pattern else mem), mem
+        if mem:
+            return OPEN0 + mem, mem
+        if env._pattern:
+            return OPEN0 + _lowest(env._pattern), mem
+        if env.t == env.n_drawers + env.delay:
+            return CLOSE, mem  # look again one step later
+        return OPEN0 + mem, mem
     raise ValueError(policy)
 
 
@@ -159,18 +170,21 @@ def _lowest(pattern: int) -> int:
 
 def note_timelines(env: DrawerRecall, episodes: int) -> dict:
     """Run the always-write note policy and record, for each episode, the target
-    and the ajar bits the robot reads at every step up to the choice
-    (``reads[e, t]``, t = 0 .. N + D). Read with the env watching; pass
-    ``watch=False`` to ``offline_success`` for a robot that is away."""
+    and the ajar bits the robot reads at every step up to the choice and one
+    step past it (``reads[e, t]``, t = 0 .. N + D + 1): at the choice a robot
+    may waste one step (``CLOSE``) and read the drawers again before the
+    time-out, so a second look is part of what any policy can see. Read with
+    the env watching; pass ``watch=False`` to ``offline_success`` for a robot
+    that is away."""
     n, t_choice = env.n_drawers, env.n_drawers + env.delay
     targets = np.zeros(episodes, dtype=int)
-    reads = np.zeros((episodes, t_choice + 1), dtype=int)
+    reads = np.zeros((episodes, t_choice + 2), dtype=int)
     for e in range(episodes):
         env.reset()
         targets[e] = env.target
-        for t in range(t_choice + 1):
+        for t in range(t_choice + 2):
             reads[e, t] = env._pattern
-            if t < t_choice:
+            if t <= t_choice:
                 env.step(CLOSE_AJAR if env._front else CLOSE)
     return {"n": n, "delay": env.delay, "target": targets, "reads": reads}
 
@@ -183,45 +197,79 @@ def _lowest_vec(p: np.ndarray, n: int) -> np.ndarray:
     return out
 
 
-def offline_success(tl: dict, policy: str, wipe: float, watch: bool = True, seed: int = 0) -> dict:
+def offline_success(tl: dict, policy: str, wipe: float, watch: bool = True, seed: int = 0,
+                    per_episode: bool = False) -> dict:
     """Success of a hand-built policy replayed on recorded timelines with wipes
     drawn here (after every step, as in ``run_policy``). Also returns
-    ``info_bound`` for the same wipe draws (see the module notes)."""
+    ``info_bound`` for the same wipe draws (see the module notes).
+
+    Policies at the choice (step N + D): ``memory`` opens the drawer in
+    memory. ``note``: a drawer read as ajar, else look again one step later,
+    else the last drawer. ``both`` / ``refresh``: memory first (a non-zero
+    memory is never wrong: a wipe only sets it to 0), else a drawer read as
+    ajar, else look again, else the drawer in memory (0). ``refresh`` also
+    copies a drawer read as ajar into a zero memory at every step before the
+    choice (drawer phase included)."""
     n, d = tl["n"], tl["delay"]
     target, reads = tl["target"], tl["reads"].copy()
-    E, t_choice = len(target), n + d
+    E, tc = len(target), n + d
     if not watch:
-        reads[:, n:t_choice] = 0
+        reads[:, n:tc] = 0
     rng = np.random.default_rng(seed)
-    wiped = rng.random((E, t_choice)) < wipe  # wipe after step t
+    wiped = rng.random((E, tc + 1)) < wipe  # wipe after step t, t = 0 .. N + D
     mem = np.zeros(E, dtype=int)
-    for t in range(t_choice):
+    for t in range(tc):
         if t < n and policy in ("memory", "both", "refresh"):
             mem[target == t] = t
-        if policy == "refresh" and t >= n:
-            seen = reads[:, t] != 0
+        if policy == "refresh":
+            seen = (reads[:, t] != 0) & (mem == 0)
             mem[seen] = _lowest_vec(reads[seen, t], n)
         mem[wiped[:, t]] = 0
-    final = reads[:, t_choice]
-    low = _lowest_vec(final, n)
+    r1, r2 = reads[:, tc], reads[:, tc + 1]
+    low1, low2 = _lowest_vec(r1, n), _lowest_vec(r2, n)
+    second = np.where(r2 != 0, low2, -1)  # after one wasted step
     if policy == "note":
-        choice = np.where(final != 0, low, n - 1)
+        choice = np.where(r1 != 0, low1, np.where(second >= 0, second, n - 1))
     elif policy == "memory":
         choice = mem
     elif policy in ("both", "refresh"):
-        choice = np.where(final != 0, low, mem)
+        mem2 = np.where(wiped[:, tc], 0, mem)  # memory after the wasted step
+        late = np.where(second >= 0, second, mem2)
+        choice = np.where(mem != 0, mem, np.where(r1 != 0, low1, late))
     else:
         raise ValueError(policy)
-    # information bound
-    any_w = wiped.any(axis=1)
-    tau = np.where(any_w, t_choice - 1 - np.argmax(wiped[:, ::-1], axis=1), -1)
-    steps = np.arange(t_choice + 1)
-    sees_target = ((reads >> target[:, None]) & 1 == 1) | (steps[None, :] == target[:, None])
-    info = (sees_target & (steps[None, :] > tau[:, None])).any(axis=1)
-    guess = 1.0 / (np.clip(tau, 0, n - 1) + 1)  # tau = -1 (no wipe) always has info
-    bound = np.where(info, 1.0, guess)
-    return {"success": float(np.mean(choice == target)), "info_bound": float(bound.mean()),
-            "episodes": int(E)}
+    ok = (choice == target).astype(float)
+    bound = _info_bound(target, reads, wiped, n)
+    out = {"success": float(ok.mean()), "info_bound": float(bound.mean()), "episodes": int(E)}
+    if per_episode:
+        out["ok"], out["bound"] = ok, bound
+    return out
+
+
+def _info_bound(target: np.ndarray, reads: np.ndarray, wiped: np.ndarray, n: int) -> np.ndarray:
+    """Per-episode upper bound (module notes, ``docs/theory.md`` section 6),
+    for a robot that knows all wipe draws in advance and sees every read, but
+    must guess when no read after its last wipe shows the target. If the wipe
+    after step N + D fires it may answer at once (wipes up to N + D - 1 count,
+    reads up to N + D) or look again (that wipe counts too, plus the read at
+    N + D + 1), whichever is better."""
+    E, T = reads.shape
+    tc = T - 2
+    steps = np.arange(T)
+    sees = ((reads >> target[:, None]) & 1 == 1) | (steps[None, :] == target[:, None])
+
+    def value(w: np.ndarray, last_read: int) -> np.ndarray:
+        any_w = w.any(axis=1)
+        k = w.shape[1]
+        tau = np.where(any_w, k - 1 - np.argmax(w[:, ::-1], axis=1), -1)
+        window = (steps[None, :] > tau[:, None]) & (steps[None, :] <= last_read)
+        info = (sees & window).any(axis=1)
+        guess = 1.0 / (np.clip(tau, 0, n - 1) + 1)  # tau = -1 (no wipe) always has info
+        return np.where(info, 1.0, guess)
+
+    stop = value(wiped[:, :tc], tc)
+    wait = value(wiped, tc + 1)
+    return np.where(wiped[:, tc], np.maximum(stop, wait), wait)
 
 
 def run_policy(env: DrawerRecall, policy: str, episodes: int, wipe: float = 0.0, seed: int = 0) -> dict:

@@ -172,7 +172,8 @@ def test_offline_replay_matches_closed_forms_and_the_information_bound():
     closed = both_success(4, memory_success(4, 8, w), r["note"]["success"])
     assert abs(r["both"]["success"] - closed) < 0.04
     assert r["refresh"]["success"] >= r["both"]["success"]
-    assert away["refresh"]["success"] == away["both"]["success"]  # nothing to copy while away
+    assert away["refresh"]["success"] >= away["both"]["success"]  # away: copies only in the drawer phase
+    assert away["refresh"]["success"] <= r["refresh"]["success"] + 0.03
     assert r["refresh"]["success"] <= r["refresh"]["info_bound"] + 0.03
     assert away["both"]["success"] <= away["both"]["info_bound"] + 0.03
     online = run_policy(DrawerRecall(n_drawers=4, delay=8, vibration=0.25, vibrate_shut=False, seed=11),
