@@ -135,6 +135,8 @@ def gru_summary(res: Path, rows: list[dict], figs: Path) -> None:
     cells = sorted({(r["wipe"], r["vibration"]) for r in runs if r["arm"] != "note_memoryless"},
                    key=lambda c: (c[1], c[0]))
 
+    probe = probe_references(cells, D, N=4)
+
     def ref(w, v):
         return next(r for r in rows if r["D"] == D and r["watch"] and r["wipe"] == w and r["vibration"] == v)
 
@@ -145,8 +147,8 @@ def gru_summary(res: Path, rows: list[dict], figs: Path) -> None:
 
     print(f"\nLearned agents, D = {D} (mean ± std over seeds; references in brackets)")
     print("| w | vibration | S* | note | both | refresh (bound) | GRU no notes | GRU + notes | notes / ep "
-          "| cleared early | cleared late | memoryless + notes | return GRU + notes vs refresh |")
-    print("|---" * 13 + "|")
+          "| cleared early [refresh] | cleared late [refresh] | memoryless + notes |")
+    print("|---" * 12 + "|")
     for w, v in cells:
         r = ref(w, v)
         m, ms, _ = stat("memory", w, v)
@@ -155,11 +157,11 @@ def gru_summary(res: Path, rows: list[dict], figs: Path) -> None:
         ce, ces, _ = stat("note", w, v, "eval_cleared_early")
         cl, cls, _ = stat("note", w, v, "eval_cleared_late")
         ml, mls, _ = stat("note_memoryless", w, v)
-        ret, _, _ = stat("note", w, v, key="return")
+        pe, pl = probe[(w, v)]
         print(f"| {w:g} | {v:g} | {r['memory_bound']:.2f} | {r['note']:.2f} | {r['both']:.2f} | "
               f"{r['refresh']:.2f} ({r['info_bound']:.2f}) | {m:.2f} ± {ms:.2f} | {n:.2f} ± {ns:.2f} | "
-              f"{mk:.2f} | {ce:.2f} ± {ces:.2f} | {cl:.2f} ± {cls:.2f} | {ml:.2f} ± {mls:.2f} | "
-              f"{ret:.2f} vs {2 * r['refresh'] - 1 - 0.02:.2f} |")
+              f"{mk:.2f} | {ce:.2f} ± {ces:.2f} [{pe:.2f}] | {cl:.2f} ± {cls:.2f} [{pl:.2f}] | "
+              f"{ml:.2f} ± {mls:.2f} |")
 
     import matplotlib
 
@@ -184,10 +186,32 @@ def gru_summary(res: Path, rows: list[dict], figs: Path) -> None:
     ax.grid(axis="y", color="#e6e6e6", linewidth=0.6)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.legend(fontsize=7, ncol=2, frameon=False, loc="lower left")
+    ax.legend(fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     ax.set_title(f"Learned agents on the map, D = {D} (5 seeds, mean ± std)", fontsize=9, color=TEXT)
     fig.savefig(figs / "r2_task_b_crossover_gru.png", dpi=150)
     plt.close(fig)
+
+
+def probe_references(cells, D: int, N: int, episodes: int = 3000) -> dict:
+    """Success of the hand-built refresh policy when every drawer is pushed shut
+    after step N + D // 4 (early) or N + 3 D // 4 (late), as in the GRU probes:
+    the recorded reads from that step on are set to 0 (nothing reads ajar)."""
+    from wam.agents.drawer_reference import note_timelines, offline_success
+    from wam.envs.mj_drawer_recall import DrawerRecall
+
+    out, cache = {}, {}
+    for w, v in cells:
+        if v not in cache:
+            cache[v] = note_timelines(DrawerRecall(n_drawers=N, delay=D, vibration=v, vibrate_shut=False,
+                                                   seed=777), episodes)
+        vals = []
+        for clear in (N + D // 4, N + 3 * D // 4):
+            tl = dict(cache[v])
+            tl["reads"] = tl["reads"].copy()
+            tl["reads"][:, clear:] = 0
+            vals.append(offline_success(tl, "refresh", w, seed=5)["success"])
+        out[(w, v)] = tuple(vals)
+    return out
 
 
 def main() -> None:
