@@ -1,0 +1,77 @@
+# R2 Task B crossover: memory wipes against notes that creep shut
+
+Date: 2026-12-23. The paper's core figure. Until now one store was perfect and the other decayed: wipes hurt memory (Task B delay grid), vibration hurt notes (vibration grid). Here both decay at once, so the question becomes: over (memory loss, note decay, delay), which store wins, what does keeping both buy, and where do learned agents land?
+
+## Setup
+- Env `DrawerRecall` (N = 4 drawers) as in `docs/r2_task_b_first_result.md`, with two changes (`src/wam/envs/mj_drawer_recall.py`):
+  - `vibrate_shut=False`: a fully shut drawer sits on its catch and is not kicked; only a drawer left ajar random-walks. The old default also kicked the shut unlocked drawer, which then crept out and gave the answer away (a policy with no memory and no note scored 0.74 at 0.3 m/s; correction note in the Task B report). A **leak control** (notes disabled, no memory, open a drawer read as ajar, else the last one) is run once per (vibration, delay): 0.22–0.28 in all 21 runs (1000 episodes each, chance 0.25). It catches a leak that shows as an ajar drawer, the only way this scene can show the answer.
+  - `watch_delay`: watching (default) the robot sees the drawers during the wait; away it sees nothing until the choice. During the wait it has no free hand either way, so it cannot re-mark the note. This asymmetry is an interface assumption (`docs/problem_formulation.md`), not a result.
+- Memory: wipe after every step with probability w ∈ {0, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1}. Notes: vibration σ ∈ {0, 0.05, …, 0.3} m/s per delay step. Delay D ∈ {4, 16, 64}. The two axes have different units, so where the boundary sits depends on the ranges chosen; what carries over is its shape and that the gain peaks on it.
+- References (`docs/theory.md`, section 6). At the choice a robot may waste one step and read the drawers again (the episode allows N + D + 2 steps), so the hand-built note policies look again when nothing reads ajar.
+  - **S***: best memory without notes (proved closed form).
+  - **note**: hand-built note policy, no memory (simulated).
+  - **both**: note and memory, no refresh; memory first (a non-zero memory is never wrong, since a wipe only sets it to 0), else the note. Closed form under independence (claim 6a) and replayed.
+  - **refresh**: as both, and a drawer read as ajar is copied into an empty memory at every step.
+  - **information bound U**: no policy that may write the note, with any memory size, can beat it, up to misreads (claim 6b).
+- All policies and U are replayed on the same 4000 recorded episodes per (σ, D) with the same wipe draws, so their differences carry no env noise; gaps to U are paired per episode. The notes in this map are free (mark cost 0): success does not depend on the cost.
+
+Reproduce (4 CPU cores, ~5 min, commit `2da5a98`):
+
+    python experiments/r2_task_b_crossover.py --out docs/results/r2 --episodes 4000 --seed 0
+    python experiments/r2_task_b_crossover_report.py docs/results/r2 docs/figures
+
+Raw rows: `docs/results/r2/b3_map.json`. Figure: `docs/figures/r2_task_b_crossover.png` (top: S* minus note, blue = memory better, red = note better, black line = equal, hatched = within 0.02, a tie at this sample size; bottom: success that refresh adds over the better pure store).
+
+## Checks
+- `both` replayed vs its closed form: max difference 0.012. Memory replayed vs S*: max 0.013.
+- Watching, refresh minus U (paired): −0.004 to +0.012 over 168 cells, paired SE ≤ 0.006; 3 cells lie more than 2 SE above U, about what chance gives for 168 cells (≈ 4). Away, refresh minus U: −0.004 to +0.009 (1 cell above by > 2 SE); `both` minus U: −0.015 to +0.009. So **refresh matches the bound within about 0.01**, watching or away: for the policies modelled there is little left to gain.
+
+## Results: D = 16, watching
+Each cell: the better pure store (M = memory S*, N = note, = = tie within 0.02), its success, and what refresh adds.
+
+| vibration \ w | 0 | 0.001 | 0.002 | 0.005 | 0.01 | 0.02 | 0.05 | 0.1 |
+|---|---|---|---|---|---|---|---|---|
+| 0 | = 1.00 +0.00 | = 0.99 +0.01 | N 0.99 +0.01 | N 0.99 +0.01 | N 0.99 +0.01 | N 0.99 +0.01 | N 0.99 +0.00 | N 0.99 +0.00 |
+| 0.05 | = 1.00 +0.00 | = 1.00 +0.00 | N 1.00 +0.00 | N 1.00 +0.00 | N 1.00 +0.00 | N 1.00 +0.00 | N 1.00 +0.00 | N 1.00 -0.00 |
+| 0.1 | M 1.00 +0.00 | = 0.99 +0.01 | = 0.98 +0.02 | N 0.98 +0.02 | N 0.98 +0.02 | N 0.98 +0.02 | N 0.98 +0.02 | N 0.98 +0.02 |
+| 0.15 | M 1.00 +0.00 | M 0.99 +0.01 | M 0.97 +0.02 | M 0.94 +0.06 | = 0.88 +0.11 | N 0.88 +0.11 | N 0.88 +0.09 | N 0.88 +0.07 |
+| 0.2 | M 1.00 -0.00 | M 0.99 +0.01 | M 0.97 +0.02 | M 0.94 +0.05 | M 0.88 +0.10 | = 0.77 +0.19 | N 0.77 +0.15 | N 0.77 +0.10 |
+| 0.25 | M 1.00 -0.00 | M 0.99 +0.01 | M 0.97 +0.02 | M 0.94 +0.05 | M 0.88 +0.10 | M 0.77 +0.17 | N 0.67 +0.20 | N 0.67 +0.14 |
+| 0.3 | M 1.00 -0.00 | M 0.99 +0.01 | M 0.97 +0.02 | M 0.94 +0.04 | M 0.88 +0.08 | M 0.77 +0.15 | N 0.60 +0.23 | N 0.60 +0.15 |
+
+Full tables for D = 4 and 64 come from the report script.
+
+Findings
+1. **Which store wins flips along a boundary, and the boundary moves with the delay.** Memory wins when wipes are rare and the scene shakes; notes win when wipes are common and the scene is still. A longer wait pushes the boundary to smaller w (memory falls like (1 − w)^D) and also costs the note more under vibration (σ 0.15: 0.97 / 0.88 / 0.71 at D 4 / 16 / 64), so the region where either store alone is nearly perfect shrinks.
+2. **Keeping both pays most on the boundary.** What refresh adds over the better pure store is ≤ 0.01 where either store is nearly perfect and largest on the line: up to 0.18 at D 4, 0.23 at D 16 and 0.22 at D 64 (absolute success). On the line a robot that commits to one store gives up as much as 0.23 of success, almost a quarter of all episodes.
+3. **Most of the gain is plain redundancy; the refresh adds up to 0.08.** `both` alone adds up to 0.15–0.16 over the better pure store: the answer is lost only if both stores lose it. Refreshing memory from the visible note adds up to 0.05 (D 4) and 0.08 (D 16, 64) on top, because memory then only has to last from the moment the note is lost, not from the moment the drawer was found.
+4. **Success, not return.** With a note cost c, return is 2 × success − 1 minus c for the policies that write a note, so in return terms the note side loses c / 2 of success (0.01 at the 0.02 used for the learned agents): the boundary shifts by that, and every gain shrinks by that.
+
+What this gives the paper, and what a reviewer will say
+- The map is a clean way to show H6, but on its own it is derivable on paper: memory decays as (1 − w)^D, the note with σ, and the gain on the line is redundancy plus repair. What makes it an empirical result is where learned agents land on it: next section (they land on the refresh line, and the probes show the backup), plus the D = 64 notebook.
+
+## Learned agents on the map (GRU, D = 16)
+
+Same env (watching, note cost 0.02), learned by the NumPy GRU actor-critic (`wam.agents.gru_pg`, hidden 16, lr 1e-2, as in b2). Four cells chosen after the map: two on the boundary (w 0.02 / σ 0.2 is a tie; w 0.05 / σ 0.3 is just on the note side), one deep in the note region (w 0.05 / σ 0.1), one deep in the memory region (w 0.005 / σ 0.25). Arms: GRU that may write notes, GRU without notes, memoryless + notes (hidden state reset every step). 5 seeds, 48 000 training episodes, stochastic evaluation on 2000 episodes, and two clearing probes (every drawer pushed shut after step N + D // 4 = 8 or N + 3D // 4 = 16). In brackets: the hand-built refresh policy under the same probe (replayed, 3000 episodes).
+
+Command (seeds 0–4; the job was stopped twice by the machine and resumed from its partial file, so runs span commits `5c55ac1`–`168e466`; the env and the GRU code did not change between them):
+
+    python experiments/r2_gru_task_b_crossover.py --out docs/results/r2 --cells 0.02:0.2 0.05:0.3 0.05:0.1 0.005:0.25 --delay 16 --episodes 48000 --seeds 5 --eval-episodes 2000
+    python experiments/r2_task_b_crossover_report.py docs/results/r2 docs/figures
+
+Results: `docs/results/r2/b4_gru_map.json`; figure `docs/figures/r2_task_b_crossover_gru.png`.
+
+| w | vibration | S* | note | both | refresh (bound) | GRU, no notes | GRU + notes | notes / ep | cleared early [refresh] | cleared late [refresh] | memoryless + notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.05 | 0.1 | 0.55 | 0.98 | 0.99 | 1.00 (1.00) | 0.54 ± 0.01 | 0.99 ± 0.00 | 1.00 | 0.56 ± 0.02 [0.64] | 0.82 ± 0.02 [0.83] | 0.96 ± 0.00 |
+| 0.02 | 0.2 | 0.77 | 0.77 | 0.93 | 0.97 (0.96) | 0.76 ± 0.01 | 0.93 ± 0.05 | 0.92 | 0.77 ± 0.08 [0.82] | 0.86 ± 0.09 [0.91] | 0.75 ± 0.01 |
+| 0.005 | 0.25 | 0.94 | 0.67 | 0.97 | 0.99 (0.99) | 0.88 ± 0.09 | 0.96 ± 0.01 | 0.57 | 0.94 ± 0.00 [0.95] | 0.95 ± 0.01 [0.97] | 0.66 ± 0.01 |
+| 0.05 | 0.3 | 0.55 | 0.60 | 0.76 | 0.83 (0.83) | 0.54 ± 0.01 | 0.83 ± 0.01 | 0.98 | 0.63 ± 0.01 [0.63] | 0.74 ± 0.00 [0.76] | 0.59 ± 0.00 |
+
+Findings
+5. **No learned agent beats its bound.** GRUs without notes sit on S* (0.54 vs 0.55, 0.76 vs 0.77) or below it (0.88 ± 0.09 vs 0.94: one weak seed); memoryless note agents sit on or just under the hand-built note line (0.96 vs 0.98, 0.59 vs 0.60); GRUs with notes stay at or under the information bound in every cell.
+6. **The GRU that may write notes uses both stores and lands on the refresh line, above both pure stores.** On the boundary at w 0.05 / σ 0.3 it reaches 0.83 ± 0.01, where memory alone gets 0.55, the note alone 0.60 and both stores without refresh 0.76; only refresh (0.83) gets there. At the tie cell (w 0.02 / σ 0.2) it gets 0.93 ± 0.05 against 0.77 for either store alone (bound 0.96; one seed at 0.84 pulls the mean down). Deep in a region it matches the better store (0.99 in the note region; 0.96 in the memory region, near refresh at 0.99).
+7. **The clearing probes say how: it keeps a copy read from the note.** If the policy only wrote a note, pushing the drawers shut would drop it to the memory line; if it refreshed memory from the note until the clear, a late clear would hurt less than an early one, by about what refresh predicts. That is what happens (early clears hurt the GRU a little more than refresh): late vs early 0.74 vs 0.63 (refresh 0.76 vs 0.63) at w 0.05 / σ 0.3, and 0.82 vs 0.56 (refresh 0.83 vs 0.64) at w 0.05 / σ 0.1. In the memory region it writes fewer notes (0.57 per episode) and barely cares about clearing (0.94 / 0.95). This turns Task B finding 12 (a backup refreshed from the note, seen at 2 short delays with 3 seeds) into a measured match with a hand-built policy at D = 16, with 5 seeds and two clearing times.
+8. **The GRU never uses the second look** at the choice (21 steps every episode, the minimum), so the extra read in the bound is not what separates it from the bound.
+
+Limits: one delay, four cells, a kinematic arm; 48k episodes is one budget (the weak seeds in the tie and memory cells may be budget). D = 64 is in `notebooks/r2_task_b_crossover_d64.ipynb` (not run).
