@@ -1,0 +1,188 @@
+"""Tables and figures for the Task B crossover (``b3_map.json``, ``b4_gru_map.json``).
+
+Usage:
+    python experiments/r2_task_b_crossover_report.py docs/results/r2 docs/figures
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+RED, GRAY_MID = "#ec4647", "#efefef"
+TEXT, TEXT2 = "#191919", "#666666"
+
+
+def load_map(res: Path) -> tuple[dict, list[dict]]:
+    d = json.loads((res / "b3_map.json").read_text())
+    return d["meta"], d["rows"]
+
+
+def grid(rows: list[dict], D: int, field, watch: bool = True):
+    W = sorted({r["wipe"] for r in rows})
+    V = sorted({r["vibration"] for r in rows})
+    Z = np.zeros((len(V), len(W)))
+    for r in rows:
+        if r["D"] == D and r["watch"] == watch:
+            Z[V.index(r["vibration"]), W.index(r["wipe"])] = field(r)
+    return W, V, Z
+
+
+def checks(rows: list[dict]) -> None:
+    watch = [r for r in rows if r["watch"]]
+    away = [r for r in rows if not r["watch"]]
+    print("Checks over all cells")
+    print(f"- leak control (no memory, no note): {min(r['none'] for r in rows):.2f} to "
+          f"{max(r['none'] for r in rows):.2f} (chance 0.25)")
+    print(f"- both, replay minus closed form: max |diff| "
+          f"{max(abs(r['both'] - r['both_closed_form']) for r in rows):.3f}")
+    print(f"- memory, replay minus S*: max |diff| {max(abs(r['memory'] - r['memory_bound']) for r in rows):.3f}")
+    print(f"- watching, refresh minus information bound: "
+          f"{min(r['refresh'] - r['info_bound'] for r in watch):+.3f} to "
+          f"{max(r['refresh'] - r['info_bound'] for r in watch):+.3f}")
+    print(f"- away, both minus information bound: {min(r['both'] - r['info_bound'] for r in away):+.3f} to "
+          f"{max(r['both'] - r['info_bound'] for r in away):+.3f}; refresh = both away: "
+          f"{all(r['refresh'] == r['both'] for r in away)}")
+
+
+def map_table(rows: list[dict], D: int) -> None:
+    W, V, _ = grid(rows, D, lambda r: 0)
+    print(f"\nD = {D}: cell = better pure store (M memory / N note) and refresh gain over it")
+    print("| vibration \\ w | " + " | ".join(f"{w:g}" for w in W) + " |")
+    print("|---" * (len(W) + 1) + "|")
+    for v in V:
+        cells = []
+        for w in W:
+            r = next(r for r in rows if r["D"] == D and r["watch"] and r["wipe"] == w and r["vibration"] == v)
+            best = max(r["memory_bound"], r["note"])
+            tag = "M" if r["memory_bound"] >= r["note"] else "N"
+            cells.append(f"{tag} {best:.2f} {r['refresh'] - best:+.2f}")
+        print(f"| {v:g} | " + " | ".join(cells) + " |")
+
+
+def plot_map(rows: list[dict], figs: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+
+    div = LinearSegmentedColormap.from_list("div", [RED, GRAY_MID, BLUE])
+    seq = LinearSegmentedColormap.from_list("seq", ["#fff4ee", ORANGE, "#8a3208"])
+    delays = sorted({r["D"] for r in rows})
+    fig, axes = plt.subplots(2, len(delays), figsize=(4.0 * len(delays), 6.6), constrained_layout=True)
+    for j, D in enumerate(delays):
+        W, V, diff = grid(rows, D, lambda r: r["memory_bound"] - r["note"])
+        _, _, gain = grid(rows, D, lambda r: r["refresh"] - max(r["memory_bound"], r["note"]))
+        x = np.arange(len(W))
+        y = np.arange(len(V))
+        for i, (Z, cmap, norm, title) in enumerate([
+            (diff, div, TwoSlopeNorm(0.0, -0.75, 0.75), f"D = {D}: best memory S* minus note"),
+            (gain, seq, matplotlib.colors.Normalize(0, 0.25), f"D = {D}: both stores (refresh) over the better one"),
+        ]):
+            ax = axes[i, j]
+            im = ax.imshow(Z, origin="lower", cmap=cmap, norm=norm, aspect="auto")
+            ax.contour(x, y, diff, levels=[0.0], colors=TEXT, linewidths=1.5)
+            ax.set_xticks(x, [f"{w:g}" for w in W], rotation=45, fontsize=8, color=TEXT2)
+            ax.set_yticks(y, [f"{v:g}" for v in V], fontsize=8, color=TEXT2)
+            ax.set_title(title, fontsize=9, color=TEXT)
+            if j == 0:
+                ax.set_ylabel("vibration (m/s): note decay", fontsize=9, color=TEXT)
+            if i == 1:
+                ax.set_xlabel("memory wipe rate w per step", fontsize=9, color=TEXT)
+            for s in ax.spines.values():
+                s.set_visible(False)
+            if j == len(delays) - 1:
+                cb = fig.colorbar(im, ax=axes[i, :], shrink=0.85)
+                cb.ax.tick_params(labelsize=8, colors=TEXT2)
+                cb.set_label("memory better (blue) / note better (red)" if i == 0 else "success gained",
+                             fontsize=8, color=TEXT)
+    fig.suptitle("Task B, 4 drawers: which store wins (black line: equal), and what using both buys",
+                 fontsize=10, color=TEXT)
+    fig.savefig(figs / "r2_task_b_crossover.png", dpi=150)
+    plt.close(fig)
+
+
+def gru_summary(res: Path, rows: list[dict], figs: Path) -> None:
+    path = res / "b4_gru_map.json"
+    if not path.exists():
+        print("\n(no b4_gru_map.json yet)")
+        return
+    runs = json.loads(path.read_text())["runs"]
+    D = runs[0]["D"]
+    cells = sorted({(r["wipe"], r["vibration"]) for r in runs if r["arm"] != "note_memoryless"},
+                   key=lambda c: (c[1], c[0]))
+
+    def ref(w, v):
+        return next(r for r in rows if r["D"] == D and r["watch"] and r["wipe"] == w and r["vibration"] == v)
+
+    def stat(arm, w, v, field="eval", key="success"):
+        xs = [r[field][key] for r in runs if r["arm"] == arm and r["vibration"] == v
+              and (arm == "note_memoryless" or r["wipe"] == w)]
+        return float(np.mean(xs)), float(np.std(xs)), len(xs)
+
+    print(f"\nLearned agents, D = {D} (mean ± std over seeds; references in brackets)")
+    print("| w | vibration | S* | note | both | refresh (bound) | GRU no notes | GRU + notes | notes / ep "
+          "| cleared early | cleared late | memoryless + notes | return GRU + notes vs refresh |")
+    print("|---" * 13 + "|")
+    for w, v in cells:
+        r = ref(w, v)
+        m, ms, _ = stat("memory", w, v)
+        n, ns, k = stat("note", w, v)
+        mk, _, _ = stat("note", w, v, key="marks")
+        ce, ces, _ = stat("note", w, v, "eval_cleared_early")
+        cl, cls, _ = stat("note", w, v, "eval_cleared_late")
+        ml, mls, _ = stat("note_memoryless", w, v)
+        ret, _, _ = stat("note", w, v, key="return")
+        print(f"| {w:g} | {v:g} | {r['memory_bound']:.2f} | {r['note']:.2f} | {r['both']:.2f} | "
+              f"{r['refresh']:.2f} ({r['info_bound']:.2f}) | {m:.2f} ± {ms:.2f} | {n:.2f} ± {ns:.2f} | "
+              f"{mk:.2f} | {ce:.2f} ± {ces:.2f} | {cl:.2f} ± {cls:.2f} | {ml:.2f} ± {mls:.2f} | "
+              f"{ret:.2f} vs {2 * r['refresh'] - 1 - 0.02:.2f} |")
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(1.9 * len(cells) + 2, 3.6), constrained_layout=True)
+    for i, (w, v) in enumerate(cells):
+        r = ref(w, v)
+        for val, lab, ls in [(r["memory_bound"], "S* (best memory)", ":"), (r["note"], "note only", "--"),
+                             (r["both"], "both, no refresh", "-."), (r["info_bound"], "information bound", "-")]:
+            ax.hlines(val, i - 0.38, i + 0.38, colors=TEXT2, linestyles=ls, linewidth=1.2,
+                      label=lab if i == 0 else None)
+        for dx, arm, col, lab in [(-0.2, "memory", ORANGE, "GRU, no notes"), (0.0, "note", BLUE, "GRU + notes"),
+                                  (0.2, "note_memoryless", AQUA, "memoryless + notes")]:
+            mu, sd, _ = stat(arm, w, v)
+            ax.errorbar(i + dx, mu, yerr=sd, fmt="o", ms=7, color=col, mec="white", mew=1.5,
+                        capsize=3, label=lab if i == 0 else None)
+    ax.set_xticks(range(len(cells)), [f"w {w:g}\nvib {v:g}" for w, v in cells], fontsize=8, color=TEXT2)
+    ax.set_ylabel("success", fontsize=9, color=TEXT)
+    ax.set_ylim(0.4, 1.02)
+    ax.grid(axis="y", color="#e6e6e6", linewidth=0.6)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.legend(fontsize=7, ncol=2, frameon=False, loc="lower left")
+    ax.set_title(f"Learned agents on the map, D = {D} (5 seeds, mean ± std)", fontsize=9, color=TEXT)
+    fig.savefig(figs / "r2_task_b_crossover_gru.png", dpi=150)
+    plt.close(fig)
+
+
+def main() -> None:
+    res, figs = Path(sys.argv[1]), Path(sys.argv[2])
+    figs.mkdir(parents=True, exist_ok=True)
+    meta, rows = load_map(res)
+    print(f"b3_map: {meta['command']} (commit {meta['commit']})")
+    checks(rows)
+    for D in sorted({r["D"] for r in rows}):
+        map_table(rows, D)
+    plot_map(rows, figs)
+    gru_summary(res, rows, figs)
+
+
+if __name__ == "__main__":
+    main()
