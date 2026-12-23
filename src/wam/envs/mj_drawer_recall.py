@@ -27,7 +27,11 @@ Actions: ``CLOSE``, ``CLOSE_AJAR``, ``OPEN_0 .. OPEN_{N-1}``.
 - During the delay every action is a wait. ``vibration`` (default 0) kicks
   every drawer with a random speed at each delay step (a busy workshop); dry
   friction stops it, so a note can creep shut, and a closed drawer that opens
-  can creep out.
+  can creep out. That second effect leaks the answer: a policy with no memory
+  and no note beats chance (``vibrate_shut=True``, the default, kept so older
+  results reproduce). With ``vibrate_shut=False`` a fully shut drawer sits on
+  its catch and is not kicked (gap below ``catch_gap``), so only a note moves
+  and a note that creeps shut stays shut.
 - At the end: ``OPEN_i`` ends the episode, +1 if drawer i is the one that
   opens, else -1. ``CLOSE`` / ``CLOSE_AJAR`` there waste a step; running out of
   time (``N + delay + 2`` steps) gives -1, so the time-out never pays.
@@ -35,6 +39,11 @@ Actions: ``CLOSE``, ``CLOSE_AJAR``, ``OPEN_0 .. OPEN_{N-1}``.
 Observation index: (stage, is the drawer in front open now, which drawers read
 as ajar). Stages are the N drawers, the delay (one stage: no clock) and the
 final choice.
+
+``watch_delay=False``: the robot is away during the delay and sees nothing
+(the ajar bits read 0 at the delay stage); it reads the drawers again only at
+the choice. With the default (``True``) a policy can copy a visible note back
+into memory during the wait; away, it cannot.
 
 Probe: ``clear_notes_at`` pushes every drawer fully shut after that step
 (someone tidied up). Internal-memory wipes are a property of the agent.
@@ -93,6 +102,9 @@ class DrawerRecall:
     release_speed: float = 0.15
     obs_noise: float = 0.004
     vibration: float = 0.0
+    vibrate_shut: bool = True
+    catch_gap: float = 0.002
+    watch_delay: bool = True
     frictionloss: float = 2.0
     damping: float = 1.0
     settle_steps: int = 50
@@ -180,6 +192,8 @@ class DrawerRecall:
 
     def _obs(self) -> np.ndarray:
         self._pattern = self.read_ajar()
+        if not self.watch_delay and self.stage == self.n_drawers:
+            self._pattern = 0  # away: nothing seen during the delay
         self._front = int(self.front_open())
         return np.array([self.stage, self._front, self._pattern], dtype=float)
 
@@ -201,7 +215,10 @@ class DrawerRecall:
                     self._release(i, 0.0)
         elif stage == self.n_drawers:
             if self.vibration > 0:
-                self.data.qvel[self._vadr] = self.rng.normal(0, self.vibration, self.n_drawers)
+                kick = self.rng.normal(0, self.vibration, self.n_drawers)
+                if not self.vibrate_shut:
+                    kick[[self.gap(i) < self.catch_gap for i in range(self.n_drawers)]] = 0.0
+                self.data.qvel[self._vadr] = kick
                 self._settle()
         else:
             if action >= OPEN0:
