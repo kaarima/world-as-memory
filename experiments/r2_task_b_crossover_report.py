@@ -32,26 +32,38 @@ def grid(rows: list[dict], D: int, field, watch: bool = True):
     return W, V, Z
 
 
+TIE = 0.02  # |S* - note| below this is called a tie (about 2 SE of a 4000-episode note estimate)
+
+
 def checks(rows: list[dict]) -> None:
     watch = [r for r in rows if r["watch"]]
     away = [r for r in rows if not r["watch"]]
+    leak = {(r["vibration"], r["D"]): r["none"] for r in rows}
     print("Checks over all cells")
-    print(f"- leak control (no memory, no note): {min(r['none'] for r in rows):.2f} to "
-          f"{max(r['none'] for r in rows):.2f} (chance 0.25)")
+    print(f"- leak control (no memory, note policy without notes), {len(leak)} runs: "
+          f"{min(leak.values()):.2f} to {max(leak.values()):.2f} (chance 0.25)")
     print(f"- both, replay minus closed form: max |diff| "
           f"{max(abs(r['both'] - r['both_closed_form']) for r in rows):.3f}")
     print(f"- memory, replay minus S*: max |diff| {max(abs(r['memory'] - r['memory_bound']) for r in rows):.3f}")
-    print(f"- watching, refresh minus information bound: "
-          f"{min(r['refresh'] - r['info_bound'] for r in watch):+.3f} to "
-          f"{max(r['refresh'] - r['info_bound'] for r in watch):+.3f}")
-    print(f"- away, both minus information bound: {min(r['both'] - r['info_bound'] for r in away):+.3f} to "
-          f"{max(r['both'] - r['info_bound'] for r in away):+.3f}; refresh = both away: "
-          f"{all(r['refresh'] == r['both'] for r in away)}")
+    for name, rs, pol in [("watching, refresh", watch, "refresh"), ("away, refresh", away, "refresh"),
+                          ("away, both", away, "both")]:
+        g = [r[f"{pol}_minus_bound"] for r in rs]
+        z = [r[f"{pol}_minus_bound"] / max(r[f"{pol}_minus_bound_se"], 1e-9) for r in rs]
+        se = max(r[f"{pol}_minus_bound_se"] for r in rs)
+        print(f"- {name} minus information bound (paired): {min(g):+.3f} to {max(g):+.3f}, "
+              f"max paired SE {se:.3f}, cells above the bound by > 2 SE: "
+              f"{sum(x > 2 for x in z)} of {len(rs)}")
+    for D in sorted({r["D"] for r in rows}):
+        rs = [r for r in watch if r["D"] == D]
+        print(f"- D {D}: max gain of refresh over the better pure store "
+              f"{max(r['refresh'] - max(r['memory_bound'], r['note']) for r in rs):+.2f}, "
+              f"of refresh over both {max(r['refresh'] - r['both'] for r in rs):+.2f}, "
+              f"of both over the better pure store {max(r['both'] - max(r['memory_bound'], r['note']) for r in rs):+.2f}")
 
 
 def map_table(rows: list[dict], D: int) -> None:
     W, V, _ = grid(rows, D, lambda r: 0)
-    print(f"\nD = {D}: cell = better pure store (M memory / N note) and refresh gain over it")
+    print(f"\nD = {D}: cell = better pure store (M memory, N note, = tie within 0.02) and refresh gain over it")
     print("| vibration \\ w | " + " | ".join(f"{w:g}" for w in W) + " |")
     print("|---" * (len(W) + 1) + "|")
     for v in V:
@@ -59,7 +71,8 @@ def map_table(rows: list[dict], D: int) -> None:
         for w in W:
             r = next(r for r in rows if r["D"] == D and r["watch"] and r["wipe"] == w and r["vibration"] == v)
             best = max(r["memory_bound"], r["note"])
-            tag = "M" if r["memory_bound"] >= r["note"] else "N"
+            gap = r["memory_bound"] - r["note"]
+            tag = "=" if abs(gap) < TIE else ("M" if gap > 0 else "N")
             cells.append(f"{tag} {best:.2f} {r['refresh'] - best:+.2f}")
         print(f"| {v:g} | " + " | ".join(cells) + " |")
 
@@ -68,6 +81,7 @@ def plot_map(rows: list[dict], figs: Path) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
+    import matplotlib.patches
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 
@@ -87,6 +101,9 @@ def plot_map(rows: list[dict], figs: Path) -> None:
             ax = axes[i, j]
             im = ax.imshow(Z, origin="lower", cmap=cmap, norm=norm, aspect="auto")
             ax.contour(x, y, diff, levels=[0.0], colors=TEXT, linewidths=1.5)
+            for yi, xi in zip(*np.nonzero(np.abs(diff) < TIE)):
+                ax.add_patch(matplotlib.patches.Rectangle((xi - 0.5, yi - 0.5), 1, 1, fill=False,
+                                                          hatch="///", edgecolor="#b0b0b0", linewidth=0))
             ax.set_xticks(x, [f"{w:g}" for w in W], rotation=45, fontsize=8, color=TEXT2)
             ax.set_yticks(y, [f"{v:g}" for v in V], fontsize=8, color=TEXT2)
             ax.set_title(title, fontsize=9, color=TEXT)
@@ -101,7 +118,8 @@ def plot_map(rows: list[dict], figs: Path) -> None:
                 cb.ax.tick_params(labelsize=8, colors=TEXT2)
                 cb.set_label("memory better (blue) / note better (red)" if i == 0 else "success gained",
                              fontsize=8, color=TEXT)
-    fig.suptitle("Task B, 4 drawers: which store wins (black line: equal), and what using both buys",
+    fig.suptitle("Task B, 4 drawers: which store wins (black line: equal; hatched: tie within 0.02), "
+                 "and what using both buys",
                  fontsize=10, color=TEXT)
     fig.savefig(figs / "r2_task_b_crossover.png", dpi=150)
     plt.close(fig)
