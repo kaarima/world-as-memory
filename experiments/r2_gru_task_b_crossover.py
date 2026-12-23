@@ -16,7 +16,7 @@ internal copy from the note keeps more when the note is cleared late.
 
 Cells are given as ``wipe:vibration`` pairs; references for each cell come
 from ``b3_map.json`` in the report. Each finished run is appended to
-``b4_gru_map.partial.jsonl``.
+``<name>.partial.jsonl`` (default ``b4_gru_map``).
 
 Usage:
     python experiments/r2_gru_task_b_crossover.py --out docs/results/r2 \
@@ -95,13 +95,14 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--eval-episodes", type=int, default=2000)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--name", default="b4_gru_map", help="output file stem")
     args = ap.parse_args()
     cells = [tuple(float(x) for x in c.split(":")) for c in args.cells]
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    partial = out / "b4_gru_map.partial.jsonl"
+    partial = out / f"{args.name}.partial.jsonl"
     results = [json.loads(x) for x in partial.read_text().splitlines()] if partial.exists() else []
     done = {key(r) for r in results}
     cfgs = [c for c in configs(cells, args.delay, args.episodes, args.seeds, args.eval_episodes)
@@ -117,10 +118,10 @@ def main() -> None:
             "env": "DrawerRecall(vibrate_shut=False, watch_delay=True)",
             "command": f"python experiments/r2_gru_task_b_crossover.py --out {args.out} --cells "
                        f"{' '.join(args.cells)} --delay {args.delay} --episodes {args.episodes} "
-                       f"--seeds {args.seeds} --eval-episodes {args.eval_episodes}"}
-    (out / "b4_gru_map.json").write_text(json.dumps({"meta": meta, "runs": results}, indent=1))
+                       f"--seeds {args.seeds} --eval-episodes {args.eval_episodes} --name {args.name}"}
+    (out / f"{args.name}.json").write_text(json.dumps({"meta": meta, "runs": results}, indent=1))
     partial.unlink()
-    print(f"b4_gru_map: {len(results)} runs")
+    print(f"{args.name}: {len(results)} runs")
 
 
 if __name__ == "__main__":
