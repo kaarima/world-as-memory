@@ -6,11 +6,14 @@ mujoco = pytest.importorskip("mujoco")
 from wam.agents import FSCAgent  # noqa: E402
 from wam.agents.drawer_reference import (  # noqa: E402
     bits_needed,
+    both_success,
     capacity_bound,
     memory_success,
     misread_probs,
     note_gap_stats,
     note_success,
+    note_timelines,
+    offline_success,
     run_policy,
 )
 from wam.envs.mj_drawer_recall import CLOSE, CLOSE_AJAR, OPEN0, DrawerRecall, scripted_expert  # noqa: E402
@@ -136,3 +139,42 @@ def test_gru_encoding_matches_the_tabular_observation():
     assert x[env.n_drawers + 1] == 1.0  # choice stage
     bits = [(env._pattern >> i) & 1 for i in range(3)]
     assert list(x[env.n_drawers + 3:]) == bits
+
+
+def test_shut_drawers_on_their_catch_do_not_leak_the_answer():
+    # With vibrate_shut (old default) the shut unlocked drawer creeps out and a
+    # policy with no memory and no note beats chance; on the catch it cannot.
+    env = DrawerRecall(n_drawers=4, delay=8, vibration=0.3, vibrate_shut=False, allow_notes=False, seed=8)
+    for _ in range(20):
+        env.reset()
+        _walk_to_choice(env, ajar=False)
+        assert env._pattern == 0 and all(env.gap(i) < 1e-3 for i in range(4))
+
+
+def test_away_during_the_delay_sees_nothing_until_the_choice():
+    env = DrawerRecall(n_drawers=3, delay=3, watch_delay=False, seed=9)
+    env.reset()
+    while env.stage < 3:
+        env.step(CLOSE_AJAR)
+    assert env._pattern == 0  # delay stage: away
+    while env.stage == 3:
+        env.step(CLOSE)
+    assert env._pattern == 1 << env.target  # back at the choice
+
+
+def test_offline_replay_matches_closed_forms_and_the_information_bound():
+    env = DrawerRecall(n_drawers=4, delay=8, vibration=0.25, vibrate_shut=False, seed=10)
+    tl = note_timelines(env, 600)
+    w = 0.03
+    r = {p: offline_success(tl, p, w, seed=1) for p in ("note", "memory", "both", "refresh")}
+    away = {p: offline_success(tl, p, w, watch=False, seed=1) for p in ("both", "refresh")}
+    assert abs(r["memory"]["success"] - memory_success(4, 8, w)) < 0.06
+    closed = both_success(4, memory_success(4, 8, w), r["note"]["success"])
+    assert abs(r["both"]["success"] - closed) < 0.04
+    assert r["refresh"]["success"] >= r["both"]["success"]
+    assert away["refresh"]["success"] == away["both"]["success"]  # nothing to copy while away
+    assert r["refresh"]["success"] <= r["refresh"]["info_bound"] + 0.03
+    assert away["both"]["success"] <= away["both"]["info_bound"] + 0.03
+    online = run_policy(DrawerRecall(n_drawers=4, delay=8, vibration=0.25, vibrate_shut=False, seed=11),
+                        "refresh", 400, wipe=w, seed=2)["success"]
+    assert abs(online - r["refresh"]["success"]) < 0.07
