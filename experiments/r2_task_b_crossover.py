@@ -15,14 +15,18 @@ Per cell (vibration, D, w, robot watching or away during the wait):
 
 - ``memory``: best possible success without notes, S*(N, D, w) (closed form,
   a bound for every policy, ``docs/theory.md`` section 5); also replayed;
-- ``note``: hand-built note policy, no memory (simulated);
-- ``both``: note and memory, no refresh; closed form ``both_success`` and
-  replayed;
-- ``refresh``: note and memory, the note copied back into memory during the
-  wait (only possible while watching);
+- ``note``: hand-built note policy, no memory, with a second look at the
+  choice (simulated);
+- ``both``: note and memory, no refresh, memory first; closed form
+  ``both_success`` and replayed;
+- ``refresh``: as ``both``, and the note copied into a zero memory whenever
+  it is seen (during the wait only while watching);
 - ``info_bound``: upper bound for every policy that may write the note, any
   memory size, up to read noise (``wam.agents.drawer_reference``);
-- ``none``: no memory, no note (leak control, simulated without notes).
+- ``none``: leak control, simulated once per (vibration, D) with notes
+  disabled: the note policy (a drawer read as ajar, else the last one) with
+  no memory. It catches a leak that shows as an ajar drawer, the only way the
+  scene can show the answer here; it must sit at 1 / N.
 
 Every policy is replayed on the same recorded timelines (``note_timelines``)
 with the same wipe draws, so differences between them carry no simulation
@@ -40,6 +44,8 @@ import json
 import subprocess
 from multiprocessing import Pool
 from pathlib import Path
+
+import numpy as np
 
 from wam.agents.drawer_reference import (
     both_success,
@@ -71,9 +77,12 @@ def cell(job: tuple) -> list[dict]:
         row = {"vibration": vib, "D": d, "wipe": w, "watch": watch, "none": none,
                "memory_bound": memory_success(N, d, w)}
         for p in POLICIES:
-            r = offline_success(tl, p, w, watch=watch, seed=seed + 2)
+            r = offline_success(tl, p, w, watch=watch, seed=seed + 2, per_episode=True)
             row[p] = r["success"]
             row["info_bound"] = r["info_bound"]  # same wipe draws for every policy
+            gap = r["ok"] - r["bound"]  # paired, per episode
+            row[f"{p}_minus_bound"] = float(gap.mean())
+            row[f"{p}_minus_bound_se"] = float(gap.std() / np.sqrt(len(gap)))
         row["both_closed_form"] = both_success(N, row["memory_bound"], row["note"])
         rows.append(row)
     return rows
