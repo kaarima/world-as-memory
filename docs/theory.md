@@ -115,11 +115,35 @@ Why: at the choice the observation is the same for every target, so the answer d
 and a deterministic policy with ⌈log2 N⌉ bits reaches it.
 Why: if the target is drawer j, the robot learns it at step j, and N + D − j wipe draws follow before the choice. After the last wipe that fires, at step τ ≥ j, the memory is 0 and everything the robot sees afterwards is the same for every target (all drawers shut, the delay has no clock), so its answer has a distribution g_τ that does not depend on the target. Summing over targets, the wiped episodes add at most Σ_τ P(last wipe at τ) Σ_{j ≤ τ} g_τ(j) ≤ P(any wipe after step 0) = 1 − (1 − w)^(N+D) to N · success, and the unwiped ones at most Σ_j (1 − w)^(N+D−j). Adding the two gives S*. Reached by: memory holds the index of the drawer that opened, and state 0 means both "drawer 0" and "not found yet" (if it is not drawer 0 the robot will still see it open later). The free memory state should go to drawer 0, whose index would face the most wipes; giving it to the last drawer (the obvious encoding, "not found = the last one") is strictly worse when w > 0. With only 2^k < N states the same argument gives (1 + Σ_{j=1}^{2^k−1} (1 − w)^(N+D−j)) / N, which is 2^k / N without wipes (5a).
 
+(5b needs a scene that shows nothing after the last wipe: with vibration that moves a shut drawer it fails, see section 6.)
+
 So memory without notes decays with the delay, roughly like (1 − w)^D, and no learner can do better. A note does not depend on D or w at all; it fails only through reads (claim 5c) or if the scene changes.
 
 **Claim 5c (the note policy under read noise, exact).** The hand-built note policy (leave the open drawer ajar, then open the lowest drawer read as ajar, the last one if none) succeeds with probability (1/N) Σ_i [(1 − p_up)^i (1 − p_down) + 1{i = N−1} (1 − p_up)^(N−1) p_down], where p_up is the chance a shut drawer reads as ajar and p_down the chance the ajar one reads as shut. With the default read noise (σ 4 mm, threshold 15 mm, the gap rests at 30 ± 4 mm) both are below 0.5 %.
 
 **When notes pay.** With note cost c the note policy returns 2 S_note − 1 − c, memory 2 S* − 1, so notes win when c < 2 (S_note − S*). Without wipes S* = 1 and notes never pay; with wipes the break-even cost grows with the delay.
+
+## 6. Task B with both stores decaying: wipes and notes that creep shut
+
+Setup: as section 5, plus vibration during the delay: every drawer that is not fully shut gets a random kick at each delay step (`DrawerRecall(vibrate_shut=False)`; a shut drawer sits on its catch), so a note random-walks and can creep below the read threshold. Code: `both_success`, `note_timelines`, `offline_success` in `src/wam/agents/drawer_reference.py`.
+
+**Why the catch matters.** With the older env default (`vibrate_shut=True`) the *shut* unlocked drawer is kicked too and creeps out, while locked drawers cannot move. Then the scene shows the answer without any note: a policy with no memory and no note scores 0.34 / 0.59 / 0.74 at 0.1 / 0.2 / 0.3 m/s (N 4, D 16, 400 episodes), against chance 0.25, and claim 5b does not hold (its proof needs "all drawers shut after the last wipe"). Every result below uses the catch; the leak control sits at 0.22–0.28 in all 336 cells (1000 episodes each, chance 0.25).
+
+**Claim 6a (both stores, no refresh, exact under independence).** The policy `both` leaves the drawer ajar and keeps its index in memory as in 5b; at the choice it opens a drawer read as ajar, else the one in memory. Wipes and vibration are independent, and vibration acts only during the delay, so a note survives with a probability q that does not depend on its drawer. Then
+
+    S_both = (1 + (N − 1) q + (1 − q) Σ_{j=1}^{N−1} (1 − w)^(N+D−j)) / N = P_note + (1 − q)(S* − 1/N),
+
+with q = (N P_note − 1) / (N − 1). This is the textbook parallel-redundancy line: the answer is lost only if both stores lose it. Replayed on the same timelines it matches within 0.010 in every cell.
+
+**Claim 6b (information bound, any policy that may write the note, any memory size).** Let τ be the step after which the last wipe fires (τ = −1 if none). From then on the robot knows only what it sees. If it later sees the target open in front of it, or reads it ajar, it can answer right. If not, then (up to a shut drawer misread as ajar, under 0.01 % per read) everything it sees after τ is the same for every target that it tried at or before τ, so its answer distribution is the same for all of them. Each of those targets has the same chance of giving no later sign: the note's survival does not depend on its drawer, and a drawer it chose not to mark gives no sign at all, which moves weight from "seen" to "not seen" one for one and so leaves the total unchanged. So even a robot told τ answers right with probability at most
+
+    U = P(a sign of the target after τ) + E[ 1{no sign} / (min(τ, N − 1) + 1) ].
+
+U depends on what the robot can see. Watching during the wait, every delay step is a chance to see the note; away (`watch_delay=False`), only the drawer steps and the choice count.
+
+**Claim 6c (both bounds are reached).** Watching, `refresh` (copy any drawer read as ajar into memory at every delay step) reaches U: refresh minus U lies in −0.010 to +0.009 over all 168 watching cells, 4000 episodes each, the same timelines and wipe draws for both. Away, refresh can copy nothing and equals `both`, which reaches the away bound (−0.018 to +0.009). So in this task the best use of the two stores is solved: keep both, and while the note is visible keep repairing memory from it. The world cannot repair memory's loss of a note it never saw, and memory cannot repair the note: during the wait the robot has no free hand (every delay action is a wait). That asymmetry is an assumption of the interface, not a finding: with a re-mark action during the wait the note could be repaired from memory too (not modelled).
+
+**What the map shows** (`docs/r2_task_b_crossover.md`): the better pure store flips along a boundary in (w, vibration) that moves with the delay; the gain of using both over the better one is largest on that boundary (up to +0.23 at D 16), small far from it, and the refresh part of the gain (refresh over `both`) is up to +0.09.
 
 ## What this does not cover yet
 - A bound for mixtures under both wipes and read noise (the redundant policy in section 4 is one hand-built point, not an optimum).
