@@ -64,6 +64,8 @@ Notes per episode and the tidying probe (selected rows):
 
 ## Notes that creep shut (vibration grid)
 
+**Correction (2026-12-23).** In this grid the env also kicked the *shut* unlocked drawer (locked ones cannot move), so it could creep out and show the answer without any note: a policy with no memory and no note scores 0.34 / 0.59 / 0.74 at 0.1 / 0.2 / 0.3 m/s (D 16, 400 episodes; chance 0.25). No claim below compares an agent in this grid with S* (it has no wipes), and the note numbers barely change once shut drawers sit on a catch (hand-built note, D 16, 0.15 m/s: 0.86 here, 0.85 with the catch). But finding 8's "a rattling unlocked drawer can even give the answer away" is exactly that leak, and finding 6's comparison with S* (a bound for a scene that shows nothing) is only valid with the catch. The crossover (`docs/r2_task_b_crossover.md`) uses the catch (`vibrate_shut=False`) and checks the leak in every cell.
+
 A note in the world is not free of decay either. In the vibration grid every drawer gets a random kick at each delay step (speed σ 0.05 / 0.1 / 0.15 m/s; dry friction stops it within a few millimetres), so the ajar drawer random-walks and can creep below the 15 mm read threshold. Only the unlocked drawer can move. N = 4, no wipes, D = 4 / 8 / 16, 3 seeds, same learner. ~40 min on 4 cores at commit `3835b63`:
 
     python experiments/r2_task_b.py --out docs/results/r2 --episodes 20000 --seeds 3 --eval-episodes 300 --grid vibration
