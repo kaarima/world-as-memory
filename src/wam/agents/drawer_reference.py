@@ -17,6 +17,9 @@ to 0):
 * ``refresh``: as ``both``, and copy a drawer read as ajar into a zero memory
   at every step, so memory only has to last from the moment the note is lost
   (a note that creeps back out is picked up again).
+* ``register`` (control): ``memory`` on bits that wipes never reset and that
+  cost no motion. It separates "persistent" from "physical": it is as robust
+  to wipes as a note, and vibration or tidying cannot reach it.
 
 Closed forms:
 
@@ -31,6 +34,8 @@ Closed forms:
 * ``capacity_bound(N, k)``: without notes and with k bits, success is at most
   ``min(1, 2**k / N)`` (the robot can give at most 2^k different answers);
   ``memory_success(N, D, w, k)`` is the same policy with only 2^k answers.
+* ``register_success(N, k)``: the register is only limited by capacity,
+  ``min(1, 2**k / N)``, at every delay, wipe rate and vibration.
 * ``note_success(N, p_up, p_down)``: success of ``note`` when each closed
   drawer reads as ajar with probability ``p_up`` and the ajar one reads as
   closed with probability ``p_down``, reads independent. With the target at i
@@ -86,6 +91,13 @@ def capacity_bound(n: int, k_bits: int) -> float:
     return min(1.0, 2**k_bits / n)
 
 
+def register_success(n: int, k_bits: int | None = None) -> float:
+    """Success of the persistent-register control: ``k_bits`` internal bits that
+    no wipe touches and that cost no motion. Wipes and vibration do not reach it,
+    so only capacity limits it (the free state names drawer 0)."""
+    return 1.0 if k_bits is None else capacity_bound(n, k_bits)
+
+
 def note_success(n: int, p_up: float, p_down: float) -> float:
     total = 0.0
     for i in range(n):
@@ -129,7 +141,7 @@ def note_gap_stats(env: DrawerRecall, samples: int = 300) -> tuple[float, float]
     return float(np.mean(gaps)), float(np.std(gaps))
 
 
-def _act(policy: str, env: DrawerRecall, mem: int) -> tuple[int, int]:
+def _act(policy: str, env: DrawerRecall, mem: int, k_bits: int | None = None) -> tuple[int, int]:
     n, stage = env.n_drawers, env.stage
     if policy == "note":
         if stage < n:
@@ -137,9 +149,9 @@ def _act(policy: str, env: DrawerRecall, mem: int) -> tuple[int, int]:
         if stage == n:
             return CLOSE, 0
         return OPEN0 + pick_from_pattern(env._pattern, n), 0
-    if policy == "memory":
+    if policy in ("memory", "register"):
         if stage < n:
-            if env._front:
+            if env._front and (k_bits is None or stage < 2**k_bits):
                 mem = stage
             return CLOSE, mem
         if stage == n:
@@ -272,18 +284,23 @@ def _info_bound(target: np.ndarray, reads: np.ndarray, wiped: np.ndarray, n: int
     return np.where(wiped[:, tc], np.maximum(stop, wait), wait)
 
 
-def run_policy(env: DrawerRecall, policy: str, episodes: int, wipe: float = 0.0, seed: int = 0) -> dict:
-    """Mean success, return, notes and steps of a hand-built policy in ``env``."""
+def run_policy(env: DrawerRecall, policy: str, episodes: int, wipe: float = 0.0, seed: int = 0,
+               k_bits: int | None = None) -> dict:
+    """Mean success, return, notes and steps of a hand-built policy in ``env``.
+
+    ``register`` is the persistent-register control: the ``memory`` policy on
+    ``k_bits`` internal bits (all it needs if None) that wipes never reset. It
+    leaves no note, so vibration and tidying cannot reach it either."""
     rng = np.random.default_rng(seed)
     stats = []
     for _ in range(episodes):
         env.reset()
         mem, total, done = 0, 0.0, False
         while not done:
-            a, mem = _act(policy, env, mem)
+            a, mem = _act(policy, env, mem, k_bits)
             _, r, done = env.step(a)
             total += r
-            if wipe > 0 and rng.random() < wipe:
+            if wipe > 0 and rng.random() < wipe and policy != "register":
                 mem = 0
         stats.append((float(env.success()), total, env.n_marks, env.t))
     s = np.array(stats, dtype=float)

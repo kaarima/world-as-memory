@@ -38,7 +38,7 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] GRU agents on 4 cells of the map at D = 16 (b4): on the refresh line, clearing probes match a refreshed backup
 - [ ] GRU agents on the map at D = 64 (`notebooks/r2_task_b_crossover_d64.ipynb`, not run yet)
 - [ ] Re-mark action during the wait (two-way repair) and away-variant learned agents
-- [ ] Persistent-register control: k internal bits that survive wipes and cost no motion, to separate "persistent" from "physical" (`docs/problem_formulation.md`)
+- [x] Persistent-register control: k internal bits that survive wipes and cost no motion, to separate "persistent" from "physical" (`docs/r2_task_b_crossover.md`): the register dominates the note in every Task B cell tried
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
 - [x] Task C readability sweep (`docs/theory.md`, section 4)
 - [ ] Task C follow-ups: K shown only at the start, GRU with the priced bottleneck on Task C (also needed for noisy reads at K = 7)

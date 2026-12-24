@@ -14,6 +14,7 @@ from wam.agents.drawer_reference import (  # noqa: E402
     note_success,
     note_timelines,
     offline_success,
+    register_success,
     run_policy,
 )
 from wam.envs.mj_drawer_recall import CLOSE, CLOSE_AJAR, OPEN0, DrawerRecall, scripted_expert  # noqa: E402
@@ -179,3 +180,17 @@ def test_offline_replay_matches_closed_forms_and_the_information_bound():
     online = run_policy(DrawerRecall(n_drawers=4, delay=8, vibration=0.25, vibrate_shut=False, seed=11),
                         "refresh", 400, wipe=w, seed=2)["success"]
     assert abs(online - r["refresh"]["success"]) < 0.07
+
+
+def test_persistent_register_control():
+    # wipes and vibration reach memory and the note, not the register
+    env = DrawerRecall(n_drawers=4, delay=6, vibration=0.3, vibrate_shut=False, seed=11)
+    reg = run_policy(env, "register", 300, wipe=0.3, seed=11)
+    assert reg["success"] == 1.0 and reg["marks"] == 0.0
+    assert register_success(4) == 1.0
+    mem = run_policy(env, "memory", 300, wipe=0.3, seed=11)
+    note = run_policy(env, "note", 300, seed=11)
+    assert mem["success"] < 0.6 and note["success"] < 0.95
+    # with too few bits only capacity limits it
+    small = run_policy(DrawerRecall(n_drawers=4, delay=3, seed=12), "register", 600, wipe=0.5, seed=12, k_bits=1)
+    assert abs(small["success"] - register_success(4, 1)) < 0.06 and register_success(4, 1) == 0.5

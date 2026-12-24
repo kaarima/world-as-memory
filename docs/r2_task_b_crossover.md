@@ -75,3 +75,18 @@ Findings
 8. **The GRU never uses the second look** at the choice (21 steps every episode, the minimum), so the extra read in the bound is not what separates it from the bound.
 
 Limits: one delay, four cells, a kinematic arm; 48k episodes is one budget (the weak seeds in the tie and memory cells may be budget). D = 64 is in `notebooks/r2_task_b_crossover_d64.ipynb` (not run).
+
+## Persistent-register control
+
+The `register` policy (`src/wam/agents/drawer_reference.py`) is the `memory` policy on internal bits that wipes never reset and that cost no motion. It leaves no note, so vibration and tidying cannot reach it. Closed form: `register_success(N, k) = min(1, 2^k / N)` at every delay, wipe rate and vibration (test `test_persistent_register_control`).
+
+Four cells, N = 4, D = 16, watching, `vibrate_shut=False`, 2000 episodes each (seed 3, one run, SE about 0.01):
+
+| wipe w | vibration (m/s) | memory | note | refresh | register |
+|---|---|---|---|---|---|
+| 0 | 0 | 1.00 | 0.99 | 1.00 | 1.00 |
+| 0.05 | 0 | 0.56 | 0.99 | 1.00 | 1.00 |
+| 0 | 0.3 | 1.00 | 0.60 | 1.00 | 1.00 |
+| 0.05 | 0.3 | 0.55 | 0.60 | 0.82 | 1.00 |
+
+Memory matches S* (0.548 at w = 0.05). The register is at 1.00 in every cell, also where both other stores are lossy. So in Task B every advantage of a note over memory comes from persistence, not from the note being physical: a store that survives wipes, sits outside the world and costs nothing dominates the note. A note only pays when such a store is not available (the agent's state is volatile by assumption), or when something only a physical note has (others can read it, it survives a change of robot or policy) is part of the task. Neither is modelled yet.
