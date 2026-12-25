@@ -18,11 +18,13 @@ to 0):
   at every step, so memory only has to last from the moment the note is lost
   (a note that creeps back out is picked up again).
 * ``remark``: as ``refresh``, and during the wait (env with
-  ``allow_remark``) nudge a drawer back out to the note gap every step: the
-  one read as ajar, else the drawer in a non-zero memory. Two-way repair: the
-  note refills memory and memory tops up the note before it creeps onto its
-  catch. Drawer 0 is the free memory state, so its note is only topped up
-  while it is visible.
+  ``allow_remark``), when no drawer reads as ajar, nudge the drawer in a
+  non-zero memory back out to the note gap: a faint note that reads as shut
+  but is not on its catch yet comes back. Two-way repair: the note refills
+  memory and memory restores the note. A visible note is left alone: the
+  robot only reads ajar or not, and a nudge resets a note that crept further
+  out back to the gap, nearer its catch (see ``note_remark``). Drawer 0 is
+  the free memory state, so its note is never restored.
 * ``note_remark`` (ablation): ``note`` that also nudges a drawer read as
   ajar during the wait. No memory, so it shows how much of ``remark`` is the
   note topping itself up and how much is memory repairing the note.
@@ -176,11 +178,8 @@ def _act(policy: str, env: DrawerRecall, mem: int, k_bits: int | None = None) ->
                 mem = stage
             return (CLOSE_AJAR if env._front else CLOSE), mem
         if stage == n:
-            if policy == "remark" and env.allow_remark:
-                if env._pattern:
-                    return OPEN0 + _lowest(env._pattern), mem
-                if mem:
-                    return OPEN0 + mem, mem
+            if policy == "remark" and env.allow_remark and mem and not env._pattern:
+                return OPEN0 + mem, mem
             return CLOSE, mem
         if mem:
             return OPEN0 + mem, mem

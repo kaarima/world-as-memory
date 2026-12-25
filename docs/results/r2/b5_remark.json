@@ -1,0 +1,236 @@
+{
+ "meta": {
+  "episodes": 2000,
+  "seed": 3,
+  "delay": 16,
+  "n_drawers": 4,
+  "commit": "19d11fb+uncommitted src changes (the remark rule committed with this file)"
+ },
+ "rows": [
+  {
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "policy": "memory",
+   "success": 0.5495,
+   "return": 0.099,
+   "marks": 0.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "policy": "note",
+   "success": 0.6075,
+   "return": 0.215,
+   "marks": 1.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "policy": "refresh",
+   "success": 0.835,
+   "return": 0.67,
+   "marks": 1.0,
+   "steps": 21.2985
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "policy": "note_remark",
+   "success": 0.474,
+   "return": -0.052,
+   "marks": 10.1855,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "policy": "remark",
+   "success": 0.8805,
+   "return": 0.761,
+   "marks": 3.2395,
+   "steps": 21.257
+  },
+  {
+   "wipe": 0.02,
+   "vibration": 0.2,
+   "policy": "memory",
+   "success": 0.759,
+   "return": 0.518,
+   "marks": 0.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.02,
+   "vibration": 0.2,
+   "policy": "note",
+   "success": 0.751,
+   "return": 0.502,
+   "marks": 1.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.02,
+   "vibration": 0.2,
+   "policy": "refresh",
+   "success": 0.9565,
+   "return": 0.913,
+   "marks": 1.0,
+   "steps": 21.133
+  },
+  {
+   "wipe": 0.02,
+   "vibration": 0.2,
+   "policy": "note_remark",
+   "success": 0.788,
+   "return": 0.576,
+   "marks": 14.283,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.02,
+   "vibration": 0.2,
+   "policy": "remark",
+   "success": 0.9925,
+   "return": 0.985,
+   "marks": 1.8155,
+   "steps": 21.102
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.1,
+   "policy": "memory",
+   "success": 0.5495,
+   "return": 0.099,
+   "marks": 0.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.1,
+   "policy": "note",
+   "success": 0.956,
+   "return": 0.912,
+   "marks": 1.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.1,
+   "policy": "refresh",
+   "success": 0.995,
+   "return": 0.99,
+   "marks": 1.0,
+   "steps": 21.018
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.1,
+   "policy": "note_remark",
+   "success": 0.9595,
+   "return": 0.919,
+   "marks": 16.4665,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.05,
+   "vibration": 0.1,
+   "policy": "remark",
+   "success": 0.999,
+   "return": 0.998,
+   "marks": 1.1045,
+   "steps": 21.0135
+  },
+  {
+   "wipe": 0.005,
+   "vibration": 0.25,
+   "policy": "memory",
+   "success": 0.927,
+   "return": 0.854,
+   "marks": 0.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.005,
+   "vibration": 0.25,
+   "policy": "note",
+   "success": 0.666,
+   "return": 0.332,
+   "marks": 1.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.005,
+   "vibration": 0.25,
+   "policy": "refresh",
+   "success": 0.979,
+   "return": 0.958,
+   "marks": 1.0,
+   "steps": 21.13
+  },
+  {
+   "wipe": 0.005,
+   "vibration": 0.25,
+   "policy": "note_remark",
+   "success": 0.602,
+   "return": 0.204,
+   "marks": 11.995,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.005,
+   "vibration": 0.25,
+   "policy": "remark",
+   "success": 0.9895,
+   "return": 0.979,
+   "marks": 2.8135,
+   "steps": 21.1145
+  },
+  {
+   "wipe": 0.0,
+   "vibration": 0.3,
+   "policy": "memory",
+   "success": 1.0,
+   "return": 1.0,
+   "marks": 0.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.0,
+   "vibration": 0.3,
+   "policy": "note",
+   "success": 0.6075,
+   "return": 0.215,
+   "marks": 1.0,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.0,
+   "vibration": 0.3,
+   "policy": "refresh",
+   "success": 1.0,
+   "return": 1.0,
+   "marks": 1.0,
+   "steps": 21.1415
+  },
+  {
+   "wipe": 0.0,
+   "vibration": 0.3,
+   "policy": "note_remark",
+   "success": 0.474,
+   "return": -0.052,
+   "marks": 10.1855,
+   "steps": 21.0
+  },
+  {
+   "wipe": 0.0,
+   "vibration": 0.3,
+   "policy": "remark",
+   "success": 1.0,
+   "return": 1.0,
+   "marks": 4.053,
+   "steps": 21.1295
+  }
+ ]
+}

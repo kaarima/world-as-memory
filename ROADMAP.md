@@ -37,7 +37,8 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Task B crossover map: wipes × vibration × delay (336 cells), S* against simulated note survival, both stores with and without refresh, information bound reached by refresh (`docs/r2_task_b_crossover.md`, theory section 6); env fix: shut drawers on a catch (the old vibration leaked the answer)
 - [x] GRU agents on 4 cells of the map at D = 16 (b4): on the refresh line, clearing probes match a refreshed backup
 - [ ] GRU agents on the map at D = 64 (`notebooks/r2_task_b_crossover_d64.ipynb`, not run yet)
-- [ ] Re-mark action during the wait (two-way repair) and away-variant learned agents
+- [x] Re-mark action during the wait (two-way repair): memory restores a faint note, beats refresh where both stores are lossy; topping up a visible note hurts (`docs/r2_task_b_crossover.md`)
+- [ ] Away-variant learned agents; a GRU that may use the re-mark action
 - [x] Persistent-register control: k internal bits that survive wipes and cost no motion, to separate "persistent" from "physical" (`docs/r2_task_b_crossover.md`): the register dominates the note in every Task B cell tried
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
 - [x] Task C readability sweep (`docs/theory.md`, section 4)

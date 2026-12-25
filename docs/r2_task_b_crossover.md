@@ -90,3 +90,29 @@ Four cells, N = 4, D = 16, watching, `vibrate_shut=False`, 2000 episodes each (s
 | 0.05 | 0.3 | 0.55 | 0.60 | 0.82 | 1.00 |
 
 Memory matches S* (0.548 at w = 0.05). The register is at 1.00 in every cell, also where both other stores are lossy. So in Task B every advantage of a note over memory comes from persistence, not from the note being physical: a store that survives wipes, sits outside the world and costs nothing dominates the note. A note only pays when such a store is not available (the agent's state is volatile by assumption), or when something only a physical note has (others can read it, it survives a change of robot or policy) is part of the task. Neither is modelled yet.
+
+## Re-mark action during the wait (two-way repair)
+
+Env option `allow_remark=True` (watching only): during the delay `OPEN_i` nudges drawer i back out to the note gap, as a fresh note. A drawer already on its catch has to be pulled, and pulling is trying a drawer, which the robot cannot do during the wait, so a nudge only moves a drawer that still sticks out. Locked drawers never leave the catch, so a nudge tells nothing about which drawer opens.
+
+Policies (`src/wam/agents/drawer_reference.py`): `remark` = `refresh` plus, when no drawer reads as ajar, a nudge to the drawer in a non-zero memory (a faint note that reads as shut but is still off its catch comes back). `note_remark` (ablation, no memory) nudges the drawer it reads as ajar.
+
+N = 4, D = 16, watching, `vibrate_shut=False`, 2000 episodes per cell and policy, seed 3, one run (SE about 0.01 or less); `note` is run without wipes (it has no memory):
+
+    python experiments/r2_task_b_remark.py --out docs/results/r2 --episodes 2000 --seed 3
+
+| wipe w | vibration (m/s) | memory | note | refresh | note_remark | remark | nudges / ep (remark) |
+|---|---|---|---|---|---|---|---|
+| 0.05 | 0.3 | 0.55 | 0.61 | 0.84 | 0.47 | **0.88** | 3.2 |
+| 0.02 | 0.2 | 0.76 | 0.75 | 0.96 | 0.79 | **0.99** | 1.8 |
+| 0.05 | 0.1 | 0.55 | 0.96 | 1.00 | 0.96 | 1.00 | 1.1 |
+| 0.005 | 0.25 | 0.93 | 0.67 | 0.98 | 0.60 | 0.99 | 2.8 |
+| 0 | 0.3 | 1.00 | 0.61 | 1.00 | 0.47 | 1.00 | 4.1 |
+
+Results in `docs/results/r2/b5_remark.json`.
+
+1. **Memory can repair the note.** Where both stores are lossy, `remark` beats `refresh` by +0.04 (0.88 vs 0.84 at w 0.05 / σ 0.3) and +0.04 (0.99 vs 0.96 at w 0.02 / σ 0.2), with 2 to 3 nudges per episode. Refresh sat within about 0.01 of the information bound U (above), so `remark` goes past U: U only covers policies that write the note in the drawer phase. Two-way repair beats one-way repair.
+2. **It cannot undo sudden loss.** At σ 0.3 a fresh note lands straight on its catch in about 6 % of delay steps (300 trials, one step), and a note on its catch cannot be nudged. That is why `remark` stays at 0.88 there and does not reach the persistent register (1.00).
+3. **Negative: topping up a visible note hurts.** `note_remark` is worse than leaving the note alone (0.47 vs 0.61 at σ 0.3, 0.60 vs 0.67 at σ 0.25). The robot only reads ajar or not, and vibration is symmetric, so a nudge resets a note that drifted further out back to the gap, nearer its catch. A first `remark` rule that also nudged visible notes gave 0.84 at w 0.05 / σ 0.3 (2000 episodes, same seed), no better than refresh (first run, rule since changed). The useful nudge is the one memory triggers when the note looks gone.
+
+Limits: hand-built policies only (no learned agent uses the action yet), one delay, one seed per cell, a kinematic arm. The persistent register still dominates every cell, so this does not change the open framing question (volatile memory by assumption, or a task where only a physical note works).
