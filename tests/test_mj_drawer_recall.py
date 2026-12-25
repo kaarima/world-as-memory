@@ -194,3 +194,31 @@ def test_persistent_register_control():
     # with too few bits only capacity limits it
     small = run_policy(DrawerRecall(n_drawers=4, delay=3, seed=12), "register", 600, wipe=0.5, seed=12, k_bits=1)
     assert abs(small["success"] - register_success(4, 1)) < 0.06 and register_success(4, 1) == 0.5
+
+
+def test_remark_nudges_only_a_drawer_off_its_catch():
+    env = DrawerRecall(n_drawers=4, delay=4, allow_remark=True, vibrate_shut=False, seed=5)
+    env.reset()
+    while env.t < env.n_drawers:
+        env.step(CLOSE)  # no note: every drawer shut
+    for i in range(env.n_drawers):
+        env.step(OPEN0 + i)  # a nudge on a shut drawer does nothing, locked or not
+    assert all(env.gap(i) < env.catch_gap for i in range(env.n_drawers))
+    assert env.n_marks == 4
+    # off by default: delay actions stay waits
+    plain = DrawerRecall(n_drawers=3, delay=2, seed=5)
+    plain.reset()
+    while plain.t < plain.n_drawers:
+        plain.step(CLOSE)
+    plain.step(OPEN0)
+    assert plain.n_marks == 0 and plain.gap(0) < plain.catch_gap
+    with pytest.raises(ValueError):
+        DrawerRecall(allow_remark=True, watch_delay=False)
+
+
+def test_remark_tops_up_a_creeping_note():
+    # gradual creep (vibration 0.2): memory tops the note up, beating refresh and note-only top-ups
+    kw = dict(n_drawers=4, delay=16, vibration=0.2, vibrate_shut=False, allow_remark=True)
+    rem = run_policy(DrawerRecall(seed=7, **kw), "remark", 400, wipe=0.02, seed=7)
+    ref = run_policy(DrawerRecall(seed=7, **kw), "refresh", 400, wipe=0.02, seed=7)
+    assert rem["success"] >= ref["success"] and rem["success"] > 0.95 and rem["marks"] > 5

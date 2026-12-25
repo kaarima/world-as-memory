@@ -45,6 +45,16 @@ final choice.
 the choice. With the default (``True``) a policy can copy a visible note back
 into memory during the wait; away, it cannot.
 
+``allow_remark=True`` (needs ``watch_delay``): during the delay ``OPEN_i``
+nudges drawer i back out to the note gap (re-mark, released as a fresh note,
+charged ``mark_cost`` per nudge, counted in ``n_marks``). A drawer on its
+catch (gap below ``catch_gap``) has to be pulled to come out, and pulling is
+trying a drawer, which the robot cannot do during the wait, so a nudge only
+moves a drawer that still sticks out. Locked drawers never leave the catch, so
+a nudge tells nothing about which drawer opens: it can only top up a note
+before it creeps shut. With the default (``False``) every delay action is a
+wait, as before.
+
 Probe: ``clear_notes_at`` pushes every drawer fully shut after that step
 (someone tidied up). Internal-memory wipes are a property of the agent.
 
@@ -105,6 +115,7 @@ class DrawerRecall:
     vibrate_shut: bool = True
     catch_gap: float = 0.002
     watch_delay: bool = True
+    allow_remark: bool = False
     frictionloss: float = 2.0
     damping: float = 1.0
     settle_steps: int = 50
@@ -116,6 +127,8 @@ class DrawerRecall:
             raise ValueError("n_drawers must be at least 2")
         if self.delay < 0:
             raise ValueError("delay must be >= 0")
+        if self.allow_remark and not self.watch_delay:
+            raise ValueError("allow_remark needs watch_delay: an away robot cannot nudge a drawer")
         self.max_steps = self.n_drawers + self.delay + 2
         self.rng = np.random.default_rng(self.seed)
         self.model = mujoco.MjModel.from_xml_string(_model_xml(self.n_drawers, self.frictionloss, self.damping))
@@ -214,6 +227,12 @@ class DrawerRecall:
                 else:
                     self._release(i, 0.0)
         elif stage == self.n_drawers:
+            if self.allow_remark and action >= OPEN0:
+                i = action - OPEN0
+                if self.gap(i) >= self.catch_gap:
+                    self._release(i, self.note_gap, self.rng.normal(0, self.release_speed))
+                self.n_marks += 1
+                reward -= self.mark_cost
             if self.vibration > 0:
                 kick = self.rng.normal(0, self.vibration, self.n_drawers)
                 if not self.vibrate_shut:

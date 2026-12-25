@@ -17,6 +17,15 @@ to 0):
 * ``refresh``: as ``both``, and copy a drawer read as ajar into a zero memory
   at every step, so memory only has to last from the moment the note is lost
   (a note that creeps back out is picked up again).
+* ``remark``: as ``refresh``, and during the wait (env with
+  ``allow_remark``) nudge a drawer back out to the note gap every step: the
+  one read as ajar, else the drawer in a non-zero memory. Two-way repair: the
+  note refills memory and memory tops up the note before it creeps onto its
+  catch. Drawer 0 is the free memory state, so its note is only topped up
+  while it is visible.
+* ``note_remark`` (ablation): ``note`` that also nudges a drawer read as
+  ajar during the wait. No memory, so it shows how much of ``remark`` is the
+  note topping itself up and how much is memory repairing the note.
 * ``register`` (control): ``memory`` on bits that wipes never reset and that
   cost no motion. It separates "persistent" from "physical": it is as robust
   to wipes as a note, and vibration or tidying cannot reach it.
@@ -143,10 +152,12 @@ def note_gap_stats(env: DrawerRecall, samples: int = 300) -> tuple[float, float]
 
 def _act(policy: str, env: DrawerRecall, mem: int, k_bits: int | None = None) -> tuple[int, int]:
     n, stage = env.n_drawers, env.stage
-    if policy == "note":
+    if policy in ("note", "note_remark"):
         if stage < n:
             return (CLOSE_AJAR if env._front else CLOSE), 0
         if stage == n:
+            if policy == "note_remark" and env.allow_remark and env._pattern:
+                return OPEN0 + _lowest(env._pattern), 0
             return CLOSE, 0
         return OPEN0 + pick_from_pattern(env._pattern, n), 0
     if policy in ("memory", "register"):
@@ -157,14 +168,19 @@ def _act(policy: str, env: DrawerRecall, mem: int, k_bits: int | None = None) ->
         if stage == n:
             return CLOSE, mem
         return OPEN0 + mem, mem
-    if policy in ("both", "refresh"):
-        if policy == "refresh" and mem == 0 and env._pattern and stage <= n:
+    if policy in ("both", "refresh", "remark"):
+        if policy in ("refresh", "remark") and mem == 0 and env._pattern and stage <= n:
             mem = _lowest(env._pattern)
         if stage < n:
             if env._front:
                 mem = stage
             return (CLOSE_AJAR if env._front else CLOSE), mem
         if stage == n:
+            if policy == "remark" and env.allow_remark:
+                if env._pattern:
+                    return OPEN0 + _lowest(env._pattern), mem
+                if mem:
+                    return OPEN0 + mem, mem
             return CLOSE, mem
         if mem:
             return OPEN0 + mem, mem
