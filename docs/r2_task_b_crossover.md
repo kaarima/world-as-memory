@@ -115,4 +115,26 @@ Results in `docs/results/r2/b5_remark.json`.
 2. **It cannot undo sudden loss.** At σ 0.3 a fresh note lands straight on its catch in about 6 % of delay steps (300 trials, one step), and a note on its catch cannot be nudged. That is why `remark` stays at 0.88 there and does not reach the persistent register (1.00).
 3. **Negative: topping up a visible note hurts.** `note_remark` is worse than leaving the note alone (0.47 vs 0.61 at σ 0.3, 0.60 vs 0.67 at σ 0.25). The robot only reads ajar or not, and vibration is symmetric, so a nudge resets a note that drifted further out back to the gap, nearer its catch. A first `remark` rule that also nudged visible notes gave 0.84 at w 0.05 / σ 0.3 (2000 episodes, same seed), no better than refresh (first run, rule since changed). The useful nudge is the one memory triggers when the note looks gone.
 
-Limits: hand-built policies only (no learned agent uses the action yet), one delay, one seed per cell, a kinematic arm. The persistent register still dominates every cell, so this does not change the open framing question (volatile memory by assumption, or a task where only a physical note works).
+Limits: hand-built policies only (a first learned agent is below), one delay, one seed per cell, a kinematic arm. The persistent register still dominates every cell, so this does not change the open framing question (volatile memory by assumption, or a task where only a physical note works).
+
+### A GRU that may nudge
+
+Same GRU as the map cells (hidden 16, 48k episodes, 5 seeds, 2000 eval episodes, same two clearing probes), notes allowed and `allow_remark=True`, one cell: w 0.05 / σ 0.3, D 16. Commit `b703290` plus the `--remark` option in the script.
+
+    python experiments/r2_gru_task_b_crossover.py --out docs/results/r2 --cells 0.05:0.3 --delay 16 --seeds 5 --remark --name b6_gru_remark
+
+| agent | success | cleared early | cleared late | marks / ep |
+|---|---|---|---|---|
+| GRU + notes (b4) | 0.83 ± 0.01 | 0.63 | 0.74 | 1.0 |
+| GRU + notes + nudge | 0.84 ± 0.01 | 0.62 | 0.76 | 3.9 |
+| `refresh` (hand-built) | 0.84 | 0.63 | 0.76 | |
+| `remark` (hand-built) | 0.88 | | | 3.2 |
+
+Results in `docs/results/r2/b6_gru_remark.json`. Seeds 0.825 to 0.858.
+
+1. **The GRU learns to nudge, but barely gains from it.** It makes about 3 nudges per episode (3.9 marks vs 1.0 without the action, close to `remark`'s 3.2), yet ends at 0.84, the `refresh` line, not at `remark`'s 0.88. Paired by seed against the b4 GRU, the gain is +0.013 ± 0.006 (5 seeds, about 2 SE).
+2. **The clearing probes do not move.** If it nudged from memory when the note looks gone, it could put back a cleared note while memory still holds the answer; the early / late probes (0.62 / 0.76) match the GRU without the action (0.63 / 0.74).
+3. Our guess, not tested: it nudges whatever it reads as ajar, the rule that gave 0.84 when we tried it by hand (finding 3 above), instead of nudging from memory when the note is gone. A probe of when it nudges would settle it.
+
+Limits: one cell, one training budget, one delay. A strict reviewer would read this as "the learner does not find two-way repair", so the paper can claim two-way repair only for the hand-built policy for now.
+

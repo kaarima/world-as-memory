@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "commit": "b703290",
+  "N": 4,
+  "mark_cost": 0.02,
+  "hidden": 16,
+  "lr": 0.01,
+  "curve_block": 3200,
+  "clear_steps": "N + D // 4 (early), N + 3 D // 4 (late)",
+  "env": "DrawerRecall(vibrate_shut=False, watch_delay=True, allow_remark=True)",
+  "command": "python experiments/r2_gru_task_b_crossover.py --out docs/results/r2 --cells 0.05:0.3 --delay 16 --episodes 48000 --seeds 5 --eval-episodes 2000 --name b6_gru_remark --remark"
+ },
+ "runs": [
+  {
+   "arm": "note_remark",
+   "notes": true,
+   "remark": true,
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "D": 16,
+   "seed": 2,
+   "episodes": 48000,
+   "eval_episodes": 2000,
+   "eval": {
+    "return": 0.5959,
+    "success": 0.8425,
+    "marks": 4.455,
+    "recollect": 0.0,
+    "steps": 21.036
+   },
+   "eval_cleared_early": {
+    "return": 0.11535,
+    "success": 0.62,
+    "marks": 6.2325,
+    "recollect": 0.0,
+    "steps": 21.0575
+   },
+   "eval_cleared_late": {
+    "return": 0.38015999999999994,
+    "success": 0.74,
+    "marks": 4.991999999999999,
+    "recollect": 0.0,
+    "steps": 21.044999999999998
+   },
+   "curve": [
+    -0.7466187499999998,
+    -0.70756875,
+    -0.7201624999999998,
+    -0.69115,
+    -0.63919375,
+    -0.5109125000000001,
+    -0.015375000000000002,
+    0.30543125000000004,
+    0.469,
+    0.5003375000000001,
+    0.55890625,
+    0.51446875,
+    0.5064187500000001,
+    0.57365,
+    0.5960625
+   ]
+  },
+  {
+   "arm": "note_remark",
+   "notes": true,
+   "remark": true,
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "D": 16,
+   "seed": 3,
+   "episodes": 48000,
+   "eval_episodes": 2000,
+   "eval": {
+    "return": 0.58803,
+    "success": 0.833,
+    "marks": 3.8985,
+    "recollect": 0.0,
+    "steps": 21.024
+   },
+   "eval_cleared_early": {
+    "return": 0.15771999999999997,
+    "success": 0.6315000000000001,
+    "marks": 5.263999999999999,
+    "recollect": 0.0,
+    "steps": 21.017
+   },
+   "eval_cleared_late": {
+    "return": 0.43315,
+    "success": 0.7575000000000001,
+    "marks": 4.0925,
+    "recollect": 0.0,
+    "steps": 21.0215
+   },
+   "curve": [
+    -0.75406875,
+    -0.7303499999999999,
+    -0.6980500000000001,
+    -0.6353749999999999,
+    -0.34751875,
+    0.15705,
+    0.35754374999999994,
+    0.4706375,
+    0.51335625,
+    0.5143625,
+    0.49886874999999997,
+    0.47564999999999996,
+    0.53285625,
+    0.5799624999999999,
+    0.588925
+   ]
+  },
+  {
+   "arm": "note_remark",
+   "notes": true,
+   "remark": true,
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "D": 16,
+   "seed": 1,
+   "episodes": 48000,
+   "eval_episodes": 2000,
+   "eval": {
+    "return": 0.59403,
+    "success": 0.825,
+    "marks": 2.7984999999999998,
+    "recollect": 0.0,
+    "steps": 21.0335
+   },
+   "eval_cleared_early": {
+    "return": 0.17228,
+    "success": 0.619,
+    "marks": 3.286,
+    "recollect": 0.0,
+    "steps": 21.0235
+   },
+   "eval_cleared_late": {
+    "return": 0.45677,
+    "success": 0.7575,
+    "marks": 2.9115,
+    "recollect": 0.0,
+    "steps": 21.024499999999996
+   },
+   "curve": [
+    -0.7394625,
+    -0.6884812499999999,
+    -0.6239375,
+    -0.36294999999999994,
+    0.011143750000000008,
+    0.261075,
+    0.3652125,
+    0.43119375000000004,
+    0.48254374999999994,
+    0.49469374999999993,
+    0.5192375,
+    0.5497187499999999,
+    0.56975625,
+    0.52983125,
+    0.5931624999999999
+   ]
+  },
+  {
+   "arm": "note_remark",
+   "notes": true,
+   "remark": true,
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "D": 16,
+   "seed": 0,
+   "episodes": 48000,
+   "eval_episodes": 2000,
+   "eval": {
+    "return": 0.5934299999999999,
+    "success": 0.8434999999999999,
+    "marks": 4.6785000000000005,
+    "recollect": 0.0,
+    "steps": 21.0215
+   },
+   "eval_cleared_early": {
+    "return": 0.10771999999999998,
+    "success": 0.6145,
+    "marks": 6.064,
+    "recollect": 0.0,
+    "steps": 21.0355
+   },
+   "eval_cleared_late": {
+    "return": 0.43088000000000004,
+    "success": 0.766,
+    "marks": 5.056,
+    "recollect": 0.0,
+    "steps": 21.022
+   },
+   "curve": [
+    -0.7383624999999999,
+    -0.7099500000000001,
+    -0.61983125,
+    -0.43928125,
+    -0.0528,
+    0.28238125000000003,
+    0.42209374999999993,
+    0.44951874999999997,
+    0.4963562499999999,
+    0.49389374999999996,
+    0.5267999999999999,
+    0.4990999999999998,
+    0.52101875,
+    0.5489062499999999,
+    0.5468625
+   ]
+  },
+  {
+   "arm": "note_remark",
+   "notes": true,
+   "remark": true,
+   "wipe": 0.05,
+   "vibration": 0.3,
+   "D": 16,
+   "seed": 4,
+   "episodes": 48000,
+   "eval_episodes": 2000,
+   "eval": {
+    "return": 0.64362,
+    "success": 0.858,
+    "marks": 3.619,
+    "recollect": 0.0,
+    "steps": 21.004499999999997
+   },
+   "eval_cleared_early": {
+    "return": 0.14613999999999996,
+    "success": 0.6295,
+    "marks": 5.643,
+    "recollect": 0.0,
+    "steps": 21.003500000000003
+   },
+   "eval_cleared_late": {
+    "return": 0.46132000000000006,
+    "success": 0.772,
+    "marks": 4.134,
+    "recollect": 0.0,
+    "steps": 21.004499999999997
+   },
+   "curve": [
+    -0.7153750000000001,
+    -0.68933125,
+    -0.7261062499999998,
+    -0.6581375,
+    -0.6881374999999998,
+    -0.6686375000000001,
+    -0.398725,
+    0.006037499999999996,
+    0.40218125,
+    0.49328749999999993,
+    0.5096,
+    0.5271875,
+    0.5363000000000001,
+    0.62995625,
+    0.61336875
+   ]
+  }
+ ]
+}
