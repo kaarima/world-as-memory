@@ -133,8 +133,31 @@ Same GRU as the map cells (hidden 16, 48k episodes, 5 seeds, 2000 eval episodes,
 Results in `docs/results/r2/b6_gru_remark.json`. Seeds 0.825 to 0.858.
 
 1. **The GRU learns to nudge, but barely gains from it.** It makes about 3 nudges per episode (3.9 marks vs 1.0 without the action, close to `remark`'s 3.2), yet ends at 0.84, the `refresh` line, not at `remark`'s 0.88. Paired by seed against the b4 GRU, the gain is +0.013 ± 0.006 (5 seeds, about 2 SE).
-2. **The clearing probes do not move.** If it nudged from memory when the note looks gone, it could put back a cleared note while memory still holds the answer; the early / late probes (0.62 / 0.76) match the GRU without the action (0.63 / 0.74).
-3. Our guess, not tested: it nudges whatever it reads as ajar, the rule that gave 0.84 when we tried it by hand (finding 3 above), instead of nudging from memory when the note is gone. A probe of when it nudges would settle it.
+2. **The clearing probes do not move.** If it nudged from memory when the note looks gone, it could put back a cleared note while memory still holds the answer; the early / late probes (0.62 / 0.76) match the GRU without the action (0.63 / 0.74). (Correction, Dec 27: a cleared note sits on its catch and cannot be nudged, so these probes cannot show memory-triggered nudging either way; see the probe below.)
+3. Our guess was that it nudges whatever it reads as ajar (the rule that gave 0.84 by hand, finding 3 above). The probe below shows it is only half right.
 
 Limits: one cell, one training budget, one delay. A strict reviewer would read this as "the learner does not find two-way repair", so the paper can claim two-way repair only for the hand-built policy for now.
+
+### When the nudging GRU nudges
+
+Same five agents, re-trained with the same config and seeds (success 0.825 to 0.858, identical to b6 seed by seed), then 2000 stochastic evaluation episodes per seed with every wait step logged: what the agent read just before acting (the opened drawer's note in view, or no drawer read as ajar), which drawer it nudged, and whether that drawer could still move (off its catch). A repair chance is a wait step where the note is out of view but the drawer can still be nudged. Results `docs/results/r2/b7_gru_remark_probe.json` (its meta records the parent commit; the script is in the commit that adds it).
+
+    python experiments/r2_gru_remark_probe.py --cell 0.05:0.3 --delay 16 --episodes 48000 --seeds 5 --eval-episodes 2000
+
+| per episode, mean ± sd over 5 seeds | value |
+|---|---|
+| nudges | 2.9 ± 0.7 (seeds 1.8 to 3.7) |
+| share of nudges made while the note is in view | 0.42 ± 0.09 (note in view on 0.65 of wait steps) |
+| right drawer, when the note is in view | 0.52 ± 0.08 |
+| right drawer, when no note is in view (chance 0.25) | 0.57 ± 0.10 |
+| nudges on a wrong drawer (no effect, cost paid) | 1.3 ± 0.4 |
+| nudges that moved the opened drawer | 0.85 ± 0.28 |
+| repair chances | 1.0 |
+| repair chances missed | 0.79 ± 0.10 |
+
+1. **It does both, and does neither well.** About 40 % of its nudges hit a note it can still see (the move that hurts by hand), and about 60 % come when no note is in view. In that second case it picks the right drawer 57 % of the time, well above chance, so it does use memory to repair. But it takes only about one repair chance in five; `remark` takes every one while its memory holds.
+2. **Many nudges are wasted.** About 1.3 nudges per episode go to a wrong drawer, which sits on its catch and cannot move, so they only pay the mark cost. Even with the note in view it picks the right drawer only half the time.
+3. **How much it nudges barely matters to it.** Nudges per episode vary twofold across seeds (1.8 to 3.7), useful nudges too (0.5 to 1.1), while success stays within 0.825 to 0.858. The learned nudging looks close to cost-neutral noise around the `refresh` behaviour, not a repair strategy.
+
+Limits: same cell, budget and delay as above; the probe counts what the agent read, not what its memory holds, so "uses memory" rests on the above-chance hit rate, not on a read of the hidden state. Next: a longer budget (or a nudge cost schedule) on this cell, to see whether the missed chances shrink toward `remark`.
 

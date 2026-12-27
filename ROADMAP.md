@@ -39,7 +39,8 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [ ] GRU agents on the map at D = 64 (`notebooks/r2_task_b_crossover_d64.ipynb`, not run yet)
 - [x] Re-mark action during the wait (two-way repair): memory restores a faint note, beats refresh where both stores are lossy; topping up a visible note hurts (`docs/r2_task_b_crossover.md`)
 - [x] GRU that may use the re-mark action, one cell: learns to nudge, ends on the refresh line (0.84), not at `remark` (0.88)
-- [ ] Away-variant learned agents; probe when the nudging GRU nudges (visible note or memory)
+- [x] Probe when the nudging GRU nudges: both kinds, about 40 % on a visible note, misses about 4 of 5 repair chances (`docs/r2_task_b_crossover.md`)
+- [ ] Away-variant learned agents; longer budget for the nudging GRU
 - [x] Persistent-register control: k internal bits that survive wipes and cost no motion, to separate "persistent" from "physical" (`docs/r2_task_b_crossover.md`): the register dominates the note in every Task B cell tried
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
 - [x] Task C readability sweep (`docs/theory.md`, section 4)
