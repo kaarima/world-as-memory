@@ -159,5 +159,26 @@ Same five agents, re-trained with the same config and seeds (success 0.825 to 0.
 2. **Many nudges are wasted.** About 1.3 nudges per episode go to a wrong drawer, which sits on its catch and cannot move, so they only pay the mark cost. Even with the note in view it picks the right drawer only half the time.
 3. **How much it nudges barely matters to it.** Nudges per episode vary twofold across seeds (1.8 to 3.7), useful nudges too (0.5 to 1.1), while success stays within 0.825 to 0.858. The learned nudging looks close to cost-neutral noise around the `refresh` behaviour, not a repair strategy.
 
-Limits: same cell, budget and delay as above; the probe counts what the agent read, not what its memory holds, so "uses memory" rests on the above-chance hit rate, not on a read of the hidden state. Next: a longer budget (or a nudge cost schedule) on this cell, to see whether the missed chances shrink toward `remark`.
+Limits: same cell, budget and delay as above; the probe counts what the agent read, not what its memory holds, so "uses memory" rests on the above-chance hit rate, not on a read of the hidden state. The longer budget is tried below.
 
+### Twice the training budget
+
+The same probe with 96k training episodes instead of 48k, seeds 0 to 3 (four, to fit four cores), compared seed by seed with the 48k agents above. Results `docs/results/r2/b8_gru_remark_long.json` (meta: commit `da97326`, the code is unchanged).
+
+    python experiments/r2_gru_remark_probe.py --cell 0.05:0.3 --delay 16 --episodes 96000 --seeds 4 --eval-episodes 2000 --workers 4 --name b8_gru_remark_long
+
+| mean ± sd over seeds 0 to 3 | 48k | 96k | paired change |
+|---|---|---|---|
+| success | 0.836 ± 0.009 | 0.852 ± 0.024 | +0.016 ± 0.017 |
+| success per seed | 0.843 / 0.825 / 0.843 / 0.833 | 0.864 / 0.836 / 0.880 / 0.829 | |
+| nudges per episode | 3.0 ± 0.8 | 3.0 ± 1.8 | +0.0 ± 1.3 |
+| right drawer, when the note is in view | 0.50 ± 0.08 | 0.22 ± 0.10 | -0.29 ± 0.13 |
+| right drawer, when no note is in view (chance 0.25) | 0.55 ± 0.11 | 0.52 ± 0.11 | -0.03 ± 0.08 |
+| nudges that moved the opened drawer | 0.88 ± 0.31 | 0.44 ± 0.24 | -0.43 ± 0.10 |
+| repair chances missed | 0.81 ± 0.10 | 0.70 ± 0.28 | -0.11 ± 0.21 |
+
+1. **On average, more training buys little.** Success rises by 0.016 ± 0.017, the size of the seed spread; with four seeds this is not a reliable gain. Three of four agents stay on the `refresh` line (0.83 to 0.86).
+2. **One seed finds the repair.** Seed 2 reaches 0.880, the `remark` level (one evaluation has a standard error of about 0.008, so this is well above its 48k value of 0.843), and misses only a third of its repair chances (0.34 against 0.75 at 48k). It also nudges the most (5.4 per episode, 3.2 of them on wrong drawers), so it reaches the right move with a lot of wasted cost.
+3. **What all agents learn with more training is to leave the visible note alone.** With the note in view, the share of nudges on the opened drawer falls from 0.50 to 0.22, in all four seeds; these nudges go to wrong drawers instead (no effect, cost paid). This is the move that hurts by hand (`note_remark` 0.47 against `note` 0.61), so the learner is slowly removing it. Repair from memory, the move that helps, does not improve on average (right drawer with no note in view 0.55 to 0.52).
+
+Reading: the learned agent can find two-way repair (one seed in four), but it does not find it reliably within 96k episodes at this cell. The claim stays as before: two-way repair is shown for the hand-built policy; the learned agent is reported as reaching it in some seeds only. Limits: four seeds, one cell, one budget doubling; seeds 0 to 3 of the 48k agents were re-used from the probe above, not re-trained.
