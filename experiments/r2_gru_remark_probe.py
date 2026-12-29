@@ -103,13 +103,15 @@ def main() -> None:
     ap.add_argument("--delay", type=int, default=16)
     ap.add_argument("--episodes", type=int, default=48000)
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--seed-start", type=int, default=0, help="first seed; runs seeds start .. start + seeds - 1")
     ap.add_argument("--eval-episodes", type=int, default=2000)
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--name", default="b7_gru_remark_probe")
     args = ap.parse_args()
     w, v = (float(t) for t in args.cell.split(":"))
     cfgs = [dict(arm="note_remark", notes=True, remark=True, wipe=w, vibration=v, D=args.delay,
-                 seed=s, episodes=args.episodes, eval_episodes=args.eval_episodes) for s in range(args.seeds)]
+                 seed=s, episodes=args.episodes, eval_episodes=args.eval_episodes)
+            for s in range(args.seed_start, args.seed_start + args.seeds)]
     with Pool(args.workers) as pool:
         runs = pool.map(run, cfgs)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
