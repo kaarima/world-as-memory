@@ -182,3 +182,25 @@ The same probe with 96k training episodes instead of 48k, seeds 0 to 3 (four, to
 3. **What all agents learn with more training is to leave the visible note alone.** With the note in view, the share of nudges on the opened drawer falls from 0.50 to 0.22, in all four seeds; these nudges go to wrong drawers instead (no effect, cost paid). This is the move that hurts by hand (`note_remark` 0.47 against `note` 0.61), so the learner is slowly removing it. Repair from memory, the move that helps, does not improve on average (right drawer with no note in view 0.55 to 0.52).
 
 Reading: the learned agent can find two-way repair (one seed in four), but it does not find it reliably within 96k episodes at this cell. The claim stays as before: two-way repair is shown for the hand-built policy; the learned agent is reported as reaching it in some seeds only. Limits: four seeds, one cell, one budget doubling; seeds 0 to 3 of the 48k agents were re-used from the probe above, not re-trained.
+
+### Eight seeds at 96k
+
+Four more agents at 96k (seeds 4 to 7, same config), to see whether the seed-2 strategy is reliable. Results `docs/results/r2/b9_gru_remark_long_seeds4to7.json`, pooled here with seeds 0 to 3 from `b8_gru_remark_long.json` (meta: commit `bc70b26`, which only adds `--seed-start`; the training code is unchanged).
+
+    python experiments/r2_gru_remark_probe.py --cell 0.05:0.3 --delay 16 --episodes 96000 --seeds 4 --seed-start 4 --eval-episodes 2000 --workers 4 --name b9_gru_remark_long_seeds4to7
+
+| seed | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | mean ± sd |
+|---|---|---|---|---|---|---|---|---|---|
+| success | 0.864 | 0.836 | 0.880 | 0.829 | 0.835 | 0.862 | 0.838 | 0.849 | 0.849 ± 0.018 |
+| nudges per episode | 2.7 | 1.2 | 5.4 | 2.8 | 3.4 | 3.2 | 2.0 | 2.0 | 2.8 ± 1.3 |
+| repair chances missed | 0.65 | 0.92 | 0.34 | 0.90 | 0.88 | 0.45 | 0.93 | 0.84 | 0.74 ± 0.23 |
+| right drawer, note in view | 0.29 | 0.32 | 0.15 | 0.12 | 0.20 | 0.35 | 0.19 | 0.20 | 0.23 ± 0.08 |
+| right drawer, no note in view (chance 0.25) | 0.61 | 0.55 | 0.57 | 0.36 | 0.40 | 0.58 | 0.41 | 0.46 | 0.49 ± 0.10 |
+
+Hand-built at this cell: `refresh` 0.84, `remark` 0.88.
+
+1. **The seed-2 strategy is not reliable.** One agent in eight reaches the `remark` level; two more (seeds 0 and 5) sit half-way at 0.86; five stay on the `refresh` line (0.83 to 0.85). The mean over eight seeds is 0.849 (standard error 0.006), close to `refresh`.
+2. **What separates the good agents is repair, not nudging as such.** Across the eight agents, success falls as the share of missed repair chances rises (correlation -0.93); its link to the number of nudges is weaker (0.68). The three best agents are the three that miss the fewest chances (0.34, 0.45, 0.65). So when a learned agent beats `refresh`, it does so with the move the hand-built `remark` uses.
+3. **More training is not monotone per seed.** Seed 4 was 0.858 at 48k and is 0.835 at 96k.
+
+Reading: the claim stays as before. Two-way repair is shown for the hand-built policy; the learned agent finds it in 1 of 8 seeds and part of it in 2 more, and when it does, the gain comes from repair. Limits: one cell, one budget; seeds 5 to 7 have no 48k pair. A training signal that makes repair easier to find (a nudge cost that starts low) is the next test.
