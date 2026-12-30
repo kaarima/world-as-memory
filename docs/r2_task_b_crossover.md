@@ -204,3 +204,24 @@ Hand-built at this cell: `refresh` 0.84, `remark` 0.88.
 3. **More training is not monotone per seed.** Seed 4 was 0.858 at 48k and is 0.835 at 96k.
 
 Reading: the claim stays as before. Two-way repair is shown for the hand-built policy; the learned agent finds it in 1 of 8 seeds and part of it in 2 more, and when it does, the gain comes from repair. Limits: one cell, one budget; seeds 5 to 7 have no 48k pair. A training signal that makes repair easier to find (a nudge cost that starts low) is the next test.
+
+### A nudge cost that starts low
+
+Same cell and budget as the first probe (48k episodes), seeds 0 to 3, but during training a nudge first costs nothing and its cost rises linearly to the note cost (0.02) over the first half of training. Notes and evaluation always cost 0.02. The idea was that free nudges early on would let the agent stumble on repair before nudging becomes costly. Results `docs/results/r2/b10_gru_remark_cost_schedule.json` (meta: commit `9f89b9c`), compared seed by seed with the same seeds of `b7_gru_remark_probe.json` (no schedule; the default reproduces it, since the schedule draws no random numbers).
+
+    python experiments/r2_gru_remark_probe.py --cell 0.05:0.3 --delay 16 --episodes 48000 --seeds 4 --nudge-cost-start 0.0 --nudge-cost-warmup 0.5 --name b10_gru_remark_cost_schedule
+
+| seed | 0 | 1 | 2 | 3 | mean |
+|---|---|---|---|---|---|
+| success, no schedule (b7) | 0.843 | 0.825 | 0.843 | 0.833 | 0.836 |
+| success, cost schedule | 0.838 | 0.828 | 0.829 | 0.834 | 0.832 |
+| nudges per episode, no schedule / schedule | 3.7 / 2.1 | 1.8 / 2.9 | 3.5 / 4.3 | 2.9 / 3.5 | 3.0 / 3.2 |
+| repair chances missed, no schedule / schedule | 0.71 / 0.93 | 0.92 / 0.83 | 0.75 / 0.90 | 0.86 / 0.67 | 0.81 / 0.83 |
+| wrong-drawer nudges per episode, no schedule / schedule | 1.6 / 1.3 | 0.9 / 1.8 | 1.3 / 3.2 | 1.7 / 1.8 | 1.4 / 2.0 |
+
+Hand-built at this cell: `refresh` 0.84, `remark` 0.88.
+
+1. **The schedule does not help.** Paired change -0.004 ± 0.004 (standard error, 4 seeds): no agent leaves the `refresh` line.
+2. **Cheap early nudges teach nudging, not repair.** Agents nudge a little more, mostly on wrong drawers (1.4 → 2.0 per episode), and miss as many repair chances as before (0.81 → 0.83 on average; one seed better, two worse).
+
+Reading: an honest negative. Making nudges cheap early is not enough for the learner to find two-way repair at 48k; the claim stays as before. Limits: one schedule (start 0, rise over half of training), one budget, 4 seeds. Not tried: the schedule at 96k, a schedule on the wrong-drawer nudges only, or a shaping signal for the drawer that opened.

@@ -42,7 +42,8 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [x] Probe when the nudging GRU nudges: both kinds, about 40 % on a visible note, misses about 4 of 5 repair chances (`docs/r2_task_b_crossover.md`)
 - [x] Longer budget (96k) for the nudging GRU: +0.016 ± 0.017 on average (noise level); 1 of 4 seeds reaches `remark` (0.88); agents stop nudging the drawer whose note they can see (`docs/r2_task_b_crossover.md`)
 - [x] Eight seeds at 96k for the nudging GRU: 1 of 8 reaches `remark`, mean 0.849 (near `refresh`); success tracks repair chances taken (r = -0.93 with missed chances) (`docs/r2_task_b_crossover.md`)
-- [ ] Away-variant learned agents; nudge cost schedule (start low, raise later) for the nudging GRU
+- [x] Nudge cost schedule (free at first, rising to the note cost over half of training), 48k, 4 seeds: no gain (-0.004 ± 0.004), more wrong-drawer nudges, same missed repair chances (`docs/r2_task_b_crossover.md`)
+- [ ] Away-variant learned agents
 - [x] Persistent-register control: k internal bits that survive wipes and cost no motion, to separate "persistent" from "physical" (`docs/r2_task_b_crossover.md`): the register dominates the note in every Task B cell tried
 - [x] Task C: count-to-K (repeat an action K times; tokens can be moved) (`docs/r2_task_c_first_result.md`; kinematic, tabular)
 - [x] Task C readability sweep (`docs/theory.md`, section 4)
