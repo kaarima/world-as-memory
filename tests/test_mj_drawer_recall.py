@@ -216,6 +216,19 @@ def test_remark_nudges_only_a_drawer_off_its_catch():
         DrawerRecall(allow_remark=True, watch_delay=False)
 
 
+def test_remark_cost_is_separate_from_the_note_cost():
+    def wait_reward(**kw):
+        env = DrawerRecall(n_drawers=3, delay=2, allow_remark=True, mark_cost=0.02, seed=3, **kw)
+        env.reset()
+        while env.t < env.n_drawers:
+            env.step(CLOSE)
+        return env.step(OPEN0)[1]
+
+    assert wait_reward() == pytest.approx(-0.02)  # default: a nudge costs as much as a note
+    assert wait_reward(remark_cost=0.005) == pytest.approx(-0.005)
+    assert wait_reward(remark_cost=0.0) == 0.0
+
+
 def test_remark_tops_up_a_creeping_note():
     # gradual creep (vibration 0.2): memory restores a faint note, beating refresh
     kw = dict(n_drawers=4, delay=16, vibration=0.2, vibrate_shut=False, allow_remark=True)

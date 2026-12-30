@@ -47,7 +47,8 @@ into memory during the wait; away, it cannot.
 
 ``allow_remark=True`` (needs ``watch_delay``): during the delay ``OPEN_i``
 nudges drawer i back out to the note gap (re-mark, released as a fresh note,
-charged ``mark_cost`` per nudge, counted in ``n_marks``). A drawer on its
+charged ``remark_cost`` per nudge, ``mark_cost`` when that is None, counted
+in ``n_marks``). A drawer on its
 catch (gap below ``catch_gap``) has to be pulled to come out, and pulling is
 trying a drawer, which the robot cannot do during the wait, so a nudge only
 moves a drawer that still sticks out. Locked drawers never leave the catch, so
@@ -116,6 +117,7 @@ class DrawerRecall:
     catch_gap: float = 0.002
     watch_delay: bool = True
     allow_remark: bool = False
+    remark_cost: float | None = None
     frictionloss: float = 2.0
     damping: float = 1.0
     settle_steps: int = 50
@@ -232,7 +234,7 @@ class DrawerRecall:
                 if self.gap(i) >= self.catch_gap:
                     self._release(i, self.note_gap, self.rng.normal(0, self.release_speed))
                 self.n_marks += 1
-                reward -= self.mark_cost
+                reward -= self.mark_cost if self.remark_cost is None else self.remark_cost
             if self.vibration > 0:
                 kick = self.rng.normal(0, self.vibration, self.n_drawers)
                 if not self.vibrate_shut:
