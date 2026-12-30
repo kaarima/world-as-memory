@@ -86,6 +86,15 @@ def test_gru_agent_learns_small_task_with_memory():
     assert ag.evaluate(env, 200)["return"] > 0.6
 
 
+def test_on_iter_runs_before_each_batch():
+    env = VisitOnce(length=3, n_items=1, max_steps=12, allow_marks=False, seed=0)
+    ag = GRUAgent(env.length + 2, N_ACTIONS, hidden=4, batch=8, lr=1e-2, seed=0)
+    seen = []
+    ag.train(env, 8 * 5, on_iter=lambda frac, envs: seen.append((frac, len(envs))))
+    assert [f for f, _ in seen] == pytest.approx([0.0, 0.25, 0.5, 0.75, 1.0])
+    assert all(n == 8 for _, n in seen)
+
+
 def _bottleneck_loss(pol, xs, keeps, noise, cl, cv, klw):
     """Linear head loss plus weighted KL of each carried state, with fixed noise."""
     p = pol.params

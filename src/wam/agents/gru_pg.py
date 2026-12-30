@@ -364,7 +364,9 @@ class GRUAgent:
             p["log_s"] = np.minimum(p["log_s"], top)
         return float(loss)
 
-    def train(self, env, episodes: int) -> list[float]:
+    def train(self, env, episodes: int, on_iter=None) -> list[float]:
+        """``on_iter(frac, envs)``, if given, runs before each batch (frac goes 0 -> 1),
+        e.g. to change an env cost on a schedule."""
         envs = [copy.deepcopy(env) for _ in range(self.batch)]
         for i, e in enumerate(envs):
             e.rng = np.random.default_rng(self.rng.integers(1 << 31) + i)
@@ -376,6 +378,8 @@ class GRUAgent:
             if self.info_cost:
                 ramp = min(1.0, frac / self.info_warmup) if self.info_warmup > 0 else 1.0
                 self._price = self.info_cost * ramp
+            if on_iter is not None:
+                on_iter(frac, envs)
             ro = self.rollout(envs)
             self.update(ro, beta)
             curve.append(float(ro["return"].mean()))

@@ -17,6 +17,11 @@ nudge it.
 Run:
     python experiments/r2_gru_remark_probe.py --cell 0.05:0.3 --delay 16 \
         [--episodes 48000] [--seeds 5] [--eval-episodes 2000]
+
+``--nudge-cost-start c --nudge-cost-warmup f``: during training a nudge costs c
+at first and the cost rises linearly to the note cost (MARK_COST) over the
+first fraction f of training, so nudging is cheap to try early on. Notes and
+evaluation always use MARK_COST.
 """
 
 import argparse
@@ -85,10 +90,24 @@ def probe(agent: GRUAgent, env: DrawerRecall, episodes: int) -> dict:
     return c
 
 
+def nudge_cost(frac: float, start: float, warmup: float) -> float:
+    """Nudge cost during training: ``start`` at frac 0, rising linearly to MARK_COST at
+    ``warmup``, then flat. ``warmup`` 0 means MARK_COST from the start (no schedule)."""
+    if warmup <= 0:
+        return MARK_COST
+    return start + (MARK_COST - start) * min(1.0, frac / warmup)
+
+
 def run(cfg: dict) -> dict:
     agent = GRUAgent(encode_size(N), DrawerRecall(n_drawers=N).n_actions, hidden=HIDDEN, lr=LR,
                      encode=encode_drawer_recall, wipe_prob=cfg["wipe"], seed=cfg["seed"])
-    agent.train(make_env(cfg, cfg["seed"]), cfg["episodes"])
+    start, warmup = cfg.get("nudge_cost_start", MARK_COST), cfg.get("nudge_cost_warmup", 0.0)
+
+    def schedule(frac: float, envs: list) -> None:
+        for e in envs:
+            e.remark_cost = nudge_cost(frac, start, warmup)
+
+    agent.train(make_env(cfg, cfg["seed"]), cfg["episodes"], on_iter=schedule)
     s, n = cfg["seed"], cfg["eval_episodes"]
     parts = [probe(agent, make_env(cfg, 10_000 + 100 * s + b), EVAL_BATCH) for b in range(max(1, n // EVAL_BATCH))]
     out = {k: sum(p[k] for p in parts) for k in parts[0] if k != "success"}
@@ -106,11 +125,16 @@ def main() -> None:
     ap.add_argument("--seed-start", type=int, default=0, help="first seed; runs seeds start .. start + seeds - 1")
     ap.add_argument("--eval-episodes", type=int, default=2000)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--nudge-cost-start", type=float, default=MARK_COST,
+                    help="nudge cost at the start of training (evaluation always uses MARK_COST)")
+    ap.add_argument("--nudge-cost-warmup", type=float, default=0.0,
+                    help="fraction of training over which the nudge cost rises to MARK_COST; 0 = no schedule")
     ap.add_argument("--name", default="b7_gru_remark_probe")
     args = ap.parse_args()
     w, v = (float(t) for t in args.cell.split(":"))
     cfgs = [dict(arm="note_remark", notes=True, remark=True, wipe=w, vibration=v, D=args.delay,
-                 seed=s, episodes=args.episodes, eval_episodes=args.eval_episodes)
+                 seed=s, episodes=args.episodes, eval_episodes=args.eval_episodes,
+                 nudge_cost_start=args.nudge_cost_start, nudge_cost_warmup=args.nudge_cost_warmup)
             for s in range(args.seed_start, args.seed_start + args.seeds)]
     with Pool(args.workers) as pool:
         runs = pool.map(run, cfgs)
