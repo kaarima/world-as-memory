@@ -225,3 +225,21 @@ Hand-built at this cell: `refresh` 0.84, `remark` 0.88.
 2. **Cheap early nudges teach nudging, not repair.** Agents nudge a little more, mostly on wrong drawers (1.4 → 2.0 per episode), and miss as many repair chances as before (0.81 → 0.83 on average; one seed better, two worse).
 
 Reading: an honest negative. Making nudges cheap early is not enough for the learner to find two-way repair at 48k; the claim stays as before. Limits: one schedule (start 0, rise over half of training), one budget, 4 seeds. Not tried: the schedule at 96k, a schedule on the wrong-drawer nudges only, or a shaping signal for the drawer that opened.
+
+### All re-mark runs in one figure
+
+One figure and table for the paper, pooling the hand-built references (`b5_remark.json`) and every probe run of the nudging GRU at this cell (`b7`, `b8` + `b9`, `b10`; 17 agents). No new runs: the script only reads the JSON files above.
+
+    python experiments/r2_remark_report.py docs/results/r2 docs/figures
+
+| policy | seeds | success (mean ± SE) | missed repair chances |
+|---|---|---|---|
+| memory only (hand-built) | | 0.549 | |
+| note only (hand-built) | | 0.608 | |
+| refresh (hand-built) | | 0.835 | |
+| remark, two-way repair (hand-built) | | 0.880 | |
+| GRU + nudges, 48k episodes | 5 | 0.840 ± 0.006 | 0.78 |
+| GRU + nudges, 96k episodes | 8 | 0.849 ± 0.006 | 0.74 |
+| GRU + nudges, 48k, nudge cost starts at 0 | 4 | 0.832 ± 0.002 | 0.83 |
+
+Figure: `docs/figures/r2_task_b_remark.png`. (a) Every learned agent sits far above the single stores (memory 0.55, note 0.61) and on or just above the `refresh` line; one of 17 reaches `remark`. (b) Over all 17 agents, success falls as the share of missed repair chances rises (correlation -0.86; -0.93 over the eight 96k agents alone, above). The correlation pools three training settings and is not a causal claim.
