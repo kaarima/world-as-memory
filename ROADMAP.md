@@ -65,4 +65,5 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
 - [ ] Find open workshop calls (ICRA / RSS / CoRL 2027) and log deadlines in `docs/venues.md` (timelines logged 2026-12-14; no calls open yet, re-check Feb 2027)
 - [ ] Figures, result tables, ablations
   - [x] Re-mark (two-way repair) figure and table: hand-built lines and all 17 nudging-GRU agents (`experiments/r2_remark_report.py`, `docs/figures/r2_task_b_remark.png`)
+  - [x] Headline table, one memory-loss setting per MuJoCo task (A, B, C): memory only, note only, note + memory, notes cleared (`experiments/paper_tables.py`, `docs/paper_tables.md`)
 - [ ] Workshop paper draft (author writes the text), then extend to main conference
