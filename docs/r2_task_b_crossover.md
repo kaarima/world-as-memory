@@ -76,6 +76,23 @@ Findings
 
 Limits: one delay, four cells, a kinematic arm; 48k episodes is one budget (the weak seeds in the tie and memory cells may be budget). D = 64 is in `notebooks/r2_task_b_crossover_d64.ipynb` (not run).
 
+### One panel for the paper
+
+The map at D = 16 with the four GRU cells on it, in one panel: colour is S* minus note (b3), each marker is the learned gain from notes at that cell, GRU + notes minus GRU without notes, paired by seed (b4). No new runs.
+
+    python experiments/r2_task_b_paper_panel.py docs/results/r2 docs/figures
+
+Figure: `docs/figures/r2_task_b_paper_panel.png`.
+
+| w | vibration | S* - note (map) | GRU + notes - GRU no notes (mean ± std, 5 seeds) |
+|---|---|---|---|
+| 0.005 | 0.25 | +0.27 | +0.08 ± 0.09 |
+| 0.02 | 0.2 | +0.00 | +0.17 ± 0.04 |
+| 0.05 | 0.3 | -0.05 | +0.28 ± 0.02 |
+| 0.05 | 0.1 | -0.43 | +0.45 ± 0.01 |
+
+The learned gain from notes falls in the same order as the map moves from the note region to the memory region: largest deep on the note side, smallest deep on the memory side. It stays positive even in the memory region because the GRU with notes uses both stores (finding 6), so the marker is not the same quantity as the colour and should not be read as a second estimate of S* minus note. Four cells, one delay; the order is a check, not a fit.
+
 ## Persistent-register control
 
 The `register` policy (`src/wam/agents/drawer_reference.py`) is the `memory` policy on internal bits that wipes never reset and that cost no motion. It leaves no note, so vibration and tidying cannot reach it. Closed form: `register_success(N, k) = min(1, 2^k / N)` at every delay, wipe rate and vibration (test `test_persistent_register_control`).
