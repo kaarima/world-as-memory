@@ -67,4 +67,5 @@ Work top to bottom. Every item ends with code that runs and tests that pass (CPU
   - [x] Re-mark (two-way repair) figure and table: hand-built lines and all 17 nudging-GRU agents (`experiments/r2_remark_report.py`, `docs/figures/r2_task_b_remark.png`)
   - [x] Headline table, one memory-loss setting per MuJoCo task (A, B, C): memory only, note only, note + memory, notes cleared (`experiments/paper_tables.py`, `docs/paper_tables.md`)
   - [x] Task B crossover panel at D = 16: which store wins, with the learned gain from notes at the four GRU cells (`experiments/r2_task_b_paper_panel.py`, `docs/figures/r2_task_b_paper_panel.png`)
+  - [x] Figure list for the draft: main paper vs appendix, each with its script (`docs/paper_figures.md`); still missing: task renders for Fig. 1
 - [ ] Workshop paper draft (author writes the text), then extend to main conference
