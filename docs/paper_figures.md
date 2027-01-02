@@ -6,7 +6,7 @@ A plan for which figures and tables go in a 4-page workshop paper, and which go 
 
 | # | what | shows | file | script |
 |---|---|---|---|---|
-| Fig. 1 | the three MuJoCo tasks, each with its note (A: object placed rotated, B: drawer left ajar, C: tokens moved) | what a physical note is, before any numbers | not made yet | to do: renders from the envs |
+| Fig. 1 | the three MuJoCo tasks, each with its note (A: box put back turned 45°, B: drawer left 3 cm ajar, C: tokens slid to a "done" line) | what a physical note is, before any numbers | `docs/figures/paper_fig1_tasks.png` | `experiments/paper_fig1_tasks.py` |
 | Table 1 | headline table, one memory-loss setting per task: memory only, best possible memory, note only, note + memory, notes cleared | notes keep success where internal memory fails, and clearing the notes removes the gain | `docs/paper_tables.md` | `experiments/paper_tables.py` |
 | Fig. 2 | Task B map at D = 16: which store wins as memory wipes and note decay change, with the learned gain from notes at four GRU cells | the answer to "when is writing on the world better than remembering", and that learned agents follow it | `docs/figures/r2_task_b_paper_panel.png` | `experiments/r2_task_b_paper_panel.py` |
 | Fig. 3 | re-mark (two-way repair): hand-built lines and all 17 nudging-GRU agents; success against missed repair chances | using both stores beats either one, and the learned agents' remaining gap is repair they miss | `docs/figures/r2_task_b_remark.png` | `experiments/r2_remark_report.py` |
@@ -28,7 +28,12 @@ Stated as a limit next to Table 1 (not a figure): a persistent internal register
 
 R1 bit-cost, GRU-capacity, ablation and unstable info-cost figures: they back findings already covered by the appendix figures above, or show a training failure that was fixed later (`docs/r1_first_result.md`).
 
+## How Fig. 1 is made
+
+Top-down views drawn with matplotlib from the MuJoCo state of one real episode per task (seed 3), run with the scripted expert's actions up to a moment where notes are on the scene: Task A at the headline setting (6 slots, 3 boxes, two processed), Task B with 4 drawers at D = 16 at the start of the delay, Task C with K = 7 after 4 repetitions. Poses and sizes come from the simulator, not hand-placed shapes; `tests/test_paper_fig1.py` checks that each state shows exactly the notes the figure labels. Each panel has its own scale (the tokens in C are 2 cm, the drawers in B 12 cm wide). No OpenGL is needed, so it rebuilds on any machine; a shaded MuJoCo render could replace it where a GL backend is available.
+
+Command: `python experiments/paper_fig1_tasks.py docs/figures` (MuJoCo 3.x, matplotlib).
+
 ## Still missing
 
-- Fig. 1 (task renders).
 - A Task C panel in the same style as Fig. 2, if space allows.
