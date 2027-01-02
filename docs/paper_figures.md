@@ -34,6 +34,19 @@ Top-down views drawn with matplotlib from the MuJoCo state of one real episode p
 
 Command: `python experiments/paper_fig1_tasks.py docs/figures` (MuJoCo 3.x, matplotlib).
 
+## No Task C panel in the main paper
+
+Decided 2027-01-02. A Fig. 2-style panel for Task C would have nothing to cross: in the scaling grid (`docs/results/r2/c1_scaling.json`, tabular agents, 3 seeds, best setting per cell) the tally is never worse than the best no-note agent. Success, best no-note / best tally:
+
+| K | wipes 0 | wipes 0.05 |
+|---|---|---|
+| 2 | 1.00 / 1.00 | 0.91 / 1.00 |
+| 3 | 1.00 / 1.00 | 0.86 / 1.00 |
+| 5 | 1.00 / 1.00 | 0.76 / 0.94 |
+| 7 | 0.83 / 1.00 | 0.00 / 0.92 |
+
+Task C has no note-decay axis (only read noise, which is in the appendix), so there is no region where memory wins. Its strongest row (K = 7, wipes 0.05) is already in Table 1. The scaling and readability figures stay in the appendix.
+
 ## Still missing
 
-- A Task C panel in the same style as Fig. 2, if space allows.
+Nothing for the main paper; all four items above have files and scripts.
